@@ -12,6 +12,7 @@ import { shipmentService } from "services/shipmentService";
 import ShipmentStatusBadge from "@/app/components/shipment/ShipmentStatusBadge";
 import TrackingTimeline from "@/app/components/shipment/TrackingTimeline";
 import StatusTransitionModal from "@/app/components/shipment/StatusTransitionModal";
+import WhatsAppShareMenu from "@/app/components/shipment/WhatsAppShareMenu";
 import { printShipment } from "@/utils/print/printShipment";
 import PrintOptionsModal from "@/app/components/print/PrintOptionsModal";
 import { numberToWords } from "@/utils/numberToWords";
@@ -175,6 +176,8 @@ export default function ShipmentDetailsClient() {
             <Edit className="w-3.5 h-3.5" />
             <span>Edit</span>
           </Link>
+
+          <WhatsAppShareMenu shipmentId={Number(shipment.id)} />
         </div>
       </div>
 
