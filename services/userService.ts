@@ -8,6 +8,8 @@ export interface SubUserDetails {
   role: string;
   mobile?: string;
   isActive: boolean;
+  /** TASK-034 — Default booking location for new shipments; set via /users/{id}/home-location. */
+  homeLocationId?: number | null;
   createdAt?: string;
   assignedFeatures: string[];
   effectiveFeatures: string[];

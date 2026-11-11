@@ -46,6 +46,9 @@ import CustomSelect, { SelectOption } from "@/app/components/ui/CustomSelect";
 import { roleService, RoleSummary } from "../../../../services/roleService";
 import { sanitizeMobile, validateMobile, validateEmail, firstError } from "@/utils/validation";
 import { useUsernameAvailability } from "@/utils/useUsernameAvailability";
+import LocationPicker from "@/app/components/fleet/LocationPicker";
+import { gstRegistrationService, GstServiceError } from "../../../../services/gstRegistrationService";
+import { gstErrorMessage } from "@/utils/gstErrorMessages";
 
 export interface RbacAction {
   id: "view" | "create" | "edit" | "delete" | "print" | "approve" | "export";
@@ -415,6 +418,8 @@ export default function UsersManagementPage() {
     role: "SUB_USER",
     isActive: true,
   });
+  // TASK-034 — Home location for shipment-form default (separate PUT endpoint).
+  const [editHomeLocationId, setEditHomeLocationId] = useState<number | null>(null);
   const [submittingEdit, setSubmittingEdit] = useState(false);
 
   // Reset Password Form State
@@ -619,6 +624,18 @@ export default function UsersManagementPage() {
       setSubmittingEdit(true);
       const res = await userService.updateSubUser(selectedUser.id, editForm);
       if (res.success) {
+        // TASK-034 — persist home location through the dedicated endpoint only when it changed.
+        const originalHl = (selectedUser as unknown as { homeLocationId?: number | null }).homeLocationId ?? null;
+        if (editHomeLocationId !== originalHl) {
+          try {
+            await gstRegistrationService.setUserHomeLocation(selectedUser.id, editHomeLocationId);
+          } catch (hlErr) {
+            const e = hlErr as GstServiceError;
+            showToast("error", gstErrorMessage(e?.code, e?.message || "Failed to set home location."));
+            setSubmittingEdit(false);
+            return;
+          }
+        }
         showToast("success", `User '${selectedUser.username}' details updated successfully.`);
         setShowEditModal(false);
         loadUsers();
@@ -1039,6 +1056,7 @@ export default function UsersManagementPage() {
                                 role: u.role,
                                 isActive: u.isActive,
                               });
+                              setEditHomeLocationId(u.homeLocationId ?? null);
                               setShowEditModal(true);
                             }}
                             className="p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition border border-transparent hover:border-slate-200 dark:hover:border-slate-700 cursor-pointer"
@@ -1498,6 +1516,21 @@ export default function UsersManagementPage() {
                     onChange={(e) => setEditForm({ ...editForm, isActive: e.target.checked })}
                     className="w-4 h-4 rounded text-[#2F8E86] focus:ring-[#2F8E86] border-slate-300 cursor-pointer"
                   />
+                </div>
+
+                {/* TASK-034 — Home branch picker (default booking location for new shipments) */}
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                    Home branch (for new-shipment default)
+                  </label>
+                  <LocationPicker
+                    value={editHomeLocationId}
+                    onChange={(id) => setEditHomeLocationId(id)}
+                    placeholder="— None —"
+                  />
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Pre-selects the booking location when this user issues a new bilty. Does not change permissions.
+                  </p>
                 </div>
 
                 <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">

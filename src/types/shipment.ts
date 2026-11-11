@@ -167,6 +167,8 @@ export interface LocationMaster {
   /** Branch / station contact phone — shown on Bilty footer next to the station name. */
   contactNumber?: string;
   isActive: boolean;
+  /** TASK-034 — GstRegistration this location rolls up to (null during migration). */
+  gstRegistrationId?: number | null;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -380,6 +382,9 @@ export interface Shipment {
   ewayBillNo?: string;
   ewayBillValidUpto?: string;
 
+  /** TASK-034 — Booking location (branch/office) this bilty is issued under. Null for pre-migration rows. */
+  bookingLocationId?: number | null;
+
   // Financials
   goodsValue: number;
   paymentTerm: PaymentTerm;
@@ -458,6 +463,8 @@ export interface CreateShipmentRequest {
   deliveryDate?: string;
   remarks?: string;
   bookingClerk?: string;
+  /** TASK-034 — Location whose GstRegistration this bilty is issued under. */
+  bookingLocationId?: number | null;
   customerInvoices?: CreateConsignmentInvoiceReferenceRequest[];
   items?: ShipmentItem[];
   chargeItems?: ShipmentChargeItem[];

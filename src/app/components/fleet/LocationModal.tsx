@@ -3,10 +3,13 @@
 import React, { useState, useEffect } from "react";
 import { LocationMaster } from "@/types/shipment";
 import { fleetService } from "services/fleetService";
+import { gstRegistrationService, GstServiceError } from "services/gstRegistrationService";
+import { gstErrorMessage, locationStateMismatchMessage, GST_ERROR_CODES } from "@/utils/gstErrorMessages";
 import { INDIAN_STATES } from "@/utils/indianStates";
 import { validateMobile, sanitizeMobile, validatePincode, sanitizePincode } from "@/utils/validation";
 import { MapPin, X, AlertTriangle } from "lucide-react";
 import CustomSelect from "@/app/components/ui/CustomSelect";
+import GstRegistrationPicker from "@/app/components/gst/GstRegistrationPicker";
 
 interface LocationModalProps {
   isOpen: boolean;
@@ -37,6 +40,9 @@ export default function LocationModal({
   const [pincode, setPincode] = useState("");
   const [contactNumber, setContactNumber] = useState("");
   const [isActive, setIsActive] = useState(true);
+  // TASK-034 — GST registration this location rolls up to (matching state only).
+  const [gstRegistrationId, setGstRegistrationId] = useState<number | null>(null);
+  const [gstPickerError, setGstPickerError] = useState<string | null>(null);
 
   // Auto-generate station code
   const generateStationCode = (stationName: string): string => {
@@ -68,9 +74,11 @@ export default function LocationModal({
         setPincode(initialLocation.pincode || "");
         setContactNumber(initialLocation.contactNumber || "");
         setIsActive(initialLocation.isActive ?? true);
+        setGstRegistrationId(initialLocation.gstRegistrationId ?? null);
       } else {
         resetForm();
       }
+      setGstPickerError(null);
     }
   }, [isOpen, initialLocation]);
 
@@ -84,6 +92,8 @@ export default function LocationModal({
     setPincode("");
     setContactNumber("");
     setIsActive(true);
+    setGstRegistrationId(null);
+    setGstPickerError(null);
     setError("");
   };
 
@@ -151,11 +161,34 @@ export default function LocationModal({
         isActive,
       };
 
+      let savedId: number | null = null;
       if (initialLocation && initialLocation.id) {
         await fleetService.updateLocation(initialLocation.id, payload);
+        savedId = initialLocation.id;
       } else {
-        await fleetService.createLocation(payload);
+        const created = await fleetService.createLocation(payload);
+        savedId = created?.id ?? null;
       }
+
+      // TASK-034 — link / unlink the GstRegistration for this location, when a state is present.
+      if (savedId && state.trim()) {
+        const initialReg = initialLocation?.gstRegistrationId ?? null;
+        if (gstRegistrationId !== initialReg) {
+          try {
+            await gstRegistrationService.setLocationRegistration(savedId, gstRegistrationId);
+          } catch (linkErr) {
+            const err = linkErr as GstServiceError;
+            if (err.code === GST_ERROR_CODES.LOCATION_STATE_MISMATCH) {
+              setGstPickerError(locationStateMismatchMessage(state));
+            } else {
+              setError(gstErrorMessage(err.code, err.message || "Failed to link GST registration."));
+            }
+            setLoading(false);
+            return;
+          }
+        }
+      }
+
       onSaved();
       onClose();
     } catch (err: any) {
@@ -319,6 +352,38 @@ export default function LocationModal({
                 className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86] focus:border-[#2F8E86]"
               />
             </div>
+          </div>
+
+          {/* TASK-034 — GST Registration linkage (state must match) */}
+          <div>
+            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              Linked GST Registration
+            </label>
+            {state.trim() ? (
+              <>
+                <GstRegistrationPicker
+                  value={gstRegistrationId}
+                  onChange={(id) => {
+                    setGstRegistrationId(id);
+                    setGstPickerError(null);
+                  }}
+                  filterByState={state}
+                  allowNone
+                />
+                {gstPickerError && (
+                  <div className="mt-1 text-[11px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded-md px-2 py-1">
+                    {gstPickerError}
+                  </div>
+                )}
+                <span className="text-[10px] text-[#94A3B8] mt-0.5 block">
+                  Only {state} registrations are shown — the backend rejects state mismatches.
+                </span>
+              </>
+            ) : (
+              <div className="p-2.5 text-[11px] font-semibold text-[#8E5519] bg-amber-50 border border-amber-200 rounded-lg">
+                Set a state first to link a GST registration.
+              </div>
+            )}
           </div>
 
           {/* Footer Actions */}

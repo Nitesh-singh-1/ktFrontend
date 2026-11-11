@@ -4,21 +4,22 @@ import { useState, useEffect } from "react";
 import { apiService } from "../../../../services/apiservice";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { 
-  Plus, 
-  Truck, 
-  ClipboardList, 
-  CheckCircle2, 
-  IndianRupee, 
-  Banknote, 
-  CreditCard, 
-  BarChart3, 
-  Package, 
-  FileCheck, 
+import {
+  Plus,
+  Truck,
+  ClipboardList,
+  CheckCircle2,
+  IndianRupee,
+  Banknote,
+  CreditCard,
+  BarChart3,
+  Package,
+  FileCheck,
   ArrowRight,
   TrendingUp,
   AlertCircle
 } from "lucide-react";
+import GstSetupBanner from "@/app/components/dashboard/GstSetupBanner";
 
 interface DashboardStats {
   totalGrEntries: number;
@@ -123,6 +124,9 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6 pb-12">
+      {/* TASK-034 — Needs-setup banner mounts above the KPI tiles. */}
+      <GstSetupBanner />
+
       {/* Welcome Banner - Solid White Card with FleetPulse Accents */}
       <div className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1 min-w-0">

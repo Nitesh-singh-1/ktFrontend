@@ -25,6 +25,16 @@ interface DynamicChargesTableProps {
   onPaymentReferenceChange?: (val: string) => void;
   fromLocation?: string;
   toLocation?: string;
+  // Used for intra- vs inter-state decision. First 2 chars of a GSTIN = GST
+  // state code per Indian GST law. Falls back to intra when either is missing.
+  consignorGstNo?: string;
+  consigneeGstNo?: string;
+  // Authoritative supplier state code — resolved from the Booking Location's
+  // GST Registration. When this is a valid 2-char code it OVERRIDES the
+  // consignor-GSTIN prefix as the supplier side of the intra/inter decision,
+  // because the bilty is issued under this registration's GSTIN regardless
+  // of what GSTIN the consignor party happens to carry.
+  supplierStateCode?: string;
   disabled?: boolean;
 }
 
@@ -64,6 +74,9 @@ export default function DynamicChargesTable({
   onPaymentReferenceChange,
   fromLocation = "",
   toLocation = "",
+  consignorGstNo = "",
+  consigneeGstNo = "",
+  supplierStateCode = "",
   disabled = false,
 }: DynamicChargesTableProps) {
   const [selectedGstRate, setSelectedGstRate] = useState<number | null>(5);
@@ -192,10 +205,39 @@ export default function DynamicChargesTable({
   const grandTotal = Math.round((subtotalBeforeTax + (isTaxApplicable ? Number(totalTaxAmount) : 0)) * 100) / 100;
   const dueAmount = Math.max(0, Math.round((grandTotal - Number(paidAmount)) * 100) / 100);
 
-  // Determine Inter-state vs Intra-state from route text
-  const fromClean = fromLocation.trim().toLowerCase();
-  const toClean = toLocation.trim().toLowerCase();
-  const isInterState = fromClean && toClean && fromClean !== toClean && !fromClean.includes(toClean) && !toClean.includes(fromClean);
+  // Determine Inter-state vs Intra-state from authoritative state codes.
+  //
+  // Supplier side (preferred order):
+  //   1. `supplierStateCode` prop — the Booking Location's linked GST
+  //      Registration state code. This is authoritative because the bilty
+  //      is issued under that GSTIN regardless of what the consignor party's
+  //      own GSTIN says.
+  //   2. First 2 chars of `consignorGstNo` — fallback when booking location
+  //      isn't linked yet (migration-era data).
+  //
+  // POS side:
+  //   First 2 chars of `consigneeGstNo` (per Indian GST law, GSTIN starts
+  //   with the 2-digit state code).
+  //
+  // Fallback: when the POS state code is missing, default to INTRA (safer
+  // for walk-in cash customers whose consignee GSTIN is blank). The operator
+  // can override via the Tax Treatment picker when inter-state is intended.
+  //
+  // What we do NOT do: compare free-text fromLocation/toLocation. "Kalyan
+  // Maharashtra" vs "Mumbai Central" are different strings but both state
+  // code 27 → intra. Text comparison was the pre-fix bug.
+  const supplier = (supplierStateCode || "").trim();
+  const consignorFromGstin = (consignorGstNo || "").trim().substring(0, 2);
+  const supplierState = supplier.length === 2 ? supplier : consignorFromGstin;
+  const posState = (consigneeGstNo || "").trim().substring(0, 2);
+  const isInterState =
+    supplierState.length === 2 &&
+    posState.length === 2 &&
+    supplierState !== posState;
+  // fromLocation / toLocation retained in props for display-only usage
+  // (route label on the charges card). They do NOT drive the tax decision.
+  void fromLocation;
+  void toLocation;
 
   const handleSpotPaymentToggle = (val: boolean) => {
     onIsSpotPaymentChange?.(val);

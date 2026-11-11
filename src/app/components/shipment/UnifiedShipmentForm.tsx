@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import {
   Shipment,
@@ -13,6 +13,7 @@ import {
   PartyLookupItem,
   VehicleLookupItem,
   LocationLookupItem,
+  LocationMaster,
   InvoiceLookupItem,
 } from "@/types/shipment";
 import CustomerInvoicesTable from "./CustomerInvoicesTable";
@@ -21,12 +22,17 @@ import DynamicChargesTable from "./DynamicChargesTable";
 import SearchableSelect from "../ui/SearchableSelect";
 import CustomSelect from "../ui/CustomSelect";
 import { DatePicker } from "../ui/DatePicker";
+import LocationPicker from "../fleet/LocationPicker";
 import { shipmentService } from "services/shipmentService";
 import { partyService } from "services/partyService";
 import { fleetService } from "services/fleetService";
+import { gstRegistrationService } from "services/gstRegistrationService";
 import { invoiceService } from "services/invoiceService";
 import { rateCardService } from "services/rateCardService";
+import { authService } from "services/authService";
 import { sanitizeMobile, validateMobile } from "@/utils/validation";
+import { bookingLocationErrorMessage } from "@/utils/gstErrorMessages";
+import { ApiError } from "services/baseservice";
 import {
   Package,
   MapPin,
@@ -87,9 +93,67 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
   const [invoiceNo, setInvoiceNo] = useState("");
   const [shipmentDate, setShipmentDate] = useState(new Date().toISOString().split("T")[0]);
   const [invoiceDate, setInvoiceDate] = useState("");
-  const [fromLocation, setFromLocation] = useState("Zero Mile, Pahari, Patna-7");
+  const [fromLocation, setFromLocation] = useState("");
   const [toLocation, setToLocation] = useState("");
   const [truckNo, setTruckNo] = useState("");
+  // TASK-034 — Booking location drives the GSTIN this bilty is issued under.
+  // Default to the authenticated user's homeLocationId when set.
+  const [bookingLocationId, setBookingLocationId] = useState<number | null>(() => {
+    try {
+      const u = authService.getUser();
+      const hl = u?.homeLocationId;
+      return typeof hl === "number" ? hl : null;
+    } catch {
+      return null;
+    }
+  });
+  const [bookingLocationError, setBookingLocationError] = useState<string | null>(null);
+  // All active locations + GST registrations in the tenant — used to resolve
+  // the booking location's state (so the intra-/inter-state tax decision in
+  // DynamicChargesTable uses the supplier's actual 2-digit GST state code,
+  // not a text comparison of free-form from/to location names).
+  const [locationsList, setLocationsList] = useState<LocationMaster[]>([]);
+  const [registrationsList, setRegistrationsList] = useState<Array<{ id: number; stateCode: string }>>([]);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const [locs, regs] = await Promise.all([
+          fleetService.getLocations(),
+          gstRegistrationService.list(),
+        ]);
+        if (!cancelled) {
+          setLocationsList(locs as LocationMaster[]);
+          setRegistrationsList(
+            regs.map((r) => ({ id: r.id, stateCode: r.stateCode || "" })),
+          );
+        }
+      } catch {
+        if (!cancelled) {
+          setLocationsList([]);
+          setRegistrationsList([]);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  // Supplier state code (2-char Indian GST code) for the current booking
+  // location: Location → gstRegistrationId → Registration.stateCode. Falls
+  // back to "" when the Location is unlinked or the registration is the
+  // backfill placeholder ("00"), so the tax decision defers safely to the
+  // consignee GSTIN prefix instead.
+  const bookingLocationStateCode = useMemo(() => {
+    if (bookingLocationId == null) return "";
+    const loc = locationsList.find((l) => l.id === bookingLocationId);
+    const regId = loc?.gstRegistrationId;
+    if (regId == null) return "";
+    const reg = registrationsList.find((r) => r.id === regId);
+    const code = (reg?.stateCode || "").trim();
+    if (code.length !== 2 || code === "00") return "";
+    return code;
+  }, [bookingLocationId, locationsList, registrationsList]);
   const [taxTreatment, setTaxTreatment] = useState<TaxTreatment>(TaxTreatment.GST_Regular);
   const [gstPaidBy, setGstPaidBy] = useState("Consignee");
 
@@ -174,9 +238,15 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
     setInvoiceNo(data.invoiceNo || "");
     setShipmentDate(data.shipmentDate ? data.shipmentDate.split("T")[0] : "");
     setInvoiceDate(data.invoiceDate ? data.invoiceDate.split("T")[0] : "");
-    setFromLocation(data.fromLocation || "Zero Mile, Pahari, Patna-7");
+    setFromLocation(data.fromLocation || "");
     setToLocation(data.toLocation || "");
     setTruckNo(data.truckNo || "");
+    // TASK-034 non-regression: pre-migration rows carry bookingLocationId = null; keep the picker empty.
+    setBookingLocationId(
+      typeof (data as { bookingLocationId?: number | null }).bookingLocationId === "number"
+        ? ((data as { bookingLocationId?: number | null }).bookingLocationId as number)
+        : null,
+    );
     setTaxTreatment(data.taxTreatment ?? TaxTreatment.GST_Regular);
     setGstPaidBy(data.gstPaidBy || "Consignee");
 
@@ -432,6 +502,8 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
         paymentTerm === PaymentTerm.Paid ? isSpotPayment : undefined,
       remarks: remarks.trim() || undefined,
       bookingClerk: bookingClerk.trim() || undefined,
+      // TASK-034 — Branch/office whose GstRegistration this bilty is issued under.
+      bookingLocationId: bookingLocationId ?? null,
       customerInvoices: validCustomerInvoices.length > 0 ? validCustomerInvoices : undefined,
       items: items.map((it) => ({
         article: it.article || "",
@@ -448,6 +520,8 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
       })),
     };
 
+    // TASK-034 — reset the booking-location inline error on each submit.
+    setBookingLocationError(null);
     try {
       setLoading(true);
       if (initialId) {
@@ -456,7 +530,7 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
           setSuccess("Consignment updated successfully! Redirecting...");
           setTimeout(() => router.push(`/shipments/details?id=${initialId}`), 1000);
         } else {
-          setError(res.message || "Failed to update consignment.");
+          mapBookingLocationError((res as { code?: string }).code, res.message || "Failed to update consignment.");
         }
       } else {
         const res = await shipmentService.createShipment(payload);
@@ -471,14 +545,27 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
             }
           }, 1000);
         } else {
-          setError(res.message || "Failed to create consignment.");
+          mapBookingLocationError((res as { code?: string }).code, res.message || "Failed to create consignment.");
         }
       }
     } catch (err: any) {
       console.error("Save shipment error:", err);
-      setError(err?.message || "Something went wrong while saving consignment.");
+      const code = err instanceof ApiError ? err.code : undefined;
+      mapBookingLocationError(code, err?.message || "Something went wrong while saving consignment.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  // TASK-034 — route BOOKING_LOCATION_* errors to the picker's inline slot
+  // instead of surfacing a generic top-of-form toast.
+  const mapBookingLocationError = (code: string | undefined, fallback: string) => {
+    const inline = bookingLocationErrorMessage(code);
+    if (inline) {
+      setBookingLocationError(inline);
+      setError("");
+    } else {
+      setError(fallback);
     }
   };
 
@@ -570,6 +657,30 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
               label="Booking Date *"
               className="w-full"
             />
+          </div>
+
+          {/* TASK-034 — Booking Location (determines the GSTIN this bilty is issued under) */}
+          <div>
+            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              Booking Location (branch/office) *
+            </label>
+            <LocationPicker
+              value={bookingLocationId}
+              onChange={(id) => {
+                setBookingLocationId(id);
+                setBookingLocationError(null);
+              }}
+              onlyWithGstRegistration
+              placeholder="— Pick booking branch —"
+            />
+            {bookingLocationError && (
+              <div className="mt-1 text-[11px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded-md px-2 py-1">
+                {bookingLocationError}
+              </div>
+            )}
+            <span className="text-[10px] text-[#94A3B8] mt-0.5 block">
+              Drives the GSTIN & tax scheme used on this bilty's calculation.
+            </span>
           </div>
 
           {/* Origin Hub */}
@@ -934,6 +1045,9 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
         onPaymentReferenceChange={setPaymentReference}
         fromLocation={fromLocation}
         toLocation={toLocation}
+        consignorGstNo={consignorGstNo}
+        consigneeGstNo={consigneeGstNo}
+        supplierStateCode={bookingLocationStateCode}
       />
 
       {/* SECTION 6: Tax Treatment & GST Regime */}

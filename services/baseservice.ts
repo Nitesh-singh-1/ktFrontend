@@ -17,11 +17,18 @@ interface RequestOptions {
 export class ApiError extends Error {
   public readonly traceId?: string;
   public readonly status?: number;
-  constructor(message: string, opts: { traceId?: string; status?: number } = {}) {
+  /**
+   * Machine-readable error code echoed by the backend's `{success:false, code, message}`
+   * envelope (e.g. `GST_REGISTRATION_IS_PRINCIPAL`, `BOOKING_LOCATION_REQUIRED`).
+   * Not every endpoint sets it; undefined for legacy error paths.
+   */
+  public readonly code?: string;
+  constructor(message: string, opts: { traceId?: string; status?: number; code?: string } = {}) {
     super(message);
     this.name = "ApiError";
     this.traceId = opts.traceId;
     this.status = opts.status;
+    this.code = opts.code;
   }
 }
 
@@ -204,7 +211,7 @@ async function request<T>(endpoint: string, options: RequestOptions = {}, isRetr
         (typeof error === "string" ? error : "Something went wrong");
       // Prefer server-provided traceId (from the error envelope) over the header;
       // both should match now but the envelope wins if there's ever drift.
-      throw new ApiError(message, { traceId: error?.traceId || serverTraceId, status: response.status });
+      throw new ApiError(message, { traceId: error?.traceId || serverTraceId, status: response.status, code: typeof error?.code === "string" ? error.code : undefined });
     }
 
     // Handle 204 No Content or empty responses
@@ -261,7 +268,7 @@ async function getPaginatedRequest<T>(endpoint: string): Promise<PaginatedResult
     if (!response.ok) {
       const err = await response.json().catch(() => ({}));
       const message = err?.message || extractValidationMessage(err) || err?.title || "Something went wrong";
-      throw new ApiError(message, { traceId: err?.traceId || serverTraceId, status: response.status });
+      throw new ApiError(message, { traceId: err?.traceId || serverTraceId, status: response.status, code: typeof err?.code === "string" ? err.code : undefined });
     }
 
     const totalHeader = response.headers.get("X-Total-Count") || response.headers.get("x-total-count");

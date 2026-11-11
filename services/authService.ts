@@ -26,6 +26,12 @@ export interface LoginResponse {
      * NOT need to hit /auth/me before rendering the correct menu.
      */
     isPlatformAdmin?: boolean;
+    /**
+     * TASK-034 — Default booking location for new shipments. The shipment
+     * form reads this on mount to pre-select the booking location picker.
+     * Null until an admin pins a home location in the user admin screen.
+     */
+    homeLocationId?: number | null;
   };
 }
 
