@@ -17,7 +17,7 @@ export default function PublicTrackingPage() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
-      const queryLr = params.get("lrNo") || params.get("no");
+      const queryLr = params.get("lrNo") || params.get("lr") || params.get("no");
       if (queryLr) {
         setLrNo(queryLr);
         handleTrack(queryLr);

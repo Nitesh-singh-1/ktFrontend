@@ -33,6 +33,7 @@ import { authService } from "services/authService";
 import { sanitizeMobile, validateMobile } from "@/utils/validation";
 import { bookingLocationErrorMessage } from "@/utils/gstErrorMessages";
 import { ApiError } from "services/baseservice";
+import { sweetAlert } from "@/app/components/ui/SweetAlert";
 import {
   Package,
   MapPin,
@@ -446,7 +447,12 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
 
     const validationErrors = validate();
     if (validationErrors.length > 0) {
-      setError(validationErrors.join(" • "));
+      // Centered, must-acknowledge modal so the user isn't left scrolling up to a
+      // top-of-form banner to discover what went wrong.
+      sweetAlert.error({
+        title: "Please complete the required details",
+        message: validationErrors.join("\n"),
+      });
       return;
     }
 
@@ -562,10 +568,17 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
   const mapBookingLocationError = (code: string | undefined, fallback: string) => {
     const inline = bookingLocationErrorMessage(code);
     if (inline) {
+      // A field-targeted error stays inline next to the booking-location picker.
       setBookingLocationError(inline);
       setError("");
     } else {
-      setError(fallback);
+      // Any other save failure (e.g. a paid bilty being edit-locked) goes to a
+      // centered SweetAlert the user must acknowledge — no scrolling up required.
+      setError("");
+      sweetAlert.error({
+        title: initialId ? "Couldn't update the bilty" : "Couldn't save the bilty",
+        message: fallback,
+      });
     }
   };
 

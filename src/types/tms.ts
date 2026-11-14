@@ -712,6 +712,7 @@ export interface PodRecordDto {
   receiverMobile?: string;
   receiverAadharOrId?: string;
   documentUrl?: string;
+  documentPath?: string; // MinIO object key (source of truth)
   signatureUrl?: string;
   status: PodStatus;
   statusName?: string;
@@ -728,6 +729,7 @@ export interface UploadPodRequest {
   receiverMobile?: string;
   receiverAadharOrId?: string;
   documentUrl?: string;
+  documentPath?: string; // MinIO object key (source of truth)
   signatureUrl?: string;
   remarks?: string;
 }

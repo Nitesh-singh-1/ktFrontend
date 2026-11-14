@@ -290,6 +290,7 @@ export interface ConsignmentInvoiceReference {
   /** Short mark the customer has put on their packages (initials, box code, batch) for delivery-side reconciliation. */
   privateMarka?: string;
   documentUrl?: string; // Digital copy / photo of customer paper bill
+  documentPath?: string; // MinIO object key (source of truth)
 }
 
 export interface CreateConsignmentInvoiceReferenceRequest {
@@ -305,6 +306,7 @@ export interface CreateConsignmentInvoiceReferenceRequest {
   commodityDescription?: string;
   privateMarka?: string;
   documentUrl?: string; // Digital copy / photo of customer paper bill
+  documentPath?: string; // MinIO object key (source of truth)
 }
 
 // Line Items

@@ -7,11 +7,18 @@ import {
   Shipment,
   TaxTreatment,
   PaymentTerm,
+  ConsignmentInvoiceReference,
 } from "@/types/shipment";
 import { shipmentService } from "services/shipmentService";
+import { filesService } from "services/filesService";
+import { paymentsService } from "services/paymentsService";
+import { ShipmentPayment } from "@/types/payment";
+import { useNavigation } from "@/context/NavigationContext";
+import { toast } from "@/context/ToastContext";
 import ShipmentStatusBadge from "@/app/components/shipment/ShipmentStatusBadge";
 import TrackingTimeline from "@/app/components/shipment/TrackingTimeline";
 import StatusTransitionModal from "@/app/components/shipment/StatusTransitionModal";
+import WhatsAppShareMenu from "@/app/components/shipment/WhatsAppShareMenu";
 import { printShipment } from "@/utils/print/printShipment";
 import PrintOptionsModal from "@/app/components/print/PrintOptionsModal";
 import { numberToWords } from "@/utils/numberToWords";
@@ -28,7 +35,13 @@ import {
   Truck,
   FileText,
   IndianRupee,
-  Layers
+  Layers,
+  Eye,
+  Lock,
+  Receipt,
+  RotateCcw,
+  Wallet,
+  X
 } from "lucide-react";
 
 function ShipmentDetailsContent() {
@@ -42,15 +55,35 @@ function ShipmentDetailsContent() {
   const [error, setError] = useState<string | null>(null);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
   const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
+  const [docView, setDocView] = useState<{ url: string; isImage: boolean; title: string } | null>(null);
+  const [docLoadingId, setDocLoadingId] = useState<number | null>(null);
+
+  const { hasPermission } = useNavigation();
+  const canReversePayments = hasPermission("consignments.create.edit") || hasPermission("consignments.all.edit");
+  const [payments, setPayments] = useState<ShipmentPayment[]>([]);
+  const [reverseTarget, setReverseTarget] = useState<ShipmentPayment | null>(null);
+  const [reverseReason, setReverseReason] = useState("");
+  const [reversing, setReversing] = useState(false);
 
   useEffect(() => {
     if (id && !isNaN(id)) {
       fetchShipmentDetails(id);
+      fetchPayments(id);
     } else {
       setLoading(false);
       setError("No valid consignment ID provided in URL.");
     }
   }, [id]);
+
+  const fetchPayments = async (shipmentId: number) => {
+    try {
+      const rows = await paymentsService.getForShipment(shipmentId);
+      setPayments(Array.isArray(rows) ? rows : []);
+    } catch {
+      // Payment history is non-critical to the page; fail quietly.
+      setPayments([]);
+    }
+  };
 
   const fetchShipmentDetails = async (shipmentId: number) => {
     try {
@@ -124,6 +157,66 @@ function ShipmentDetailsContent() {
     );
   }
 
+  // A bilty with money received (full or partial) or already settled is financially
+  // locked — the backend rejects edits, so we don't offer the Edit action either.
+  const isPaymentLocked = (shipment.paidAmount || 0) > 0 || !!shipment.isSettled;
+
+  const viewDocument = async (inv: ConsignmentInvoiceReference) => {
+    const title = `Customer Bill ${inv.customerInvoiceNo || ""}`.trim();
+    // Legacy base64 data-URI rows render directly.
+    if (inv.documentUrl && inv.documentUrl.startsWith("data:")) {
+      setDocView({ url: inv.documentUrl, isImage: inv.documentUrl.startsWith("data:image"), title });
+      return;
+    }
+    // Stored object: fetch with auth into a blob (the serve endpoint is tenant-private),
+    // then view inline — never a forced download.
+    if (inv.documentPath) {
+      try {
+        setDocLoadingId(inv.id ?? -1);
+        const fetched = await filesService.fetchObjectUrl(inv.documentPath);
+        setDocView({ url: fetched.url, isImage: fetched.isImage, title });
+      } finally {
+        setDocLoadingId(null);
+      }
+    }
+  };
+
+  const closeDocView = () => {
+    setDocView((cur) => {
+      if (cur && cur.url.startsWith("blob:")) {
+        try { URL.revokeObjectURL(cur.url); } catch { /* noop */ }
+      }
+      return null;
+    });
+  };
+
+  const submitReverse = async () => {
+    if (!reverseTarget) return;
+    if (!reverseReason.trim()) {
+      toast.error("Please enter a reason for the reversal.");
+      return;
+    }
+    try {
+      setReversing(true);
+      const res = await paymentsService.reverse(reverseTarget.id, reverseReason.trim());
+      if (res?.success) {
+        toast.success(res.message || "Payment reversed.");
+        setReverseTarget(null);
+        setReverseReason("");
+        if (id) {
+          await fetchPayments(id);
+          await fetchShipmentDetails(id); // refresh paid/due + the Edit lock
+        }
+      } else {
+        toast.error(res?.message || "Could not reverse the payment.");
+      }
+    } catch (err: any) {
+      toast.error(err?.message || "Could not reverse the payment.");
+    } finally {
+      setReversing(false);
+    }
+  };
+
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-12">
       {/* Header Banner */}
@@ -161,7 +254,7 @@ function ShipmentDetailsContent() {
             className="px-4 py-2.5 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
-            <span>Update Status Stage</span>
+            <span>Update Status</span>
           </button>
 
           <button
@@ -170,16 +263,28 @@ function ShipmentDetailsContent() {
             className="px-4 py-2.5 bg-white hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-xl text-xs border border-[#D9E2E3] transition flex items-center gap-1.5 cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>Print Consignment Note</span>
+            <span>Print</span>
           </button>
 
-          <Link
-            href={`/shipments/create?id=${shipment.id}`}
-            className="px-4 py-2.5 bg-white hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-xl text-xs transition border border-[#D9E2E3] flex items-center gap-1.5"
-          >
-            <Edit className="w-3.5 h-3.5" />
-            <span>Edit</span>
-          </Link>
+          {isPaymentLocked ? (
+            <span
+              className="px-4 py-2.5 bg-[#F7F8F8] text-[#94A3B8] font-bold rounded-xl text-xs border border-[#E5EAEB] flex items-center gap-1.5 cursor-not-allowed select-none"
+              title="Payment has been received against this bilty — editing is locked. Reverse the receipt/settlement to edit."
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span>Edit Locked</span>
+            </span>
+          ) : (
+            <Link
+              href={`/shipments/create?id=${shipment.id}`}
+              className="px-4 py-2.5 bg-white hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-xl text-xs transition border border-[#D9E2E3] flex items-center gap-1.5"
+            >
+              <Edit className="w-3.5 h-3.5" />
+              <span>Edit</span>
+            </Link>
+          )}
+
+          <WhatsAppShareMenu shipmentId={Number(shipment.id)} />
         </div>
       </div>
 
@@ -319,6 +424,67 @@ function ShipmentDetailsContent() {
         </div>
       </div>
 
+      {/* Customer Invoices & Attached Documents */}
+      <div className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 p-5 rounded-2xl shadow-xs">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-[#64748B] flex items-center gap-2 border-b border-[#E5EAEB] dark:border-slate-800 pb-3 mb-3">
+          <Receipt className="w-4 h-4 text-[#2F8E86]" />
+          Customer Invoices &amp; Documents ({shipment.invoiceReferences?.length || 0})
+        </h3>
+        {shipment.invoiceReferences && shipment.invoiceReferences.length > 0 ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="text-[10px] uppercase text-[#64748B] text-left">
+                  <th className="py-2 px-2 font-bold">Invoice No</th>
+                  <th className="py-2 px-2 font-bold">Date</th>
+                  <th className="py-2 px-2 font-bold">Goods Value</th>
+                  <th className="py-2 px-2 font-bold">E-Way Bill</th>
+                  <th className="py-2 px-2 font-bold">Type</th>
+                  <th className="py-2 px-2 font-bold text-center">Document</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shipment.invoiceReferences.map((inv, idx) => {
+                  const rowKey = inv.id ?? -(idx + 1);
+                  const hasDoc = !!(inv.documentPath || inv.documentUrl);
+                  return (
+                    <tr key={rowKey} className="border-t border-[#F0F2F2] dark:border-slate-800">
+                      <td className="py-2 px-2 font-bold text-[#111827] dark:text-white">{inv.customerInvoiceNo || "—"}</td>
+                      <td className="py-2 px-2 text-[#64748B]">{inv.customerInvoiceDate ? String(inv.customerInvoiceDate).split("T")[0] : "—"}</td>
+                      <td className="py-2 px-2 font-mono text-[#111827] dark:text-slate-200">₹{Number(inv.declaredGoodsValue || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
+                      <td className="py-2 px-2 text-[#64748B]">{inv.ewayBillNo || "—"}</td>
+                      <td className="py-2 px-2 text-[#64748B]">{inv.documentType || "—"}</td>
+                      <td className="py-2 px-2 text-center">
+                        {hasDoc ? (
+                          <button
+                            type="button"
+                            onClick={() => viewDocument(inv)}
+                            disabled={docLoadingId === rowKey}
+                            className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-[#E7F1F2] dark:bg-slate-800 hover:bg-[#D9E2E3] dark:hover:bg-slate-700 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-[#25776F] dark:text-[#2F8E86] text-xs font-bold transition cursor-pointer disabled:opacity-50"
+                            title="View attached document"
+                          >
+                            {docLoadingId === rowKey ? (
+                              <span className="w-3.5 h-3.5 rounded-full border-2 border-[#2F8E86] border-b-transparent animate-spin" />
+                            ) : (
+                              <Eye className="w-3.5 h-3.5" />
+                            )}
+                            <span>View</span>
+                          </button>
+                        ) : (
+                          <span className="text-[#94A3B8]">—</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="py-6 text-center text-xs text-[#94A3B8]">No customer invoices attached to this bilty.</div>
+        )}
+      </div>
+
       {/* Financial Ledger & Dynamic Charges */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Dynamic Charges List */}
@@ -405,6 +571,141 @@ function ShipmentDetailsContent() {
         </div>
       </div>
 
+      {/* Payments received (ledger) */}
+      <div className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 p-5 rounded-2xl shadow-xs">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-[#64748B] flex items-center gap-2 border-b border-[#E5EAEB] dark:border-slate-800 pb-3 mb-3">
+          <Wallet className="w-4 h-4 text-[#2F8E86]" />
+          Payments Received — <span className="font-mono text-[#2F8E86]">{shipment.shipmentNo}</span>
+        </h3>
+        {payments.length > 0 ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="text-[10px] uppercase text-[#64748B] text-left">
+                  <th className="py-2 px-2 font-bold">Date</th>
+                  <th className="py-2 px-2 font-bold">Amount</th>
+                  <th className="py-2 px-2 font-bold">Mode</th>
+                  <th className="py-2 px-2 font-bold">Received via</th>
+                  <th className="py-2 px-2 font-bold">Status</th>
+                  <th className="py-2 px-2 font-bold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {payments.map((p) => (
+                  <tr key={p.id} className={`border-t border-[#F0F2F2] dark:border-slate-800 ${p.isReversed ? "opacity-60" : ""}`}>
+                    <td className="py-2 px-2 text-[#64748B]">{p.paymentDate ? String(p.paymentDate).split("T")[0] : "—"}</td>
+                    <td className={`py-2 px-2 font-mono font-bold ${p.isReversed ? "line-through text-[#94A3B8]" : "text-[#111827] dark:text-white"}`}>
+                      ₹{Number(p.amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    </td>
+                    <td className="py-2 px-2 text-[#64748B]">{p.paymentMode || "—"}</td>
+                    <td className="py-2 px-2 text-[#64748B]">
+                      {p.sourceLabel}
+                      {p.referenceNo ? <span className="text-[#94A3B8]"> · {p.referenceNo}</span> : null}
+                    </td>
+                    <td className="py-2 px-2">
+                      {p.isReversed ? (
+                        <span className="inline-flex flex-col">
+                          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#94A3B8]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#94A3B8] shrink-0" />
+                            Reversed
+                          </span>
+                          {p.reversalReason ? (
+                            <span className="text-[10px] text-[#94A3B8] italic">
+                              {p.reversalReason}{p.reversedAt ? ` · ${String(p.reversedAt).split("T")[0]}` : ""}
+                            </span>
+                          ) : null}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#25776F] dark:text-teal-400">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#2F8E86] shrink-0" />
+                          Received
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-2 px-2 text-right">
+                      {p.isReversed ? (
+                        <span className="text-[#94A3B8]">—</span>
+                      ) : p.canReverseHere ? (
+                        canReversePayments ? (
+                          <button
+                            type="button"
+                            onClick={() => { setReverseTarget(p); setReverseReason(""); }}
+                            className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/30 text-[#D95C5C] border border-[#E5EAEB] dark:border-slate-700 rounded-lg text-xs font-bold transition cursor-pointer"
+                            title="Reverse this payment"
+                          >
+                            <RotateCcw className="w-3.5 h-3.5" />
+                            <span>Reverse</span>
+                          </button>
+                        ) : (
+                          <span className="text-[10px] text-[#94A3B8]">No edit access</span>
+                        )
+                      ) : (
+                        <span className="text-[10px] text-[#94A3B8] italic">reverse via the bill</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="py-6 text-center text-xs text-[#94A3B8]">No payments received against this GR yet.</div>
+        )}
+      </div>
+
+      {/* Reverse Payment confirm — GR number shown so the user knows exactly what they're reversing */}
+      {reverseTarget && (
+        <div
+          className="fixed inset-0 z-[1100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+          onMouseDown={(e) => { if (e.target === e.currentTarget && !reversing) setReverseTarget(null); }}
+        >
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-[#E5EAEB] dark:border-slate-800">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center bg-rose-100 dark:bg-rose-500/15">
+                <RotateCcw className="w-5 h-5 sm:w-6 sm:h-6 text-[#D95C5C]" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white leading-snug">Reverse payment?</h2>
+                <p className="mt-1 text-sm text-[#64748B] dark:text-slate-400 leading-relaxed">
+                  Reversing <span className="font-bold text-[#111827] dark:text-white">₹{Number(reverseTarget.amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>{" "}
+                  ({reverseTarget.sourceLabel}) on GR <span className="font-mono font-bold text-[#2F8E86]">{shipment.shipmentNo}</span>.
+                  This restores the amount as due and may unlock the bilty for editing.
+                </p>
+              </div>
+            </div>
+
+            <label className="block text-xs font-bold text-[#64748B] mt-4 mb-1">Reason <span className="text-[#D95C5C]">*</span></label>
+            <textarea
+              value={reverseReason}
+              onChange={(e) => setReverseReason(e.target.value)}
+              rows={2}
+              placeholder="e.g. wrong amount entered, duplicate receipt…"
+              className="w-full px-3 py-2 text-sm bg-[#F7F8F8] dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg focus:ring-1 focus:ring-[#2F8E86] focus:border-[#2F8E86] text-[#111827] dark:text-white placeholder:text-[#94A3B8] resize-none"
+            />
+
+            <div className="mt-5 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
+              <button
+                type="button"
+                disabled={reversing}
+                onClick={() => setReverseTarget(null)}
+                className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-semibold text-center text-[#64748B] dark:text-slate-300 bg-transparent hover:bg-[#F7F8F8] dark:hover:bg-slate-800 border border-[#E5EAEB] dark:border-slate-700 rounded-lg transition cursor-pointer disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={reversing}
+                onClick={submitReverse}
+                className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-semibold text-center text-white bg-[#D95C5C] hover:bg-[#B84848] rounded-lg transition cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-1.5"
+              >
+                {reversing ? <span className="w-3.5 h-3.5 rounded-full border-2 border-white border-b-transparent animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
+                <span>{reversing ? "Reversing…" : "Reverse payment"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Status Transition Modal */}
       {isStatusModalOpen && (
         <StatusTransitionModal
@@ -426,6 +727,40 @@ function ShipmentDetailsContent() {
         title={`Print Bilty ${shipment.shipmentNo}`}
         subtitle="Pick which copies to print and how to arrange them."
       />
+
+      {/* Attached Document Viewer — inline view (image or PDF), never a forced download */}
+      {docView && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+          onClick={closeDocView}
+        >
+          <div
+            className="relative bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/60">
+              <div className="flex items-center gap-2">
+                <FileText className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+                <span className="font-bold text-xs text-slate-800 dark:text-white">{docView.title || "Attached Document"}</span>
+              </div>
+              <button
+                type="button"
+                onClick={closeDocView}
+                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white rounded transition cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4 flex-1 overflow-auto flex items-center justify-center bg-slate-950 min-h-[300px]">
+              {docView.isImage ? (
+                <img src={docView.url} alt={docView.title} className="max-h-[75vh] max-w-full object-contain rounded shadow-lg" />
+              ) : (
+                <iframe src={docView.url} title={docView.title} className="w-full h-[75vh] rounded bg-white" />
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

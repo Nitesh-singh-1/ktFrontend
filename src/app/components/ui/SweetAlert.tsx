@@ -180,18 +180,18 @@ function SweetAlertDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-md w-full p-6 border border-[#E5EAEB] dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150"
+        className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-[#E5EAEB] dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150"
       >
-        <div className="flex items-start gap-4">
+        <div className="flex items-start gap-3 sm:gap-4">
           <div
-            className={`shrink-0 w-12 h-12 rounded-full flex items-center justify-center ${spec.bg}`}
+            className={`shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center ${spec.bg}`}
           >
-            <spec.Icon className={`w-6 h-6 ${spec.fg}`} aria-hidden />
+            <spec.Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${spec.fg}`} aria-hidden />
           </div>
           <div className="min-w-0 flex-1">
             <h2
               id={titleId}
-              className="text-lg font-bold text-[#111827] dark:text-white leading-snug"
+              className="text-base sm:text-lg font-bold text-[#111827] dark:text-white leading-snug break-words"
             >
               {payload.title}
             </h2>
@@ -203,13 +203,13 @@ function SweetAlertDialog({
           </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-end gap-2">
+        <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
           {isConfirm && (
             <button
               ref={cancelBtnRef}
               type="button"
               onClick={() => onClose(false)}
-              className="px-4 py-2 text-sm font-semibold text-[#64748B] dark:text-slate-300 bg-transparent hover:bg-[#F7F8F8] dark:hover:bg-slate-800 border border-[#E5EAEB] dark:border-slate-700 rounded-lg transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8E86]/30"
+              className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-semibold text-center text-[#64748B] dark:text-slate-300 bg-transparent hover:bg-[#F7F8F8] dark:hover:bg-slate-800 border border-[#E5EAEB] dark:border-slate-700 rounded-lg transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8E86]/30"
             >
               {cancelText}
             </button>
@@ -218,7 +218,7 @@ function SweetAlertDialog({
             ref={confirmBtnRef}
             type="button"
             onClick={() => onClose(true)}
-            className={`px-4 py-2 text-sm font-semibold text-white rounded-lg transition cursor-pointer focus:outline-none focus-visible:ring-2 ${confirmClass}`}
+            className={`w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-semibold text-center text-white rounded-lg transition cursor-pointer focus:outline-none focus-visible:ring-2 ${confirmClass}`}
           >
             {confirmText}
           </button>

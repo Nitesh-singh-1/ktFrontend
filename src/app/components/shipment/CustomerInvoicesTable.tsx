@@ -5,6 +5,8 @@ import { CreateConsignmentInvoiceReferenceRequest } from "@/types/shipment";
 import { Receipt, Plus, Camera, FileText, X, Trash2, Download, Image as ImageIcon } from "lucide-react";
 import DatePicker from "@/app/components/ui/DatePicker";
 import CustomSelect from "@/app/components/ui/CustomSelect";
+import { filesService } from "services/filesService";
+import { toast } from "@/context/ToastContext";
 
 interface CustomerInvoicesTableProps {
   invoices: CreateConsignmentInvoiceReferenceRequest[];
@@ -17,7 +19,11 @@ export default function CustomerInvoicesTable({
   onChange,
   disabled = false,
 }: CustomerInvoicesTableProps) {
-  const [previewImage, setPreviewImage] = useState<{ url: string; title: string } | null>(null);
+  const [previewImage, setPreviewImage] = useState<{ url: string; title: string; isImage: boolean } | null>(null);
+  const [uploadingRows, setUploadingRows] = useState<Set<number>>(new Set());
+  // Locally-renderable URLs per row (blob for a just-uploaded file, or an auth-fetched
+  // blob for a stored doc) — the serve endpoint is tenant-private so <img src> can't hit it directly.
+  const [previewUrls, setPreviewUrls] = useState<Record<number, { url: string; isImage: boolean }>>({});
   const fileInputRefs = useRef<{ [key: number]: HTMLInputElement | null }>({});
 
   const handleAddRow = () => {
@@ -72,17 +78,76 @@ export default function CustomerInvoicesTable({
     onChange(updated);
   };
 
-  const handleFileUpload = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
+  const setRowUploading = (index: number, on: boolean) => {
+    setUploadingRows((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(index);
+      else next.delete(index);
+      return next;
+    });
+  };
+
+  const handleFileUpload = async (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Read as Base64 Data URL
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = reader.result as string;
-      handleFieldChange(index, "documentUrl", dataUrl);
-    };
-    reader.readAsDataURL(file);
+    // Upload to tenant object storage (MinIO/S3) and persist the canonical object key
+    // (documentPath) plus the serve URL (documentUrl). No more base64-in-the-DB for
+    // money-critical tax-invoice scans.
+    const row = invoices[index];
+    const reference = (row?.customerInvoiceNo || "").trim() || undefined;
+    const documentType = row?.documentType || "TaxInvoice";
+
+    setRowUploading(index, true);
+    try {
+      const uploaded = await filesService.upload(file, documentType, reference);
+      const updated = invoices.map((item, i) =>
+        i === index ? { ...item, documentPath: uploaded.objectKey, documentUrl: uploaded.url } : item,
+      );
+      onChange(updated);
+      // Keep a local blob for instant, auth-free preview of what was just uploaded.
+      setPreviewUrls((p) => ({ ...p, [index]: { url: URL.createObjectURL(file), isImage: file.type.startsWith("image/") } }));
+    } catch (err: any) {
+      toast.error(err?.message || "Could not upload the document. Please try again.");
+    } finally {
+      setRowUploading(index, false);
+      // allow re-selecting the same file after an error
+      if (fileInputRefs.current[index]) fileInputRefs.current[index]!.value = "";
+    }
+  };
+
+  const openPreview = async (index: number, inv: CreateConsignmentInvoiceReferenceRequest) => {
+    const title = `Customer Bill ${inv.customerInvoiceNo || `#${index + 1}`}`;
+    const local = previewUrls[index];
+    if (local) {
+      setPreviewImage({ url: local.url, title, isImage: local.isImage });
+      return;
+    }
+    // Legacy base64 data-URI rows render directly.
+    if (inv.documentUrl && inv.documentUrl.startsWith("data:")) {
+      setPreviewImage({ url: inv.documentUrl, title, isImage: inv.documentUrl.startsWith("data:image") });
+      return;
+    }
+    // Stored object: fetch with auth into a blob, cache it, then show.
+    if (inv.documentPath) {
+      try {
+        const fetched = await filesService.fetchObjectUrl(inv.documentPath);
+        setPreviewUrls((p) => ({ ...p, [index]: fetched }));
+        setPreviewImage({ url: fetched.url, title, isImage: fetched.isImage });
+      } catch (err: any) {
+        toast.error(err?.message || "Could not open the document.");
+      }
+    }
+  };
+
+  const clearDoc = (index: number) => {
+    const updated = invoices.map((item, i) => (i === index ? { ...item, documentUrl: "", documentPath: "" } : item));
+    onChange(updated);
+    setPreviewUrls((p) => {
+      const next = { ...p };
+      delete next[index];
+      return next;
+    });
   };
 
   const totalDeclaredValue = invoices.reduce(
@@ -267,35 +332,27 @@ export default function CustomerInvoicesTable({
                     onChange={(e) => handleFileUpload(idx, e)}
                   />
 
-                  {inv.documentUrl ? (
+                  {uploadingRows.has(idx) ? (
+                    <span className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 text-xs text-[#64748B] dark:text-slate-400">
+                      <span className="w-3.5 h-3.5 rounded-full border-2 border-[#2F8E86] border-b-transparent animate-spin" />
+                      Uploading…
+                    </span>
+                  ) : inv.documentPath || inv.documentUrl ? (
                     <div className="flex items-center justify-center gap-1.5">
                       <button
                         type="button"
-                        onClick={() =>
-                          setPreviewImage({
-                            url: inv.documentUrl!,
-                            title: `Customer Bill ${inv.customerInvoiceNo || `#${idx + 1}`}`,
-                          })
-                        }
+                        onClick={() => openPreview(idx, inv)}
                         className="group relative inline-flex items-center justify-center gap-1.5 h-9 px-2.5 bg-[#E7F1F2] dark:bg-slate-800 hover:bg-[#D9E2E3] dark:hover:bg-slate-700 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-[#25776F] dark:text-[#2F8E86] text-xs font-bold transition cursor-pointer shadow-2xs"
-                        title="Click to zoom bill photo"
+                        title="Click to view bill"
                       >
-                        {inv.documentUrl.startsWith("data:image") ? (
-                          <img
-                            src={inv.documentUrl}
-                            alt="Bill preview"
-                            className="w-4 h-4 object-cover rounded shadow-2xs"
-                          />
-                        ) : (
-                          <FileText className="w-3.5 h-3.5" />
-                        )}
+                        <FileText className="w-3.5 h-3.5" />
                         <span>View Photo</span>
                       </button>
 
                       {!disabled && (
                         <button
                           type="button"
-                          onClick={() => handleFieldChange(idx, "documentUrl", "")}
+                          onClick={() => clearDoc(idx)}
                           className="h-9 w-8 flex items-center justify-center rounded-lg text-[#94A3B8] hover:text-[#D95C5C] hover:bg-red-50 dark:hover:bg-red-950/30 transition cursor-pointer"
                           title="Remove photo"
                         >
@@ -381,7 +438,7 @@ export default function CustomerInvoicesTable({
               </div>
             </div>
             <div className="p-4 flex-1 overflow-auto flex items-center justify-center bg-slate-950 min-h-[300px]">
-              {previewImage.url.startsWith("data:image") ? (
+              {previewImage.isImage ? (
                 <img
                   src={previewImage.url}
                   alt={previewImage.title}

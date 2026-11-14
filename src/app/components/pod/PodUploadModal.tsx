@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { UploadPodRequest, PodPendingShipmentDto } from "@/types/tms";
+import { filesService } from "services/filesService";
 import { podService } from "services/podService";
 import { Dropdown } from "@/app/components/ui/Dropdown";
 import { FileCheck, PenTool, X, Upload, FileText } from "lucide-react";
@@ -30,7 +31,10 @@ export default function PodUploadModal({
   const [receiverAadharOrId, setReceiverAadharOrId] = useState("");
   const [deliveryDate, setDeliveryDate] = useState(new Date().toISOString().split("T")[0]);
   const [documentUrl, setDocumentUrl] = useState("");
+  const [documentPath, setDocumentPath] = useState("");
   const [documentName, setDocumentName] = useState("");
+  const [docPreview, setDocPreview] = useState<string | null>(null);
+  const [docUploading, setDocUploading] = useState(false);
   const [remarks, setRemarks] = useState("");
 
   // Canvas Signature State
@@ -54,7 +58,7 @@ export default function PodUploadModal({
     }
   };
 
-  const handleDocumentUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleDocumentUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 4 * 1024 * 1024) {
@@ -62,14 +66,24 @@ export default function PodUploadModal({
       e.target.value = "";
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      setDocumentUrl(typeof reader.result === "string" ? reader.result : "");
+    // Upload to tenant object storage (MinIO/S3); persist the object key (documentPath)
+    // + serve URL (documentUrl). No base64-in-DB for proof-of-delivery scans.
+    const reference =
+      shipments.find((s) => s.id === shipmentId)?.shipmentNo || (shipmentId ? String(shipmentId) : undefined);
+    setDocUploading(true);
+    setError("");
+    try {
+      const uploaded = await filesService.upload(file, "POD", reference);
+      setDocumentUrl(uploaded.url);
+      setDocumentPath(uploaded.objectKey);
       setDocumentName(file.name);
-      setError("");
-    };
-    reader.onerror = () => setError("Could not read the selected file.");
-    reader.readAsDataURL(file);
+      setDocPreview(file.type.startsWith("image/") ? URL.createObjectURL(file) : null);
+    } catch (err: any) {
+      setError(err?.message || "Could not upload the POD document. Please try again.");
+    } finally {
+      setDocUploading(false);
+      e.target.value = "";
+    }
   };
 
   if (!isOpen) return null;
@@ -155,6 +169,7 @@ export default function PodUploadModal({
         receiverMobile: receiverMobile.trim() || undefined,
         receiverAadharOrId: receiverAadharOrId.trim() || undefined,
         documentUrl: documentUrl.trim() || undefined,
+        documentPath: documentPath.trim() || undefined,
         signatureUrl,
         remarks: remarks.trim() || undefined,
       };
@@ -318,19 +333,24 @@ export default function PodUploadModal({
             <label className="block text-xs font-bold text-[#64748B] mb-1">
               Scanned POD / Delivery Receipt (photo or PDF)
             </label>
-            {documentUrl ? (
+            {docUploading ? (
+              <div className="flex items-center justify-center gap-2 p-3 border border-dashed border-[#D9E2E3] rounded-lg text-xs font-semibold text-[#64748B]">
+                <span className="w-4 h-4 rounded-full border-2 border-[#2F8E86] border-b-transparent animate-spin" />
+                Uploading…
+              </div>
+            ) : documentUrl ? (
               <div className="flex items-center justify-between gap-3 p-3 bg-[#F7F8F8] border border-[#D9E2E3] rounded-lg">
                 <div className="flex items-center gap-2 min-w-0">
                   <FileText className="w-4 h-4 text-[#2F8E86] shrink-0" />
                   <span className="text-xs font-semibold text-[#111827] truncate">{documentName || "POD document attached"}</span>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  {documentUrl.startsWith("data:image") && (
-                    <img src={documentUrl} alt="POD" className="h-8 w-8 object-cover rounded border border-[#D9E2E3]" />
+                  {docPreview && (
+                    <img src={docPreview} alt="POD" className="h-8 w-8 object-cover rounded border border-[#D9E2E3]" />
                   )}
                   <button
                     type="button"
-                    onClick={() => { setDocumentUrl(""); setDocumentName(""); }}
+                    onClick={() => { setDocumentUrl(""); setDocumentPath(""); setDocumentName(""); setDocPreview(null); }}
                     className="text-[11px] font-bold text-[#D95C5C] hover:underline cursor-pointer"
                   >
                     Remove
