@@ -22,6 +22,11 @@ name: Deploy frontend
 on:
   push:
     branches: [main]
+  # Manual trigger. GitHub only offers "Re-run jobs" for 30 days after a run, so without
+  # this there is no way to redeploy main's existing code — for example after setting or
+  # changing the NEXT_PUBLIC_API_URL repo variable, which is baked into the bundle at
+  # build time — except by inventing a commit.
+  workflow_dispatch:
 
 concurrency:
   group: deploy-frontend
