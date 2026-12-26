@@ -260,6 +260,14 @@ const LoginPage = () => {
               )}
             </button>
           </form>
+
+          {/* Entry point for a prospect with no account yet: pick a plan, then sign up and pay. */}
+          <p className="mt-5 pt-4 border-t border-[#D9E2E3] dark:border-slate-700 text-center text-xs text-[#64748B] dark:text-slate-400">
+            New here?{" "}
+            <Link href="/pricing" className="font-semibold text-[#2F8E86] hover:underline">
+              View plans &amp; create your organization
+            </Link>
+          </p>
         </div>
 
         {/* Footer Security & Legal Links */}

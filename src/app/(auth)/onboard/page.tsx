@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Building2, Zap, Eye, EyeOff, User, Lock, ArrowRight, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Building2, Zap, Eye, EyeOff, User, Lock, ArrowRight, AlertCircle, CheckCircle2, Tag } from "lucide-react";
 import { tenantService } from "services/tenantService";
 import { authService } from "services/authService";
 import { TenantOnboardingRequest } from "@/types/shipment";
@@ -11,8 +11,17 @@ import BrandLogo from "@/app/components/ui/BrandLogo";
 import { sanitizeMobile, validateMobile, validateEmail, firstError } from "@/utils/validation";
 import { useUsernameAvailability } from "@/utils/useUsernameAvailability";
 
-export default function OnboardPage() {
+function OnboardForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // Plan chosen on the public pricing page (/pricing?plan=Professional). Carried through signup so
+  // the new tenant lands on its plan, then straight into the payment step. Absent ⇒ the backend
+  // applies its own default and we send the customer to the dashboard as before.
+  const chosenPlan = (searchParams.get("plan") || "").trim();
+  // Carried through from /pricing so someone who came for the annual rate isn't silently
+  // handed a monthly checkout two screens later.
+  const chosenCycle = (searchParams.get("cycle") || "").trim();
 
   // Public self-signup is for logged-out prospects only. A signed-in user already belongs to an org
   // and must not create another one here; platform operators onboard clients from the in-app console.
@@ -113,13 +122,27 @@ export default function OnboardPage() {
 
     try {
       setLoading(true);
-      const res = await tenantService.onboard(formData);
+      const res = await tenantService.onboard(
+        chosenPlan ? { ...formData, planTier: chosenPlan } : formData,
+      );
 
       if (res.success) {
-        setSuccessMsg("Organization provisioned successfully! Directing to dashboard...");
-        setTimeout(() => {
-          router.push("/dashboard");
-        }, 1200);
+        // onboard() already stored the session, so the new admin is signed in. When they picked a
+        // plan on /pricing, hand off to the payment step instead of dropping them in the app.
+        if (chosenPlan) {
+          setSuccessMsg("Organization created! Taking you to payment...");
+          setTimeout(() => {
+            router.push(
+              `/onboard/payment?plan=${encodeURIComponent(chosenPlan)}` +
+                (chosenCycle ? `&cycle=${encodeURIComponent(chosenCycle)}` : ""),
+            );
+          }, 1000);
+        } else {
+          setSuccessMsg("Organization provisioned successfully! Directing to dashboard...");
+          setTimeout(() => {
+            router.push("/dashboard");
+          }, 1200);
+        }
       } else {
         setError(res.message || "Failed to onboard organization. Please try again.");
       }
@@ -195,6 +218,19 @@ export default function OnboardPage() {
             <p className="text-sm text-[#64748B] mt-1.5">
               Set up your fleet company account and provision your master administrator credentials.
             </p>
+
+            {/* Plan carried over from /pricing — confirms what they're about to pay for. */}
+            {chosenPlan && (
+              <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 bg-[#E7F1F2] border border-[#2F8E86]/30 rounded-xl">
+                <Tag className="w-3.5 h-3.5 text-[#2F8E86] shrink-0" />
+                <span className="text-xs font-semibold text-[#25776F]">
+                  {chosenPlan} plan selected — you&apos;ll pay after this step
+                </span>
+                <Link href="/pricing" className="text-[11px] font-semibold text-[#64748B] hover:text-[#111827] underline">
+                  change
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* Form */}
@@ -403,5 +439,21 @@ export default function OnboardPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+// useSearchParams (for the ?plan= handoff from /pricing) must sit under a Suspense
+// boundary, otherwise the app-router build bails out of static prerendering.
+export default function OnboardPage() {
+  return (
+    <React.Suspense
+      fallback={
+        <div className="min-h-screen w-full flex items-center justify-center bg-[#F7F8F8]">
+          <div className="w-10 h-10 border-3 border-[#2F8E86] border-t-transparent rounded-full animate-spin" />
+        </div>
+      }
+    >
+      <OnboardForm />
+    </React.Suspense>
   );
 }

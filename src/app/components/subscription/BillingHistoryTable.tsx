@@ -1,0 +1,127 @@
+"use client";
+
+import React from "react";
+import { Receipt, Copy, Check } from "lucide-react";
+import { DataTable, DataTableColumn } from "@/app/components/ui/DataTable";
+import { BillingOrder } from "@/types/billing";
+import { formatCurrency, formatDate } from "@/utils/configFormatter";
+
+// TASK-008 — billing history (orders ledger). Read-only; reuses the shared
+// <DataTable> so the card chrome, empty state, and mobile overflow are consistent.
+
+function StatusCell({ status }: { status: string }) {
+  const s = (status || "").toLowerCase();
+  const map: Record<string, { cls: string; dot: string }> = {
+    paid: { cls: "text-[#25776F] dark:text-teal-400", dot: "bg-[#2F8E86]" },
+    created: { cls: "text-[#B45309] dark:text-amber-400", dot: "bg-[#E8A13A]" },
+    failed: { cls: "text-[#D95C5C]", dot: "bg-[#D95C5C]" },
+    expired: { cls: "text-[#94A3B8] dark:text-slate-400", dot: "bg-[#94A3B8]" },
+  };
+  const v = map[s] || map.expired;
+  return (
+    <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${v.cls}`}>
+      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${v.dot}`} />
+      <span>{status}</span>
+    </span>
+  );
+}
+
+/** Gateway order id, truncated for the table but copyable in full. */
+function OrderRefCell({ id }: { id: string }) {
+  const [copied, setCopied] = React.useState(false);
+
+  if (!id) return <span className="text-[#94A3B8] dark:text-slate-500">—</span>;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(id);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      /* clipboard blocked (insecure origin / denied) — the title attribute still shows it in full */
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      title={`${id} — click to copy`}
+      className="group inline-flex items-center gap-1.5 font-mono text-[10px] text-[#64748B] dark:text-slate-400 hover:text-[#2F8E86] dark:hover:text-teal-400 transition cursor-pointer max-w-[140px]"
+    >
+      <span className="truncate">{id}</span>
+      {copied ? (
+        <Check className="w-3 h-3 shrink-0 text-[#2F8E86]" />
+      ) : (
+        <Copy className="w-3 h-3 shrink-0 opacity-0 group-hover:opacity-100 transition" />
+      )}
+    </button>
+  );
+}
+
+const PURPOSE_LABEL: Record<string, string> = {
+  PlanSubscribe: "New subscription",
+  PlanRenew: "Renewal",
+  PlanUpgrade: "Plan change",
+};
+
+export function BillingHistoryTable({ orders, loading }: { orders: BillingOrder[]; loading: boolean }) {
+  const columns: DataTableColumn<BillingOrder>[] = [
+    {
+      key: "createdAt",
+      header: "Date",
+      render: (o) => <span className="text-[#111827] dark:text-slate-200">{formatDate(o.createdAt)}</span>,
+    },
+    {
+      key: "planName",
+      header: "Plan",
+      render: (o) => <span className="font-semibold text-[#111827] dark:text-white">{o.planName || "—"}</span>,
+    },
+    {
+      key: "purpose",
+      header: "Type",
+      render: (o) => (
+        <span className="text-[#64748B] dark:text-slate-400">{PURPOSE_LABEL[o.purpose] || o.purpose}</span>
+      ),
+    },
+    {
+      key: "amount",
+      header: "Amount",
+      align: "right",
+      render: (o) => (
+        <span className="font-semibold text-[#111827] dark:text-white tabular-nums">{formatCurrency(o.amount)}</span>
+      ),
+    },
+    { key: "status", header: "Status", render: (o) => <StatusCell status={o.status} /> },
+    {
+      key: "paidAt",
+      header: "Paid on",
+      render: (o) => (
+        <span className="text-[#64748B] dark:text-slate-400">{o.paidAt ? formatDate(o.paidAt) : "—"}</span>
+      ),
+    },
+    {
+      // The gateway id is what support and the Razorpay dashboard both key on, so it has to be
+      // readable and copyable from here — otherwise reconciling a disputed charge means a DB query.
+      key: "razorpayOrderId",
+      header: "Reference",
+      render: (o) => <OrderRefCell id={o.razorpayOrderId} />,
+    },
+  ];
+
+  return (
+    <DataTable<BillingOrder>
+      title="Billing history"
+      columns={columns}
+      data={orders}
+      rowKey={(o) => o.id}
+      loading={loading}
+      loadingText="Loading billing history…"
+      emptyIcon={<Receipt className="w-6 h-6" />}
+      emptyTitle="No billing history yet"
+      emptyMessage="Your subscription payments will appear here once you renew or upgrade."
+    />
+  );
+}
+
+export default BillingHistoryTable;
