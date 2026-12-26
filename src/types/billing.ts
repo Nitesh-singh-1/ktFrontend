@@ -61,7 +61,12 @@ export interface CheckoutResponse {
   billingOrderId: number;
   razorpayOrderId: string;
   /** PUBLIC Razorpay key id (never the secret). Empty in Mock mode. */
-  keyId: string;
+  /**
+   * Public Razorpay key, or null when this environment has no usable gateway key.
+   * Null is the signal to fall back to the dev simulator or report payment unavailable —
+   * the server withholds the key rather than sending a placeholder Razorpay would reject.
+   */
+  keyId: string | null;
   /** Amount in paise (Razorpay smallest unit). */
   amount: number;
   currency: string;
