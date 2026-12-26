@@ -204,6 +204,18 @@ export default function PricingPage() {
           {" · "}
           Payments are processed securely by Razorpay.
         </p>
+
+        {/* Policy links — a buyer decides here, so the terms that govern the
+            purchase are reachable from this page, not only from the footer. */}
+        <div className="mt-4 flex items-center justify-center gap-3 flex-wrap text-xs text-[#94A3B8] dark:text-slate-500">
+          <Link href="/terms" className="hover:text-[#2F8E86] font-medium">Terms of Service</Link>
+          <span>•</span>
+          <Link href="/refund" className="hover:text-[#2F8E86] font-medium">Refund &amp; Cancellation</Link>
+          <span>•</span>
+          <Link href="/privacy" className="hover:text-[#2F8E86] font-medium">Privacy Policy</Link>
+          <span>•</span>
+          <Link href="/contact" className="hover:text-[#2F8E86] font-medium">Contact Us</Link>
+        </div>
       </main>
     </div>
   );

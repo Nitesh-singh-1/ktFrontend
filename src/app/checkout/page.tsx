@@ -368,6 +368,17 @@ function CheckoutScreen() {
                   : "Details stay in your browser. Only the method name reaches the server."}
               </span>
             </p>
+
+            {/* The terms that govern this purchase, reachable at the moment of paying. */}
+            <p className="text-center text-[10px] text-[#94A3B8] dark:text-slate-500">
+              By paying you accept our{" "}
+              <Link href="/terms" className="font-semibold text-[#2F8E86] hover:underline">Terms</Link>
+              {" and "}
+              <Link href="/refund" className="font-semibold text-[#2F8E86] hover:underline">
+                Refund &amp; Cancellation Policy
+              </Link>
+              . Nothing is auto-debited.
+            </p>
           </div>
         </section>
         </div>

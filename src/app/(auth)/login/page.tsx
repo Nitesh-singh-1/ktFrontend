@@ -277,7 +277,7 @@ const LoginPage = () => {
             <span>256-Bit SSL Workspace</span>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 flex-wrap justify-center">
             <Link href="/terms" className="hover:text-[#111827] transition">
               Terms
             </Link>
@@ -286,12 +286,13 @@ const LoginPage = () => {
               Privacy
             </Link>
             <span>•</span>
-            <a
-              href="mailto:support@fleetpulse.io"
-              className="hover:text-[#111827] transition"
-            >
-              Support
-            </a>
+            <Link href="/refund" className="hover:text-[#111827] transition">
+              Refunds
+            </Link>
+            <span>•</span>
+            <Link href="/contact" className="hover:text-[#111827] transition">
+              Contact
+            </Link>
           </div>
         </footer>
       </section>

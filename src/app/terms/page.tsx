@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, FileText, CheckCircle2, AlertCircle, Building2, Lock, Scale } from "lucide-react";
 import BrandLogo from "@/app/components/ui/BrandLogo";
+import { COMPANY } from "@/app/config/company";
 
 export default function TermsOfServicePage() {
   return (
@@ -153,8 +154,8 @@ export default function TermsOfServicePage() {
         {/* Contact Strip */}
         <div className="mt-8 text-center text-xs text-[#64748B] dark:text-slate-400">
           Questions regarding our Terms? Contact our compliance desk at{" "}
-          <a href="mailto:support@fleetpulse.io" className="text-[#2F8E86] font-semibold hover:underline">
-            support@fleetpulse.io
+          <a href={`mailto:${COMPANY.email.support}`} className="text-[#2F8E86] font-semibold hover:underline">
+            {COMPANY.email.support}
           </a>
         </div>
       </main>
@@ -163,10 +164,14 @@ export default function TermsOfServicePage() {
       <footer className="border-t border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900 py-6 text-center text-xs text-[#64748B] dark:text-slate-400">
         <div className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>© {new Date().getFullYear()} FleetPulse TMS. All rights reserved.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 flex-wrap justify-center">
             <Link href="/terms" className="hover:text-[#111827] dark:hover:text-white font-medium">Terms</Link>
             <span>•</span>
             <Link href="/privacy" className="hover:text-[#111827] dark:hover:text-white font-medium">Privacy Policy</Link>
+            <span>•</span>
+            <Link href="/refund" className="hover:text-[#111827] dark:hover:text-white font-medium">Refund Policy</Link>
+            <span>•</span>
+            <Link href="/contact" className="hover:text-[#111827] dark:hover:text-white font-medium">Contact</Link>
             <span>•</span>
             <Link href="/login" className="hover:text-[#111827] dark:hover:text-white font-medium">Login</Link>
           </div>

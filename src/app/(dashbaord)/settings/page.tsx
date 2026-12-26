@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { COMPANY } from "@/app/config/company";
 import {
   configService,
   TenantConfiguration,
@@ -191,7 +192,7 @@ export default function SettingsPage() {
     general: {
       companyName: "FleetPulse Logistics",
       legalName: "FleetPulse Logistics Network Private Limited",
-      supportEmail: "support@fleetpulse.io",
+      supportEmail: COMPANY.email.support,
       supportPhone: "+91 98765 43210",
       logoUrl: "",
       faviconUrl: "",
