@@ -1,5 +1,6 @@
 "use client";
 
+import PagePermissionGuard from "@/app/components/ui/PagePermissionGuard";
 import React, { useState, useEffect, useMemo } from "react";
 import { BusinessAnalytics, TopCustomer, VehicleProfit, BranchProfit } from "@/types/analytics";
 import { analyticsService } from "services/analyticsService";
@@ -62,7 +63,7 @@ function inr2(n: number): string {
   return `₹${(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-export default function AnalyticsPage() {
+function AnalyticsContent() {
   const [data, setData] = useState<BusinessAnalytics>(EMPTY);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -428,5 +429,13 @@ export default function AnalyticsPage() {
         ]}
       />
     </div>
+  );
+}
+
+export default function AnalyticsPage() {
+  return (
+    <PagePermissionGuard permission="analytics.view" moduleName="Analytics">
+      <AnalyticsContent />
+    </PagePermissionGuard>
   );
 }

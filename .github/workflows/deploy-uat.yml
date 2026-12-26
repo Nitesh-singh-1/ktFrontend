@@ -11,7 +11,7 @@
 #   SSH_HOST, SSH_USER, SSH_PRIVATE_KEY
 #
 # Optional repo VARIABLE:
-#   NEXT_PUBLIC_API_URL_UAT   Defaults to http://129.121.132.103:8081/api
+#   NEXT_PUBLIC_API_URL_UAT   Defaults to https://uat-api.fleetpulse.nitsoltech.com/api
 #                             (UAT's own backend port — NOT prod's 8080).
 
 name: Deploy frontend (UAT)
@@ -54,7 +54,7 @@ jobs:
           file: ./Dockerfile
           push: true
           build-args: |
-            NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL_UAT || 'http://129.121.132.103:8081/api' }}
+            NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL_UAT || 'https://uat-api.fleetpulse.nitsoltech.com/api' }}
           tags: |
             ${{ env.IMAGE }}:uat
             ${{ env.IMAGE }}:uat-${{ github.sha }}

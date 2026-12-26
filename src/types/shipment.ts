@@ -486,6 +486,8 @@ export interface TenantOnboardingRequest {
   adminFullName: string;
   adminMobile?: string;
   adminEmail?: string;
+  /** Plan tier chosen on the public pricing page. Backend defaults it when omitted. */
+  planTier?: string;
 }
 
 export interface UserDto {

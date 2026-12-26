@@ -1,5 +1,6 @@
 "use client";
 
+import PagePermissionGuard from "@/app/components/ui/PagePermissionGuard";
 import { useState, useEffect } from "react";
 import { apiService } from "../../../../services/apiservice";
 import { useRouter } from "next/navigation";
@@ -58,7 +59,7 @@ interface RevenueStats {
   outstandingDue?: number;
 }
 
-export default function DashboardPage() {
+function DashboardContent() {
   const router = useRouter();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [revenue, setRevenue] = useState<RevenueStats | null>({
@@ -533,5 +534,12 @@ export default function DashboardPage() {
         </div>
       </div>
     </div>
+  );
+}
+export default function DashboardPage() {
+  return (
+    <PagePermissionGuard permission="dashboard.view" moduleName="Dashboard">
+      <DashboardContent />
+    </PagePermissionGuard>
   );
 }

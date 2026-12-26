@@ -26,7 +26,7 @@ import GstRegistrationModal from "@/app/components/gst/GstRegistrationModal";
 
 export default function GstRegistrationsListPage() {
   return (
-    <PagePermissionGuard permission="settings.manage" moduleName="GST Registrations">
+    <PagePermissionGuard permission="system.gst_registrations.view" moduleName="GST Registrations">
       <GstRegistrationsListInner />
     </PagePermissionGuard>
   );

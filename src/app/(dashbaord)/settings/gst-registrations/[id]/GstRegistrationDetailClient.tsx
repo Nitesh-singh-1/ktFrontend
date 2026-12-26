@@ -28,7 +28,7 @@ type Tab = "overview" | "history";
 
 export default function GstRegistrationDetailClient() {
   return (
-    <PagePermissionGuard permission="settings.manage" moduleName="GST Registrations">
+    <PagePermissionGuard permission="system.gst_registrations.view" moduleName="GST Registrations">
       <DetailInner />
     </PagePermissionGuard>
   );
