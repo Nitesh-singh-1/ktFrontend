@@ -247,23 +247,23 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-[#D9E2E3] dark:border-slate-800 w-full max-w-4xl overflow-visible my-4 animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-fp-border dark:border-slate-800 w-full max-w-4xl overflow-visible my-4 animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="px-6 py-3.5 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900 rounded-t-2xl">
+        <div className="px-6 py-3.5 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900 rounded-t-2xl">
           <div>
-            <h2 className="text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="p-1.5 bg-[#E7F1F2] text-[#2F8E86] rounded-lg">
-                <Users className="w-4 h-4 text-[#2F8E86]" />
+            <h2 className="text-base font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="p-1.5 bg-fp-primary-soft text-fp-primary rounded-lg">
+                <Users className="w-4 h-4 text-fp-primary" />
               </span>
               <span>{initialParty ? "Edit Master Party / Customer" : "Add New Master Party (Consignor / Consignee)"}</span>
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">
               Maintain company directory with automated alias, GST & PAN formatting.
             </p>
           </div>
           <button
             onClick={onClose}
-            className="text-[#94A3B8] hover:text-[#111827] dark:hover:text-white p-1.5 rounded-lg hover:bg-[#F7F8F8] dark:hover:bg-slate-800 transition cursor-pointer"
+            className="text-fp-text-muted hover:text-fp-text-primary dark:hover:text-white p-1.5 rounded-lg hover:bg-fp-background dark:hover:bg-slate-800 transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -273,7 +273,7 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
         <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-visible rounded-b-2xl">
           {error && (
             <div className="p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-300 text-xs font-semibold flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-[#D95C5C] shrink-0" />
+              <AlertTriangle className="w-4 h-4 text-fp-error shrink-0" />
               <span>{error}</span>
             </div>
           )}
@@ -281,7 +281,7 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
           {/* Row 1: Company Name & Alias */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Company / Party Name *
               </label>
               <input
@@ -290,16 +290,16 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
                 placeholder="e.g. ABC Cargo & Logistics Ltd."
                 value={name}
                 onChange={(e) => handleNameChange(e.target.value)}
-                className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-semibold text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-semibold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-bold text-[#111827] dark:text-slate-300">
+                <label className="text-xs font-bold text-fp-text-primary dark:text-slate-300">
                   Party Alias / Code
                 </label>
-                <span className="text-[10px] text-[#2F8E86] font-semibold">Auto-generated</span>
+                <span className="text-[10px] text-fp-primary font-semibold">Auto-generated</span>
               </div>
               <input
                 type="text"
@@ -309,15 +309,15 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
                   setCode(e.target.value.toUpperCase());
                   setIsCodeAutoGenerated(false);
                 }}
-                className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-[#2F8E86] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-fp-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
           </div>
 
           {/* Row 2: Role Type & Default Term */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#F7F8F8] dark:bg-slate-800/40 p-3.5 rounded-xl border border-[#E5EAEB] dark:border-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-fp-background dark:bg-slate-800/40 p-3.5 rounded-xl border border-fp-border-light dark:border-slate-800">
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1.5">
                 Party Role (Interchangeable)
               </label>
               <div className="grid grid-cols-3 gap-1.5">
@@ -332,8 +332,8 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
                     onClick={() => setPartyType(item.value)}
                     className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border transition text-center cursor-pointer ${
                       partyType === item.value
-                        ? "bg-[#2F8E86] text-white border-[#2F8E86] shadow-2xs"
-                        : "bg-white dark:bg-slate-800 text-[#64748B] dark:text-slate-300 border-[#D9E2E3] dark:border-slate-700 hover:bg-[#F5FAFA]"
+                        ? "bg-fp-primary text-white border-fp-primary shadow-2xs"
+                        : "bg-white dark:bg-slate-800 text-fp-text-secondary dark:text-slate-300 border-fp-border dark:border-slate-700 hover:bg-fp-primary-wash"
                     }`}
                   >
                     {item.label}
@@ -343,7 +343,7 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1.5">
                 Default Payment Term
               </label>
               <CustomSelect
@@ -363,10 +363,10 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-bold text-[#111827] dark:text-slate-300">
+                <label className="text-xs font-bold text-fp-text-primary dark:text-slate-300">
                   GSTIN (15 Digits)
                 </label>
-                <span className="text-[10px] text-[#94A3B8]">e.g. 27AAACB1234F1Z1</span>
+                <span className="text-[10px] text-fp-text-muted">e.g. 27AAACB1234F1Z1</span>
               </div>
               <input
                 type="text"
@@ -374,16 +374,16 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
                 placeholder="27AAACB1234F1Z1"
                 value={gstNo}
                 onChange={(e) => handleGstChange(e.target.value)}
-                className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] uppercase"
+                className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary uppercase"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-bold text-[#111827] dark:text-slate-300">
+                <label className="text-xs font-bold text-fp-text-primary dark:text-slate-300">
                   PAN Number (10 Chars)
                 </label>
-                <span className="text-[10px] text-[#94A3B8]">e.g. AAACB1234F</span>
+                <span className="text-[10px] text-fp-text-muted">e.g. AAACB1234F</span>
               </div>
               <input
                 type="text"
@@ -391,12 +391,12 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
                 placeholder="AAACB1234F"
                 value={panNo}
                 onChange={(e) => handlePanChange(e.target.value)}
-                className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] uppercase"
+                className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary uppercase"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Credit Limit (₹)
               </label>
               <input
@@ -405,7 +405,7 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
                 placeholder="0"
                 value={creditLimit || ""}
                 onChange={(e) => setCreditLimit(Number(e.target.value))}
-                className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-semibold text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-semibold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
           </div>
@@ -413,7 +413,7 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
           {/* Row 4: Contacts (Person, Mobile, Email) */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Contact Person
               </label>
               <input
@@ -421,16 +421,16 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
                 placeholder="e.g. Rajesh Sharma"
                 value={contactPerson}
                 onChange={(e) => setContactPerson(e.target.value)}
-                className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-bold text-[#111827] dark:text-slate-300">
+                <label className="text-xs font-bold text-fp-text-primary dark:text-slate-300">
                   Mobile (10 Digits)
                 </label>
-                <span className="text-[10px] text-[#94A3B8] font-mono">
+                <span className="text-[10px] text-fp-text-muted font-mono">
                   {mobile.length}/10
                 </span>
               </div>
@@ -440,12 +440,12 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
                 placeholder="9876543210"
                 value={mobile}
                 onChange={(e) => handleMobileChange(e.target.value)}
-                className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Email Address
               </label>
               <input
@@ -453,14 +453,14 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
                 placeholder="billing@abccargo.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
           </div>
 
           {/* Row 5: Premises Address */}
           <div>
-            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
               Premises / Street Address
             </label>
             <input
@@ -468,14 +468,14 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
               placeholder="Plot 45, Industrial Area, Phase II"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+              className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
             />
           </div>
 
           {/* Row 6: City, State, Pincode */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 City
               </label>
               <input
@@ -483,12 +483,12 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
                 placeholder="e.g. Pune"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 State (GST State Code)
               </label>
               <CustomSelect
@@ -506,10 +506,10 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-bold text-[#111827] dark:text-slate-300">
+                <label className="text-xs font-bold text-fp-text-primary dark:text-slate-300">
                   Pincode (6 Digits)
                 </label>
-                <span className="text-[10px] text-[#94A3B8] font-mono">
+                <span className="text-[10px] text-fp-text-muted font-mono">
                   {pincode.length}/6
                 </span>
               </div>
@@ -519,13 +519,13 @@ export default function PartyModal({ isOpen, onClose, onSaved, initialParty }: P
                 placeholder="411018"
                 value={pincode}
                 onChange={(e) => handlePincodeChange(e.target.value)}
-                className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-[#E5EAEB] dark:border-slate-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-fp-border-light dark:border-slate-800 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}

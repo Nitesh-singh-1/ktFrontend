@@ -42,7 +42,7 @@ function SubscriptionContent() {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 border-3 border-[#2F8E86] border-t-transparent rounded-full animate-spin" />
+          <div className="w-10 h-10 border-3 border-fp-primary border-t-transparent rounded-full animate-spin" />
           <p className="text-slate-600 dark:text-slate-400 font-medium text-sm">Loading your subscription…</p>
         </div>
       </div>
@@ -52,23 +52,23 @@ function SubscriptionContent() {
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-16">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#2F8E86] flex items-center justify-center shadow-xs text-white shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-fp-primary flex items-center justify-center shadow-xs text-white shrink-0">
             <CreditCard className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[#111827] dark:text-white tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-fp-text-primary dark:text-white tracking-tight">
               Subscription &amp; Billing
             </h1>
-            <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-fp-text-secondary dark:text-slate-400">
               Manage your plan, renew each cycle, and review your payment history.
             </p>
           </div>
         </div>
         <button
           onClick={refetch}
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#64748B] dark:text-slate-300 hover:text-[#111827] bg-[#F7F8F8] hover:bg-[#E7F1F2] dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl transition cursor-pointer self-start md:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-fp-text-secondary dark:text-slate-300 hover:text-fp-text-primary bg-fp-background hover:bg-fp-primary-soft dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl transition cursor-pointer self-start md:self-auto"
         >
           <RefreshCcw className="w-3.5 h-3.5" />
           <span>Refresh</span>
@@ -76,7 +76,7 @@ function SubscriptionContent() {
       </div>
 
       {error && (
-        <div className="p-4 bg-red-50 dark:bg-red-950/40 border border-[#D95C5C]/30 rounded-xl text-[#D95C5C] flex items-center gap-3">
+        <div className="p-4 bg-red-50 dark:bg-red-950/40 border border-fp-error/30 rounded-xl text-fp-error flex items-center gap-3">
           <AlertCircle className="w-5 h-5 shrink-0" />
           <span className="text-xs sm:text-sm font-semibold">{error}</span>
         </div>
@@ -91,12 +91,12 @@ function SubscriptionContent() {
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-[#111827] dark:text-white">Plans</h2>
-            <p className="text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
+            <h2 className="text-base font-bold text-fp-text-primary dark:text-white">Plans</h2>
+            <p className="text-[11px] text-fp-text-secondary dark:text-slate-400 mt-0.5">
               Renew the current plan, or switch — the new plan applies as soon as payment confirms.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] text-[#64748B] dark:text-slate-400 shrink-0">
+          <span className="inline-flex items-center gap-1.5 text-[11px] text-fp-text-secondary dark:text-slate-400 shrink-0">
             <Info className="w-3.5 h-3.5" />
             Each payment adds {cycleLabel(months)}
           </span>
@@ -120,7 +120,7 @@ function SubscriptionContent() {
           months={months}
           onChoose={handleChoose}
         />
-        <p className="text-[11px] text-[#94A3B8] dark:text-slate-500">
+        <p className="text-[11px] text-fp-text-muted dark:text-slate-500">
           Payments are processed securely by Razorpay. Your plan activates once the payment is confirmed —
           refunds are handled by the platform operator. Longer terms are paid once up front; there is
           still no auto-debit.

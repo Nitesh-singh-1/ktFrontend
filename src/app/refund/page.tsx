@@ -8,9 +8,9 @@ import { COMPANY } from "@/app/config/company";
 
 export default function RefundPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 text-[#111827] dark:text-slate-100 flex flex-col font-sans selection:bg-[#3a8890] selection:text-white">
+    <div className="min-h-screen bg-fp-surface-muted dark:bg-slate-950 text-fp-text-primary dark:text-slate-100 flex flex-col font-sans selection:bg-fp-primary selection:text-white">
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-[#E2E8F0] dark:border-slate-800">
+      <header className="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-fp-border-light dark:border-slate-800">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link href="/login" className="flex items-center gap-2 group">
             <BrandLogo size="sm" variant="auto" accent="teal" name="FleetPulse" tagline="Enterprise Cloud TMS" />
@@ -18,19 +18,19 @@ export default function RefundPolicyPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/terms"
-              className="hidden sm:inline text-xs font-semibold text-[#64748B] hover:text-[#2F8E86] dark:text-slate-400 transition"
+              className="hidden sm:inline text-xs font-semibold text-fp-text-secondary hover:text-fp-primary dark:text-slate-400 transition"
             >
               Terms of Service
             </Link>
             <Link
               href="/contact"
-              className="text-xs font-semibold text-[#64748B] hover:text-[#2F8E86] dark:text-slate-400 transition"
+              className="text-xs font-semibold text-fp-text-secondary hover:text-fp-primary dark:text-slate-400 transition"
             >
               Contact Us
             </Link>
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-bold transition shadow-xs"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Login</span>
@@ -43,25 +43,25 @@ export default function RefundPolicyPage() {
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Hero Title */}
         <div className="mb-8 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-[#2F8E86] text-xs font-bold mb-3 border border-[#D9E2E3] dark:border-slate-700">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-fp-primary text-xs font-bold mb-3 border border-fp-border dark:border-slate-700">
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Billing Policy</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#111827] dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-fp-text-primary dark:text-white tracking-tight">
             Refund &amp; Cancellation Policy
           </h1>
-          <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400 mt-2">
+          <p className="text-xs sm:text-sm text-fp-text-secondary dark:text-slate-400 mt-2">
             Last Updated: December 2026 • Applies to FleetPulse subscription payments made to {COMPANY.brandName}
           </p>
         </div>
 
         {/* Highlight Card — the single most important fact */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-xs mb-8 flex items-start gap-4">
-          <div className="w-10 h-10 rounded-xl bg-[#E7F1F2] dark:bg-slate-800 text-[#2F8E86] flex items-center justify-center shrink-0">
-            <CalendarX2 className="w-5 h-5 text-[#2F8E86]" />
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-fp-border-light dark:border-slate-800 shadow-xs mb-8 flex items-start gap-4">
+          <div className="w-10 h-10 rounded-xl bg-fp-primary-soft dark:bg-slate-800 text-fp-primary flex items-center justify-center shrink-0">
+            <CalendarX2 className="w-5 h-5 text-fp-primary" />
           </div>
-          <div className="text-xs sm:text-sm text-[#475569] dark:text-slate-300 leading-relaxed">
-            <p className="font-semibold text-[#111827] dark:text-white mb-1">
+          <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="font-semibold text-fp-text-primary dark:text-white mb-1">
               Nothing is ever auto-debited. There is no subscription to cancel.
             </p>
             FleetPulse subscriptions are paid one billing term at a time. We do not store a mandate, we do not
@@ -71,11 +71,11 @@ export default function RefundPolicyPage() {
         </div>
 
         {/* Policy Sections */}
-        <div className="space-y-6 sm:space-y-8 bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-10 border border-[#E2E8F0] dark:border-slate-800 shadow-xs text-xs sm:text-sm leading-relaxed text-[#334155] dark:text-slate-300">
+        <div className="space-y-6 sm:space-y-8 bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-10 border border-fp-border-light dark:border-slate-800 shadow-xs text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
           {/* Section 1 */}
           <section className="space-y-2">
-            <h2 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-[#E7F1F2] text-[#2F8E86] text-xs font-bold flex items-center justify-center dark:bg-slate-800">1</span>
+            <h2 className="text-base sm:text-lg font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="w-6 h-6 rounded-lg bg-fp-primary-soft text-fp-primary text-xs font-bold flex items-center justify-center dark:bg-slate-800">1</span>
               What you are paying for
             </h2>
             <p>
@@ -93,8 +93,8 @@ export default function RefundPolicyPage() {
 
           {/* Section 2 */}
           <section className="space-y-2">
-            <h2 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-[#E7F1F2] text-[#2F8E86] text-xs font-bold flex items-center justify-center dark:bg-slate-800">2</span>
+            <h2 className="text-base sm:text-lg font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="w-6 h-6 rounded-lg bg-fp-primary-soft text-fp-primary text-xs font-bold flex items-center justify-center dark:bg-slate-800">2</span>
               How to cancel
             </h2>
             <p>
@@ -104,20 +104,20 @@ export default function RefundPolicyPage() {
             <p>
               You keep full access until that expiry date — cancelling does not cut your term short. After expiry,
               access to paid features stops, and your data is retained in line with the retention terms in our{" "}
-              <Link href="/privacy" className="text-[#2F8E86] font-semibold hover:underline">Privacy Policy</Link>{" "}
+              <Link href="/privacy" className="text-fp-primary font-semibold hover:underline">Privacy Policy</Link>{" "}
               so you can export it or resume later.
             </p>
           </section>
 
           {/* Section 3 */}
           <section className="space-y-2">
-            <h2 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-[#E7F1F2] text-[#2F8E86] text-xs font-bold flex items-center justify-center dark:bg-slate-800">3</span>
+            <h2 className="text-base sm:text-lg font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="w-6 h-6 rounded-lg bg-fp-primary-soft text-fp-primary text-xs font-bold flex items-center justify-center dark:bg-slate-800">3</span>
               When we refund
             </h2>
             <div className="space-y-2">
               <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#2F8E86] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-fp-primary shrink-0 mt-0.5" />
                 <p>
                   <strong>Duplicate payments.</strong> If the same billing term was paid for more than once, the
                   extra payment is refunded in full. You do not need to ask — our reconciliation process looks for
@@ -125,21 +125,21 @@ export default function RefundPolicyPage() {
                 </p>
               </div>
               <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#2F8E86] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-fp-primary shrink-0 mt-0.5" />
                 <p>
                   <strong>Money debited without access.</strong> If an amount left your account but your plan was
                   not activated or extended, we refund it in full, or activate the plan — whichever you prefer.
                 </p>
               </div>
               <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#2F8E86] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-fp-primary shrink-0 mt-0.5" />
                 <p>
                   <strong>Incorrect amount.</strong> If you were charged more than the price shown at checkout,
                   the difference is refunded in full.
                 </p>
               </div>
               <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#2F8E86] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-fp-primary shrink-0 mt-0.5" />
                 <p>
                   <strong>Within 7 days of your organization&apos;s first paid subscription.</strong> If FleetPulse
                   is not right for you, write to us within 7 days of that first payment and we will refund it in
@@ -151,8 +151,8 @@ export default function RefundPolicyPage() {
 
           {/* Section 4 */}
           <section className="space-y-2">
-            <h2 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-[#E7F1F2] text-[#2F8E86] text-xs font-bold flex items-center justify-center dark:bg-slate-800">4</span>
+            <h2 className="text-base sm:text-lg font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="w-6 h-6 rounded-lg bg-fp-primary-soft text-fp-primary text-xs font-bold flex items-center justify-center dark:bg-slate-800">4</span>
               When we do not refund
             </h2>
             <div className="space-y-2">
@@ -168,7 +168,7 @@ export default function RefundPolicyPage() {
                 <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                 <p>
                   <strong>Accounts suspended for breach.</strong> Where access is withdrawn under the{" "}
-                  <Link href="/terms" className="text-[#2F8E86] font-semibold hover:underline">Terms of Service</Link>,
+                  <Link href="/terms" className="text-fp-primary font-semibold hover:underline">Terms of Service</Link>,
                   fees already paid are not refunded.
                 </p>
               </div>
@@ -184,8 +184,8 @@ export default function RefundPolicyPage() {
 
           {/* Section 5 — matches how the platform actually behaves */}
           <section className="space-y-2">
-            <h2 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-[#E7F1F2] text-[#2F8E86] text-xs font-bold flex items-center justify-center dark:bg-slate-800">5</span>
+            <h2 className="text-base sm:text-lg font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="w-6 h-6 rounded-lg bg-fp-primary-soft text-fp-primary text-xs font-bold flex items-center justify-center dark:bg-slate-800">5</span>
               A refund does not switch off your workspace
             </h2>
             <p>
@@ -198,13 +198,13 @@ export default function RefundPolicyPage() {
 
           {/* Section 6 */}
           <section className="space-y-2">
-            <h2 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-[#E7F1F2] text-[#2F8E86] text-xs font-bold flex items-center justify-center dark:bg-slate-800">6</span>
+            <h2 className="text-base sm:text-lg font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="w-6 h-6 rounded-lg bg-fp-primary-soft text-fp-primary text-xs font-bold flex items-center justify-center dark:bg-slate-800">6</span>
               How to request a refund
             </h2>
             <p>
               Write to{" "}
-              <a href={`mailto:${COMPANY.email.billing}`} className="text-[#2F8E86] font-semibold hover:underline">
+              <a href={`mailto:${COMPANY.email.billing}`} className="text-fp-primary font-semibold hover:underline">
                 {COMPANY.email.billing}
               </a>{" "}
               from the email address registered on your workspace, and include:
@@ -223,12 +223,12 @@ export default function RefundPolicyPage() {
 
           {/* Section 7 */}
           <section className="space-y-2">
-            <h2 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-[#E7F1F2] text-[#2F8E86] text-xs font-bold flex items-center justify-center dark:bg-slate-800">7</span>
+            <h2 className="text-base sm:text-lg font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="w-6 h-6 rounded-lg bg-fp-primary-soft text-fp-primary text-xs font-bold flex items-center justify-center dark:bg-slate-800">7</span>
               How long a refund takes
             </h2>
-            <div className="flex items-start gap-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700 p-4">
-              <Clock3 className="w-5 h-5 text-[#2F8E86] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 rounded-xl bg-fp-surface-muted dark:bg-slate-800/60 border border-fp-border-light dark:border-slate-700 p-4">
+              <Clock3 className="w-5 h-5 text-fp-primary shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <p>
                   Approved refunds are sent back through our payment gateway to the <strong>original payment
@@ -247,8 +247,8 @@ export default function RefundPolicyPage() {
 
           {/* Section 8 */}
           <section className="space-y-2">
-            <h2 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-[#E7F1F2] text-[#2F8E86] text-xs font-bold flex items-center justify-center dark:bg-slate-800">8</span>
+            <h2 className="text-base sm:text-lg font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="w-6 h-6 rounded-lg bg-fp-primary-soft text-fp-primary text-xs font-bold flex items-center justify-center dark:bg-slate-800">8</span>
               Failed payments
             </h2>
             <p>
@@ -261,29 +261,29 @@ export default function RefundPolicyPage() {
         </div>
 
         {/* Contact Strip */}
-        <div className="mt-8 text-center text-xs text-[#64748B] dark:text-slate-400">
+        <div className="mt-8 text-center text-xs text-fp-text-secondary dark:text-slate-400">
           <Mail className="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" />
           Billing questions? Write to{" "}
-          <a href={`mailto:${COMPANY.email.billing}`} className="text-[#2F8E86] font-semibold hover:underline">
+          <a href={`mailto:${COMPANY.email.billing}`} className="text-fp-primary font-semibold hover:underline">
             {COMPANY.email.billing}
           </a>{" "}
           or see our{" "}
-          <Link href="/contact" className="text-[#2F8E86] font-semibold hover:underline">Contact page</Link>.
+          <Link href="/contact" className="text-fp-primary font-semibold hover:underline">Contact page</Link>.
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900 py-6 text-center text-xs text-[#64748B] dark:text-slate-400">
+      <footer className="border-t border-fp-border-light dark:border-slate-800 bg-white dark:bg-slate-900 py-6 text-center text-xs text-fp-text-secondary dark:text-slate-400">
         <div className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>© {new Date().getFullYear()} {COMPANY.brandName} TMS. All rights reserved.</p>
           <div className="flex items-center gap-4 flex-wrap justify-center">
-            <Link href="/terms" className="hover:text-[#111827] dark:hover:text-white font-medium">Terms</Link>
+            <Link href="/terms" className="hover:text-fp-text-primary dark:hover:text-white font-medium">Terms</Link>
             <span>•</span>
-            <Link href="/privacy" className="hover:text-[#111827] dark:hover:text-white font-medium">Privacy Policy</Link>
+            <Link href="/privacy" className="hover:text-fp-text-primary dark:hover:text-white font-medium">Privacy Policy</Link>
             <span>•</span>
-            <Link href="/contact" className="hover:text-[#111827] dark:hover:text-white font-medium">Contact</Link>
+            <Link href="/contact" className="hover:text-fp-text-primary dark:hover:text-white font-medium">Contact</Link>
             <span>•</span>
-            <Link href="/login" className="hover:text-[#111827] dark:hover:text-white font-medium">Login</Link>
+            <Link href="/login" className="hover:text-fp-text-primary dark:hover:text-white font-medium">Login</Link>
           </div>
         </div>
       </footer>

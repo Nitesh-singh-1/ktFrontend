@@ -72,23 +72,23 @@ export function DataTable<T>({
 
   return (
     <div
-      className={`bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs overflow-hidden ${className}`}
+      className={`bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs overflow-hidden ${className}`}
     >
       {(title || headerRight) && (
-        <div className="px-5 py-3.5 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between gap-3">
-          <div className="text-sm font-bold text-[#111827] dark:text-slate-200 truncate">{title}</div>
-          {headerRight && <div className="text-xs text-[#64748B] dark:text-slate-400 font-medium shrink-0">{headerRight}</div>}
+        <div className="px-5 py-3.5 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between gap-3">
+          <div className="text-sm font-bold text-fp-text-primary dark:text-slate-200 truncate">{title}</div>
+          {headerRight && <div className="text-xs text-fp-text-secondary dark:text-slate-400 font-medium shrink-0">{headerRight}</div>}
         </div>
       )}
 
       <div className="overflow-x-auto" style={maxHeight ? { maxHeight, overflowY: "auto" } : undefined}>
         <table className="w-full text-left text-sm border-collapse">
           <thead className={stickyHeader ? "sticky top-0 z-10" : undefined}>
-            <tr className="bg-[#F9FAFB] dark:bg-slate-800/50 border-b border-[#E5EAEB] dark:border-slate-800">
+            <tr className="bg-fp-surface-muted dark:bg-slate-800/50 border-b border-fp-border-light dark:border-slate-800">
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-slate-400 whitespace-nowrap ${alignClass[col.align || "left"]} ${col.width || ""} ${col.headerClassName || ""}`}
+                  className={`px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fp-text-secondary dark:text-slate-400 whitespace-nowrap ${alignClass[col.align || "left"]} ${col.width || ""} ${col.headerClassName || ""}`}
                 >
                   {col.header}
                 </th>
@@ -100,16 +100,16 @@ export function DataTable<T>({
             {loading ? (
               <tr>
                 <td colSpan={colCount} className="text-center py-16">
-                  <div className="w-8 h-8 border-4 border-[#2F8E86] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-                  <span className="text-[#94A3B8] text-xs font-medium">{loadingText}</span>
+                  <div className="w-8 h-8 border-4 border-fp-primary border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                  <span className="text-fp-text-muted text-xs font-medium">{loadingText}</span>
                 </td>
               </tr>
             ) : data.length === 0 ? (
               <tr>
                 <td colSpan={colCount} className="text-center py-16">
-                  {emptyIcon && <div className="flex justify-center mb-3 text-[#94A3B8]">{emptyIcon}</div>}
-                  <div className="text-[#111827] dark:text-slate-200 font-bold text-sm">{emptyTitle}</div>
-                  <p className="text-[#64748B] dark:text-slate-400 text-xs mt-1 max-w-sm mx-auto">{emptyMessage}</p>
+                  {emptyIcon && <div className="flex justify-center mb-3 text-fp-text-muted">{emptyIcon}</div>}
+                  <div className="text-fp-text-primary dark:text-slate-200 font-bold text-sm">{emptyTitle}</div>
+                  <p className="text-fp-text-secondary dark:text-slate-400 text-xs mt-1 max-w-sm mx-auto">{emptyMessage}</p>
                   {emptyAction && <div className="mt-4 flex justify-center">{emptyAction}</div>}
                 </td>
               </tr>
@@ -118,7 +118,7 @@ export function DataTable<T>({
                 <tr
                   key={rowKey(row, index)}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
-                  className={`border-b border-[#F1F3F4] dark:border-slate-800/70 last:border-0 transition-colors hover:bg-[#F6FBFB] dark:hover:bg-slate-800/40 ${onRowClick ? "cursor-pointer" : ""}`}
+                  className={`border-b border-fp-surface-muted dark:border-slate-800/70 last:border-0 transition-colors hover:bg-fp-primary-wash dark:hover:bg-slate-800/40 ${onRowClick ? "cursor-pointer" : ""}`}
                 >
                   {columns.map((col) => (
                     <td
@@ -135,7 +135,7 @@ export function DataTable<T>({
         </table>
       </div>
 
-      {footer && <div className="border-t border-[#E5EAEB] dark:border-slate-800">{footer}</div>}
+      {footer && <div className="border-t border-fp-border-light dark:border-slate-800">{footer}</div>}
     </div>
   );
 }

@@ -14,7 +14,7 @@ export default function GstRegistrationDetailPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center p-16">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#2F8E86] mx-auto" />
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-fp-primary mx-auto" />
         </div>
       }
     >

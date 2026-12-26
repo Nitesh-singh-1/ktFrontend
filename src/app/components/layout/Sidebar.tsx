@@ -188,15 +188,15 @@ export default function Sidebar({
 
   return (
     <aside
-      className={`fixed top-0 left-0 h-screen bg-white dark:bg-slate-900 text-[#64748B] dark:text-slate-300
-      transition-all duration-300 z-40 border-r border-[#E5EAEB] dark:border-slate-800 flex flex-col shadow-xs
+      className={`fixed top-0 left-0 h-screen bg-white dark:bg-slate-900 text-fp-text-secondary dark:text-slate-300
+      transition-all duration-300 z-40 border-r border-fp-border-light dark:border-slate-800 flex flex-col shadow-xs
       w-64 ${isOpen ? "md:w-64" : "md:w-20"}
       ${mobileOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}
     >
       {/* Collapse Toggle Button (desktop only) */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="hidden md:block absolute -right-3 top-6 bg-white hover:bg-[#E7F1F2] text-[#64748B] hover:text-[#25776F] p-1.5 rounded-full shadow-sm transition-transform duration-200 z-50 border border-[#D9E2E3] cursor-pointer"
+        className="hidden md:block absolute -right-3 top-6 bg-fp-surface hover:bg-fp-primary-soft text-fp-text-secondary hover:text-fp-primary-dark p-1.5 rounded-full shadow-sm transition-transform duration-200 z-50 border border-fp-border cursor-pointer"
         title={isOpen ? "Collapse sidebar" : "Expand sidebar"}
       >
         {isOpen ? (
@@ -207,16 +207,16 @@ export default function Sidebar({
       </button>
 
       {/* Brand Header */}
-      <div className="h-16 px-5 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center gap-3 bg-white dark:bg-slate-900">
-        <div className="w-9 h-9 rounded-xl bg-[#2F8E86] flex items-center justify-center text-white font-bold text-xs shadow-xs shrink-0">
+      <div className="h-16 px-5 border-b border-fp-border-light dark:border-slate-800 flex items-center gap-3 bg-white dark:bg-slate-900">
+        <div className="w-9 h-9 rounded-xl bg-fp-primary flex items-center justify-center text-white font-bold text-xs shadow-xs shrink-0">
           <TruckIcon className="w-4 h-4 text-white" />
         </div>
         {expanded && (
           <div className="overflow-hidden">
-            <h1 className="font-bold text-sm tracking-tight text-[#111827] dark:text-white truncate" title={companyName || "FleetPulse TMS"}>
+            <h1 className="font-bold text-sm tracking-tight text-fp-text-primary dark:text-white truncate" title={companyName || "FleetPulse TMS"}>
               {companyName || "FleetPulse TMS"}
             </h1>
-            <p className="text-[11px] font-medium text-[#2F8E86] dark:text-teal-400 truncate">
+            <p className="text-[11px] font-medium text-fp-primary dark:text-teal-400 truncate">
               {orgName || "Enterprise Logistics Cloud"}
             </p>
           </div>
@@ -250,20 +250,20 @@ export default function Sidebar({
                 href={item.path || "#"}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all duration-150 group ${
                   isActive
-                    ? "bg-[#E7F1F2] text-[#25776F] font-semibold border-l-3 border-[#2F8E86]"
-                    : "text-[#64748B] hover:text-[#111827] hover:bg-[#F5FAFA] dark:hover:bg-slate-800/60 font-medium"
+                    ? "bg-fp-primary-soft text-fp-primary-dark font-semibold border-l-3 border-fp-primary"
+                    : "text-fp-text-secondary hover:text-fp-text-primary hover:bg-fp-primary-wash dark:hover:bg-slate-800/60 font-medium"
                 }`}
                 title={!expanded ? item.title : undefined}
                 onClick={closeMobile}
               >
-                <div className={`shrink-0 ${isActive ? "text-[#2F8E86]" : "text-[#64748B] group-hover:text-[#111827]"}`}>
+                <div className={`shrink-0 ${isActive ? "text-fp-primary" : "text-fp-text-secondary group-hover:text-fp-text-primary"}`}>
                   {getIcon(item.icon)}
                 </div>
                 {expanded && (
                   <div className="flex items-center justify-between w-full overflow-hidden">
                     <span className="truncate">{item.title}</span>
                     {item.badge && (
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#E7F1F2] text-[#25776F]">
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-fp-primary-soft text-fp-primary-dark">
                         {item.badge}
                       </span>
                     )}
@@ -284,13 +284,13 @@ export default function Sidebar({
                 onClick={() => setOpenMenu(isDropdownOpen ? null : (item.id || item.title))}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition-all duration-150 group cursor-pointer ${
                   hasActiveChild
-                    ? "text-[#25776F] bg-[#E7F1F2]/60 font-semibold"
-                    : "text-[#64748B] hover:text-[#111827] hover:bg-[#F5FAFA] dark:hover:bg-slate-800/50 font-medium"
+                    ? "text-fp-primary-dark bg-fp-primary-soft/60 font-semibold"
+                    : "text-fp-text-secondary hover:text-fp-text-primary hover:bg-fp-primary-wash dark:hover:bg-slate-800/50 font-medium"
                 }`}
                 title={!expanded ? item.title : undefined}
               >
                 <div className="flex items-center gap-3 overflow-hidden">
-                  <div className={`shrink-0 ${hasActiveChild ? "text-[#2F8E86]" : "text-[#64748B] group-hover:text-[#111827]"}`}>
+                  <div className={`shrink-0 ${hasActiveChild ? "text-fp-primary" : "text-fp-text-secondary group-hover:text-fp-text-primary"}`}>
                     {getIcon(item.icon)}
                   </div>
                   {expanded && <span className="truncate">{item.title}</span>}
@@ -298,12 +298,12 @@ export default function Sidebar({
                 {expanded && (
                   <div className="flex items-center gap-2">
                     {item.badge && (
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#E7F1F2] text-[#25776F]">
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-fp-primary-soft text-fp-primary-dark">
                         {item.badge}
                       </span>
                     )}
                     <ChevronDownIcon
-                      className={`w-3.5 h-3.5 text-[#94A3B8] group-hover:text-[#64748B] transition-transform duration-200 ${
+                      className={`w-3.5 h-3.5 text-fp-text-muted group-hover:text-fp-text-secondary transition-transform duration-200 ${
                         isDropdownOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -313,7 +313,7 @@ export default function Sidebar({
 
               {/* Sub-items */}
               {expanded && isDropdownOpen && (
-                <div className="ml-5 pl-3 border-l border-[#E5EAEB] dark:border-slate-800 space-y-0.5 py-1">
+                <div className="ml-5 pl-3 border-l border-fp-border-light dark:border-slate-800 space-y-0.5 py-1">
                   {item.children.map((child: any) => {
                     const isChildActive = pathname === child.path;
                     return (
@@ -323,11 +323,11 @@ export default function Sidebar({
                         onClick={closeMobile}
                         className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] transition-all duration-150 ${
                           isChildActive
-                            ? "bg-[#E7F1F2] text-[#25776F] font-semibold border-l-2 border-[#2F8E86]"
-                            : "text-[#64748B] hover:text-[#111827] hover:bg-[#F5FAFA] dark:hover:bg-slate-800/60 font-medium"
+                            ? "bg-fp-primary-soft text-fp-primary-dark font-semibold border-l-2 border-fp-primary"
+                            : "text-fp-text-secondary hover:text-fp-text-primary hover:bg-fp-primary-wash dark:hover:bg-slate-800/60 font-medium"
                         }`}
                       >
-                        <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${isChildActive ? "bg-[#2F8E86]" : "bg-[#94A3B8]"}`} />
+                        <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${isChildActive ? "bg-fp-primary" : "bg-fp-text-muted"}`} />
                         <span className="truncate">{child.title}</span>
                       </Link>
                     );
@@ -340,18 +340,18 @@ export default function Sidebar({
       </nav>
 
       {/* User Profile & Logout Bottom Bar */}
-      <div className="p-3 border-t border-[#E5EAEB] dark:border-slate-800 bg-[#F7F8F8] dark:bg-slate-900">
+      <div className="p-3 border-t border-fp-border-light dark:border-slate-800 bg-fp-background dark:bg-slate-900">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-lg bg-[#E7F1F2] border border-[#D9E2E3] flex items-center justify-center text-[#25776F] font-bold text-xs shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-fp-primary-soft border border-fp-border flex items-center justify-center text-fp-primary-dark font-bold text-xs shrink-0">
               {user?.fullName ? user.fullName.charAt(0).toUpperCase() : "U"}
             </div>
             {expanded && (
               <div className="overflow-hidden">
-                <div className="text-xs font-bold text-[#111827] dark:text-white truncate">
+                <div className="text-xs font-bold text-fp-text-primary dark:text-white truncate">
                   {user?.fullName || user?.username || "Admin"}
                 </div>
-                <div className="text-[10px] text-[#64748B] truncate">
+                <div className="text-[10px] text-fp-text-secondary truncate">
                   {user?.role || "Fleet Manager"}
                 </div>
               </div>
@@ -360,7 +360,7 @@ export default function Sidebar({
 
           <button
             onClick={handleLogout}
-            className="p-1.5 text-[#94A3B8] hover:text-[#D95C5C] hover:bg-white rounded-lg transition cursor-pointer"
+            className="p-1.5 text-fp-text-muted hover:text-fp-error hover:bg-fp-surface rounded-lg transition cursor-pointer"
             title="Sign Out"
           >
             <LogOutIcon className="w-4 h-4" />

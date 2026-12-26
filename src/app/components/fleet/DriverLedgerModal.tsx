@@ -14,8 +14,8 @@ interface DriverLedgerModalProps {
 }
 
 const inputCls =
-  "w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86] focus:border-[#2F8E86]";
-const labelCls = "block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1";
+  "w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary focus:border-fp-primary";
+const labelCls = "block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1";
 
 export default function DriverLedgerModal({ isOpen, onClose, onSaved, initial }: DriverLedgerModalProps) {
   const [loading, setLoading] = useState(false);
@@ -81,16 +81,16 @@ export default function DriverLedgerModal({ isOpen, onClose, onSaved, initial }:
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-[#E5EAEB] dark:border-slate-800 w-full max-w-lg overflow-hidden my-6">
-        <div className="px-6 py-4 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between bg-[#F7F8F8] dark:bg-slate-800/60">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-fp-border-light dark:border-slate-800 w-full max-w-lg overflow-hidden my-6">
+        <div className="px-6 py-4 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between bg-fp-background dark:bg-slate-800/60">
           <div>
-            <h2 className="text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <Wallet className="w-4 h-4 text-[#2F8E86]" />
+            <h2 className="text-base font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <Wallet className="w-4 h-4 text-fp-primary" />
               <span>{initial ? "Edit Ledger Entry" : "New Driver Entry"}</span>
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-slate-400">Record a driver advance or a recovery / settlement.</p>
+            <p className="text-xs text-fp-text-secondary dark:text-slate-400">Record a driver advance or a recovery / settlement.</p>
           </div>
-          <button onClick={onClose} className="text-[#94A3B8] hover:text-[#111827] dark:hover:text-white p-1.5 rounded-lg transition cursor-pointer">
+          <button onClick={onClose} className="text-fp-text-muted hover:text-fp-text-primary dark:hover:text-white p-1.5 rounded-lg transition cursor-pointer">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -108,7 +108,7 @@ export default function DriverLedgerModal({ isOpen, onClose, onSaved, initial }:
               type="button"
               onClick={() => setIsAdvance(true)}
               className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                isAdvance ? "bg-[#FDECEC] text-[#D95C5C] border-[#F4A6A6]" : "bg-white text-[#64748B] border-[#E5EAEB] hover:bg-[#F7F8F8]"
+                isAdvance ? "bg-red-50 dark:bg-red-950/30 text-fp-error border-red-300 dark:border-red-800/40" : "bg-fp-surface text-fp-text-secondary border-fp-border-light hover:bg-fp-background"
               }`}
             >
               Advance Paid (Debit)
@@ -117,7 +117,7 @@ export default function DriverLedgerModal({ isOpen, onClose, onSaved, initial }:
               type="button"
               onClick={() => setIsAdvance(false)}
               className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                !isAdvance ? "bg-emerald-50 text-emerald-700 border-emerald-300" : "bg-white text-[#64748B] border-[#E5EAEB] hover:bg-[#F7F8F8]"
+                !isAdvance ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 border-emerald-300" : "bg-fp-surface text-fp-text-secondary border-fp-border-light hover:bg-fp-background"
               }`}
             >
               Recovery / Settlement (Credit)
@@ -151,7 +151,7 @@ export default function DriverLedgerModal({ isOpen, onClose, onSaved, initial }:
             <input type="text" value={remarks} onChange={(e) => setRemarks(e.target.value)} placeholder="Optional notes" className={inputCls} />
           </div>
 
-          <div className="pt-4 border-t border-[#E5EAEB] dark:border-slate-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-fp-border-light dark:border-slate-800 flex items-center justify-end gap-3">
             <button type="button" onClick={onClose} className="btn-secondary">Cancel</button>
             <button type="submit" disabled={loading} className="btn-primary">
               {loading ? "Saving…" : initial ? "Update" : "Save"}

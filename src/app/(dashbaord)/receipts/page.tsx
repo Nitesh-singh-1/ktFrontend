@@ -394,22 +394,22 @@ function MoneyReceiptsContent() {
     <>
       <div className={`space-y-6 w-full max-w-7xl mx-auto pb-12 ${selectedReceipt ? "print:hidden" : ""}`}>
         {/* Header Banner */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-[#E5EAEB] dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-fp-border-light dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#E7F1F2] dark:bg-slate-800 flex items-center justify-center text-[#2F8E86] font-bold text-lg shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-fp-primary-soft dark:bg-slate-800 flex items-center justify-center text-fp-primary font-bold text-lg shadow-xs">
               <Banknote className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-xl font-bold text-[#111827] dark:text-white tracking-tight">
+                <h1 className="text-xl font-bold text-fp-text-primary dark:text-white tracking-tight">
                   Receipts
                 </h1>
-                <span className="text-[11px] font-extrabold px-2.5 py-0.5 bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700 rounded-full">
+                <span className="text-[11px] font-extrabold px-2.5 py-0.5 bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-teal-300 border border-fp-border dark:border-slate-700 rounded-full">
                   Paid Bilties
                 </span>
               </div>
-              <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">
                 Money receipts for paid bilties — freight, hamali, D.D. charge and GST.
               </p>
             </div>
@@ -421,7 +421,7 @@ function MoneyReceiptsContent() {
             type="button"
             onClick={handleExportCsv}
             disabled={filteredReceipts.length === 0}
-            className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Download className="w-4 h-4" />
             <span>Export CSV</span>
@@ -431,21 +431,21 @@ function MoneyReceiptsContent() {
 
       {/* Financial KPIs */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-          <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Total Money Receipts</p>
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+          <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Total Money Receipts</p>
           <div className="flex items-baseline gap-2 mt-1">
-            <p className="text-2xl font-extrabold text-[#111827] dark:text-white">{totalCount}</p>
+            <p className="text-2xl font-extrabold text-fp-text-primary dark:text-white">{totalCount}</p>
             <span className="text-[11px] text-emerald-600 font-bold">({collectedReceipts.length} collected)</span>
           </div>
-          <p className="text-[10px] text-[#94A3B8] mt-1">Paid Bilty transactions</p>
+          <p className="text-[10px] text-fp-text-muted mt-1">Paid Bilty transactions</p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-          <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Collected Revenue (MR)</p>
-          <p className="text-xl font-bold text-[#2F9E8F] font-mono mt-1">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+          <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Collected Revenue (MR)</p>
+          <p className="text-xl font-bold text-fp-success font-mono mt-1">
             {formatCurrency(totalCollectedAmount)}
           </p>
-          <p className="text-[10px] text-[#2F9E8F] mt-1">Cashier collected at origin</p>
+          <p className="text-[10px] text-fp-success mt-1">Cashier collected at origin</p>
         </div>
 
         <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-amber-200 dark:border-amber-900/60 shadow-xs bg-amber-50/20 dark:bg-amber-950/10">
@@ -461,32 +461,32 @@ function MoneyReceiptsContent() {
           <p className="text-[10px] text-amber-700/80 dark:text-amber-400/80 mt-1">Awaiting cashier collection</p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-          <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Mode Breakdown</p>
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+          <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Mode Breakdown</p>
           <div className="mt-1 space-y-0.5">
             <div className="flex justify-between text-xs">
-              <span className="text-[#64748B]">Cash:</span>
+              <span className="text-fp-text-secondary">Cash:</span>
               <span className="font-mono font-bold text-slate-800 dark:text-slate-200">{formatCurrency(totalCash)}</span>
             </div>
             <div className="flex justify-between text-xs">
-              <span className="text-[#2F8E86]">UPI/Bank:</span>
-              <span className="font-mono font-bold text-[#2F8E86]">{formatCurrency(totalOnline)}</span>
+              <span className="text-fp-primary">UPI/Bank:</span>
+              <span className="font-mono font-bold text-fp-primary">{formatCurrency(totalOnline)}</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Modern Filter Toolbar with CustomSelect & 2 DatePickers */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 p-4 shadow-xs space-y-3.5">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 p-4 shadow-xs space-y-3.5">
         {/* Status Quick Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#E5EAEB] dark:border-slate-800 pb-3">
+        <div className="flex flex-wrap items-center gap-2 border-b border-fp-border-light dark:border-slate-800 pb-3">
           <button
             type="button"
             onClick={() => setStatusFilter("ALL")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
               statusFilter === "ALL"
-                ? "bg-[#2F8E86] text-white shadow-xs"
-                : "bg-[#F7F8F8] dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+                ? "bg-fp-primary text-white shadow-xs"
+                : "bg-fp-background dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
             }`}
           >
             <span>All Receipts</span>
@@ -507,7 +507,7 @@ function MoneyReceiptsContent() {
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
               statusFilter === "COLLECTED"
                 ? "bg-emerald-600 text-white shadow-xs"
-                : "bg-[#F7F8F8] dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+                : "bg-fp-background dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -550,20 +550,20 @@ function MoneyReceiptsContent() {
         <div className="flex flex-wrap items-center gap-2.5 w-full">
           {/* Live Search */}
           <div className="relative flex-1 min-w-[180px]">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-fp-text-muted" />
             <input
               type="text"
               placeholder="Search MR No, Bilty No, Payer..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-8 py-2 bg-[#F7F8F8] dark:bg-slate-800/80 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs text-[#111827] dark:text-slate-100 placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2F8E86] focus:ring-1 focus:ring-[#2F8E86] transition"
+              className="w-full pl-9 pr-8 py-2 bg-fp-background dark:bg-slate-800/80 border border-fp-border dark:border-slate-700 rounded-xl text-xs text-fp-text-primary dark:text-slate-100 placeholder:text-fp-text-muted focus:outline-none focus:border-fp-primary focus:ring-1 focus:ring-fp-primary transition"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#64748B] cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fp-text-muted hover:text-fp-text-secondary cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -648,7 +648,7 @@ function MoneyReceiptsContent() {
               type="button"
               onClick={handleClearFilters}
               title="Clear all filters"
-              className="p-2 text-xs text-[#D95C5C] hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition cursor-pointer flex items-center gap-1 border border-rose-200 dark:border-rose-900/50 shrink-0"
+              className="p-2 text-xs text-fp-error hover:bg-rose-50 dark:bg-rose-950/30 dark:hover:bg-rose-950/40 rounded-xl transition cursor-pointer flex items-center gap-1 border border-rose-200 dark:border-rose-900/50 shrink-0"
             >
               <X className="w-3.5 h-3.5" />
               <span className="text-[11px] font-bold">Clear</span>
@@ -659,20 +659,20 @@ function MoneyReceiptsContent() {
 
       {/* Error Alert */}
       {error && (
-        <div className="p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-2xl text-[#D95C5C] text-xs font-semibold flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-[#D95C5C] shrink-0" />
+        <div className="p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-2xl text-fp-error text-xs font-semibold flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-fp-error shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Money Receipts Table (Single-Line Horizontally Scrollable) */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs overflow-hidden">
-        <div className="px-4 sm:px-6 py-3 sm:py-4 bg-[#F7F8F8] dark:bg-slate-800/60 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between gap-2">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs overflow-hidden">
+        <div className="px-4 sm:px-6 py-3 sm:py-4 bg-fp-background dark:bg-slate-800/60 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap min-w-0">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-200">
               Receipts
             </span>
-            <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400">
+            <span className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">
               ({filteredReceipts.length})
             </span>
           </div>
@@ -681,7 +681,7 @@ function MoneyReceiptsContent() {
         <div className="overflow-x-auto scrollbar-thin">
           <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
             <thead>
-              <tr className="bg-[#F7F8F8] dark:bg-slate-800/40 border-b border-[#E5EAEB] dark:border-slate-800 text-[10px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
+              <tr className="bg-fp-background dark:bg-slate-800/40 border-b border-fp-border-light dark:border-slate-800 text-[10px] font-bold text-fp-text-secondary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
                 <th className="py-3 px-4">MR No</th>
                 <th className="py-3 px-4">Receipt Date</th>
                 <th className="py-3 px-4">Bilty / GR No</th>
@@ -693,11 +693,11 @@ function MoneyReceiptsContent() {
                 <th className="py-3 px-4 text-center">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5EAEB] dark:divide-slate-800">
+            <tbody className="divide-y divide-fp-border-light dark:divide-slate-800">
               {loading ? (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-[#64748B] dark:text-slate-400">
-                    <div className="w-6 h-6 mx-auto border-2 border-[#2F8E86] border-t-transparent rounded-full animate-spin mb-2" />
+                  <td colSpan={9} className="py-12 text-center text-fp-text-secondary dark:text-slate-400">
+                    <div className="w-6 h-6 mx-auto border-2 border-fp-primary border-t-transparent rounded-full animate-spin mb-2" />
                     Loading money receipts...
                   </td>
                 </tr>
@@ -707,7 +707,7 @@ function MoneyReceiptsContent() {
                   return (
                     <tr
                       key={r.id || r.receiptNo}
-                      className={`hover:bg-[#F5FAFA] dark:hover:bg-slate-800/60 transition whitespace-nowrap ${
+                      className={`hover:bg-fp-primary-wash dark:hover:bg-slate-800/60 transition whitespace-nowrap ${
                         isPending ? "bg-amber-50/30 dark:bg-amber-950/20" : ""
                       }`}
                     >
@@ -719,20 +719,20 @@ function MoneyReceiptsContent() {
                                 {r.receiptNo}
                               </span>
                             ) : (
-                              <span className="text-[#94A3B8] font-normal">—</span>
+                              <span className="text-fp-text-muted font-normal">—</span>
                             )
                           ) : (
                             <button
                               type="button"
                               onClick={() => handleSelectReceipt(r)}
-                              className="font-mono font-bold text-[#2F8E86] hover:underline cursor-pointer"
+                              className="font-mono font-bold text-fp-primary hover:underline cursor-pointer"
                             >
                               {r.receiptNo}
                             </button>
                           )}
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-[#64748B] dark:text-slate-400">
+                      <td className="py-3 px-4 text-fp-text-secondary dark:text-slate-400">
                         <div>
                           <span>{r.receiptDate ? formatDate(r.receiptDate) : "—"}</span>
                           {isPending && (
@@ -742,23 +742,23 @@ function MoneyReceiptsContent() {
                           )}
                         </div>
                       </td>
-                      <td className="py-3 px-4 font-mono font-bold text-[#4A90E2]">
+                      <td className="py-3 px-4 font-mono font-bold text-fp-info">
                         {r.shipmentNo}
                       </td>
-                      <td className="py-3 px-4 font-semibold text-[#111827] dark:text-slate-200">
+                      <td className="py-3 px-4 font-semibold text-fp-text-primary dark:text-slate-200">
                         <div>
                           <div>{r.payerName || "—"}</div>
                           {r.payerGstNo && (
-                            <div className="text-[10px] text-[#94A3B8] font-mono font-normal">
+                            <div className="text-[10px] text-fp-text-muted font-mono font-normal">
                               GST: {r.payerGstNo}
                             </div>
                           )}
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-[#64748B] dark:text-slate-400">
+                      <td className="py-3 px-4 text-fp-text-secondary dark:text-slate-400">
                         {r.fromLocation || "Origin"} → {r.toLocation || "—"}
                       </td>
-                      <td className="py-3 px-4 text-center font-bold text-[#111827] dark:text-slate-200 font-mono">
+                      <td className="py-3 px-4 text-center font-bold text-fp-text-primary dark:text-slate-200 font-mono">
                         {r.totalPackages} PKG
                       </td>
                       <td className="py-3 px-4 text-center">
@@ -768,7 +768,7 @@ function MoneyReceiptsContent() {
                             <span>Pending</span>
                           </span>
                         ) : (
-                          <span className="inline-flex px-2 py-0.5 text-[10px] font-bold bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700 rounded-md uppercase">
+                          <span className="inline-flex px-2 py-0.5 text-[10px] font-bold bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-teal-300 border border-fp-border dark:border-slate-700 rounded-md uppercase">
                             {r.paymentMode || "CASH"}
                           </span>
                         )}
@@ -784,7 +784,7 @@ function MoneyReceiptsContent() {
                             </span>
                           </div>
                         ) : (
-                          <span className="font-bold text-[#2F9E8F]">
+                          <span className="font-bold text-fp-success">
                             {formatCurrency(r.totalAmount || 0)}
                           </span>
                         )}
@@ -794,7 +794,7 @@ function MoneyReceiptsContent() {
                           <button
                             type="button"
                             onClick={() => handleOpenCollectModal(r)}
-                            className="px-3 py-1.5 rounded-lg bg-[#2F8E86] hover:bg-[#25776F] text-white transition cursor-pointer inline-flex items-center gap-1.5 text-xs font-bold shadow-xs hover:shadow-sm"
+                            className="px-3 py-1.5 rounded-lg bg-fp-primary hover:bg-fp-primary-dark text-white transition cursor-pointer inline-flex items-center gap-1.5 text-xs font-bold shadow-xs hover:shadow-sm"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Issue MR</span>
@@ -803,7 +803,7 @@ function MoneyReceiptsContent() {
                           <button
                             type="button"
                             onClick={() => handleSelectReceipt(r)}
-                            className="px-2.5 py-1 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#2F8E86] hover:bg-[#E7F1F2] dark:hover:bg-slate-700 transition cursor-pointer inline-flex items-center gap-1 text-[11px] font-bold shadow-2xs"
+                            className="px-2.5 py-1 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-800 text-fp-primary hover:bg-fp-primary-soft dark:hover:bg-slate-700 transition cursor-pointer inline-flex items-center gap-1 text-[11px] font-bold shadow-2xs"
                           >
                             <Printer className="w-3.5 h-3.5" />
                             <span>Print MR</span>
@@ -815,7 +815,7 @@ function MoneyReceiptsContent() {
                 })
               ) : (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-[#64748B] dark:text-slate-400">
+                  <td colSpan={9} className="py-12 text-center text-fp-text-secondary dark:text-slate-400">
                     <Receipt className="w-10 h-10 mx-auto text-slate-300 dark:text-slate-600 mb-2" />
                     <p className="font-bold text-slate-700 dark:text-slate-300">No Money Receipts Found</p>
                     <p className="text-xs text-slate-400 mt-0.5">
@@ -830,12 +830,12 @@ function MoneyReceiptsContent() {
 
         {/* Pagination Footer */}
         {filteredReceipts.length > 0 && (
-          <div className="px-6 py-4 bg-white dark:bg-slate-900 border-t border-[#E5EAEB] dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748B] dark:text-slate-400">
+          <div className="px-6 py-4 bg-white dark:bg-slate-900 border-t border-fp-border-light dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-fp-text-secondary dark:text-slate-400">
               <span>
-                Showing <strong className="text-[#111827] dark:text-slate-200">{filteredReceipts.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}</strong> to{" "}
-                <strong className="text-[#111827] dark:text-slate-200">{Math.min(currentPage * pageSize, filteredReceipts.length)}</strong> of{" "}
-                <strong className="text-[#111827] dark:text-slate-200">{filteredReceipts.length}</strong> receipts
+                Showing <strong className="text-fp-text-primary dark:text-slate-200">{filteredReceipts.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}</strong> to{" "}
+                <strong className="text-fp-text-primary dark:text-slate-200">{Math.min(currentPage * pageSize, filteredReceipts.length)}</strong> of{" "}
+                <strong className="text-fp-text-primary dark:text-slate-200">{filteredReceipts.length}</strong> receipts
               </span>
 
               <div className="flex items-center gap-1.5 ml-2 border-l border-slate-200 dark:border-slate-700 pl-3">
@@ -865,7 +865,7 @@ function MoneyReceiptsContent() {
                 disabled={currentPage === 1}
                 title="First Page"
                 aria-label="First page"
-                className="p-1.5 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8] dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                className="p-1.5 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-800 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
               >
                 <ChevronsLeft className="w-4 h-4" />
               </button>
@@ -875,13 +875,13 @@ function MoneyReceiptsContent() {
                 disabled={currentPage === 1}
                 title="Previous Page"
                 aria-label="Previous page"
-                className="p-1.5 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8] dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                className="p-1.5 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-800 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
 
               <div className="flex items-center gap-1 px-2">
-                <span className="text-xs font-semibold text-[#111827] dark:text-slate-200">
+                <span className="text-xs font-semibold text-fp-text-primary dark:text-slate-200">
                   Page {currentPage} of {totalPages}
                 </span>
               </div>
@@ -892,7 +892,7 @@ function MoneyReceiptsContent() {
                 disabled={currentPage === totalPages}
                 title="Next Page"
                 aria-label="Next page"
-                className="p-1.5 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8] dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                className="p-1.5 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-800 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -902,7 +902,7 @@ function MoneyReceiptsContent() {
                 disabled={currentPage === totalPages}
                 title="Last Page"
                 aria-label="Last page"
-                className="p-1.5 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8] dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                className="p-1.5 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-800 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
               >
                 <ChevronsRight className="w-4 h-4" />
               </button>
@@ -915,11 +915,11 @@ function MoneyReceiptsContent() {
       {/* Receive Payment / Issue MR Modal */}
       {collectionModalReceipt && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs overflow-y-auto">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-lg w-full p-6 text-slate-900 dark:text-slate-100 space-y-4 border border-[#E5EAEB] dark:border-slate-800">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-lg w-full p-6 text-slate-900 dark:text-slate-100 space-y-4 border border-fp-border-light dark:border-slate-800">
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center text-[#2F8E86]">
+                <div className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center text-fp-primary">
                   <Banknote className="w-5 h-5" />
                 </div>
                 <div>
@@ -927,7 +927,7 @@ function MoneyReceiptsContent() {
                     Receive Payment & Issue MR
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Bilty <span className="font-mono font-bold text-[#2F8E86]">#{collectionModalReceipt.shipmentNo}</span> • Payer: <span className="font-semibold">{collectionModalReceipt.payerName}</span>
+                    Bilty <span className="font-mono font-bold text-fp-primary">#{collectionModalReceipt.shipmentNo}</span> • Payer: <span className="font-semibold">{collectionModalReceipt.payerName}</span>
                   </p>
                 </div>
               </div>
@@ -950,7 +950,7 @@ function MoneyReceiptsContent() {
               </div>
               <div className="text-right">
                 <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Balance Due</span>
-                <span className="font-mono font-bold text-base text-[#2F8E86]">
+                <span className="font-mono font-bold text-base text-fp-primary">
                   {formatCurrency(Number(collectionModalReceipt.dueAmount ?? collectionModalReceipt.totalAmount) || 0)}
                 </span>
               </div>
@@ -987,7 +987,7 @@ function MoneyReceiptsContent() {
                       onClick={() => setCollectPaymentMode(mode)}
                       className={`py-2 px-2 rounded-xl text-xs font-bold transition text-center cursor-pointer ${
                         collectPaymentMode.toLowerCase() === mode.toLowerCase()
-                          ? "bg-[#2F8E86] text-white shadow-xs"
+                          ? "bg-fp-primary text-white shadow-xs"
                           : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50"
                       }`}
                     >
@@ -1007,7 +1007,7 @@ function MoneyReceiptsContent() {
                   placeholder="e.g. 482910394012, CHQ-10492"
                   value={collectReferenceNo}
                   onChange={(e) => setCollectReferenceNo(e.target.value)}
-                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-800 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-800 dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
                 />
               </div>
 
@@ -1031,7 +1031,7 @@ function MoneyReceiptsContent() {
                         setCollectAmountInput(val);
                       }
                     }}
-                    className="w-full pl-7 pr-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-mono font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+                    className="w-full pl-7 pr-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-mono font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
                   />
                 </div>
               </div>
@@ -1046,7 +1046,7 @@ function MoneyReceiptsContent() {
                   placeholder="e.g. Received via PhonePe by cashier"
                   value={collectRemarks}
                   onChange={(e) => setCollectRemarks(e.target.value)}
-                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
                 />
               </div>
 
@@ -1062,7 +1062,7 @@ function MoneyReceiptsContent() {
                 <button
                   type="submit"
                   disabled={collectSubmitting}
-                  className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {collectSubmitting ? (
                     <>
@@ -1123,7 +1123,7 @@ function MoneyReceiptsContent() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print Receipt Slip</span>
@@ -1150,10 +1150,10 @@ function MoneyReceiptsContent() {
                   {/* 1. ON-SCREEN PREVIEW (Shows ONLY 1 Generic/Official Copy) */}
                   <div className="block print:hidden bg-[#f0fdf4] border-2 border-emerald-500 p-6 rounded-xl space-y-4 font-sans text-emerald-950">
                     {/* Header */}
-                    <div className="bg-white -mx-6 -mt-6 px-6 pt-5 pb-4 rounded-t-xl border-b-2 border-slate-800">
+                    <div className="bg-fp-surface -mx-6 -mt-6 px-6 pt-5 pb-4 rounded-t-xl border-b-2 border-slate-800">
                       <div className="flex items-start gap-3">
                         {printProfile.logoUrl && (
-                          <div className="w-16 h-16 shrink-0 bg-white border border-slate-200 rounded-md p-1 flex items-center justify-center overflow-hidden">
+                          <div className="w-16 h-16 shrink-0 bg-fp-surface border border-slate-200 rounded-md p-1 flex items-center justify-center overflow-hidden">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={printProfile.logoUrl}
@@ -1219,7 +1219,7 @@ function MoneyReceiptsContent() {
 
                     {/* Itemized Charges Table */}
                     <div>
-                      <table className="w-full text-left text-xs border-collapse border border-emerald-400 bg-white">
+                      <table className="w-full text-left text-xs border-collapse border border-emerald-400 bg-fp-surface">
                         <thead>
                           <tr className="bg-emerald-200 text-emerald-950 font-black">
                             <th className="py-2 px-3 border-r border-emerald-300">Particulars / Fee Line-Item</th>
@@ -1228,7 +1228,7 @@ function MoneyReceiptsContent() {
                         </thead>
                         <tbody className="divide-y divide-emerald-200">
                           <tr>
-                            <td className="py-2 px-3 border-r border-emerald-200 font-semibold text-slate-900">
+                            <td className="py-2 px-3 border-r border-emerald-200 dark:border-emerald-800/40 font-semibold text-slate-900">
                               Basic Freight Charges
                             </td>
                             <td className="py-2 px-3 text-right font-mono font-bold text-slate-900">
@@ -1236,14 +1236,14 @@ function MoneyReceiptsContent() {
                             </td>
                           </tr>
                           <tr>
-                            <td className="py-2 px-3 border-r border-emerald-200 font-semibold text-slate-900">
+                            <td className="py-2 px-3 border-r border-emerald-200 dark:border-emerald-800/40 font-semibold text-slate-900">
                               Money Receipt Charge
                             </td>
                             <td className="py-2 px-3 text-right font-mono font-bold text-slate-900">
                               {formatCurrency(mrCharge)}
                             </td>
                           </tr>
-                          <tr className="bg-emerald-100 font-black text-sm">
+                          <tr className="bg-emerald-100 dark:bg-emerald-950/40 font-black text-sm">
                             <td className="py-2.5 px-3 border-r border-emerald-300 text-emerald-950 uppercase tracking-wide">
                               GRAND TOTAL RECEIVED:
                             </td>
@@ -1256,7 +1256,7 @@ function MoneyReceiptsContent() {
                     </div>
 
                     {/* In Words */}
-                    <div className="p-2.5 bg-white border border-emerald-300 rounded-lg text-xs">
+                    <div className="p-2.5 bg-fp-surface border border-emerald-300 rounded-lg text-xs">
                       <span className="font-bold text-emerald-900">Rupees in Words: </span>
                       <span className="italic font-semibold text-slate-800">
                         {numberToWords(grandTotalReceived) || "Zero Rupees Only"}
@@ -1282,7 +1282,7 @@ function MoneyReceiptsContent() {
                           /* Perforation / Cut Line */
                           <div className="relative my-2 py-1 flex items-center justify-center">
                             <div className="border-t-2 border-dashed border-slate-400 w-full absolute top-1/2"></div>
-                            <div className="relative bg-white px-3 text-[10px] font-mono text-slate-500 font-bold flex items-center gap-2 shadow-2xs">
+                            <div className="relative bg-fp-surface px-3 text-[10px] font-mono text-slate-500 font-bold flex items-center gap-2 shadow-2xs">
                               <span>✂</span>
                               <span>Cut Here</span>
                               <span>✂</span>
@@ -1290,12 +1290,12 @@ function MoneyReceiptsContent() {
                           </div>
                         )}
 
-                        <div className="bg-[#f0fdf4] border-2 border-emerald-600 rounded-xl p-3.5 space-y-2.5 font-sans text-emerald-950 text-xs shadow-xs">
+                        <div className="bg-green-50 dark:bg-green-950/30 border-2 border-emerald-600 rounded-xl p-3.5 space-y-2.5 font-sans text-emerald-950 text-xs shadow-xs">
                           {/* Header */}
-                          <div className="bg-white -mx-3.5 -mt-3.5 px-3.5 pt-3 pb-2.5 rounded-t-xl border-b-2 border-emerald-700 flex items-center justify-between">
+                          <div className="bg-fp-surface -mx-3.5 -mt-3.5 px-3.5 pt-3 pb-2.5 rounded-t-xl border-b-2 border-emerald-700 flex items-center justify-between">
                             <div className="flex items-center gap-3">
                               {printProfile.logoUrl && (
-                                <div className="w-12 h-12 shrink-0 bg-white border border-slate-200 rounded-md p-1 flex items-center justify-center overflow-hidden">
+                                <div className="w-12 h-12 shrink-0 bg-fp-surface border border-slate-200 rounded-md p-1 flex items-center justify-center overflow-hidden">
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img
                                     src={printProfile.logoUrl}
@@ -1365,7 +1365,7 @@ function MoneyReceiptsContent() {
 
                           {/* Itemized Charges Table */}
                           <div>
-                            <table className="w-full text-left text-[10.5px] border-collapse border border-emerald-400 bg-white leading-tight">
+                            <table className="w-full text-left text-[10.5px] border-collapse border border-emerald-400 bg-fp-surface leading-tight">
                               <thead>
                                 <tr className="bg-emerald-200 text-emerald-950 font-black">
                                   <th className="py-1.5 px-3 border-r border-emerald-300">Particulars / Fee Line-Item</th>
@@ -1374,7 +1374,7 @@ function MoneyReceiptsContent() {
                               </thead>
                               <tbody className="divide-y divide-emerald-200">
                                 <tr>
-                                  <td className="py-1.5 px-3 border-r border-emerald-200 font-semibold text-slate-900">
+                                  <td className="py-1.5 px-3 border-r border-emerald-200 dark:border-emerald-800/40 font-semibold text-slate-900">
                                     Basic Freight Charges
                                   </td>
                                   <td className="py-1.5 px-3 text-right font-mono font-bold text-slate-900">
@@ -1382,14 +1382,14 @@ function MoneyReceiptsContent() {
                                   </td>
                                 </tr>
                                 <tr>
-                                  <td className="py-1.5 px-3 border-r border-emerald-200 font-semibold text-slate-900">
+                                  <td className="py-1.5 px-3 border-r border-emerald-200 dark:border-emerald-800/40 font-semibold text-slate-900">
                                     Money Receipt Charge
                                   </td>
                                   <td className="py-1.5 px-3 text-right font-mono font-bold text-slate-900">
                                     {formatCurrency(mrCharge)}
                                   </td>
                                 </tr>
-                                <tr className="bg-emerald-100 font-black">
+                                <tr className="bg-emerald-100 dark:bg-emerald-950/40 font-black">
                                   <td className="py-1.5 px-3 border-r border-emerald-300 text-emerald-950 uppercase tracking-wide">
                                     GRAND TOTAL RECEIVED:
                                   </td>
@@ -1402,7 +1402,7 @@ function MoneyReceiptsContent() {
                           </div>
 
                           {/* In Words */}
-                          <div className="py-1.5 px-3 bg-white border border-emerald-300 rounded text-[10px] flex items-center justify-between">
+                          <div className="py-1.5 px-3 bg-fp-surface border border-emerald-300 rounded text-[10px] flex items-center justify-between">
                             <div>
                               <span className="font-bold text-emerald-900">Rupees in Words: </span>
                               <span className="italic font-semibold text-slate-800">

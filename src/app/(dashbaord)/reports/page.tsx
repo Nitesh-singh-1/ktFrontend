@@ -758,17 +758,17 @@ function ReportsContent() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header Banner */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-[#E5EAEB] dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-fp-border-light dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#E7F1F2] dark:bg-slate-800 flex items-center justify-center text-[#2F8E86] font-bold text-lg shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-fp-primary-soft dark:bg-slate-800 flex items-center justify-center text-fp-primary font-bold text-lg shadow-xs">
               <BarChart3 className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-xl font-bold text-[#111827] dark:text-white tracking-tight">
+              <h1 className="text-xl font-bold text-fp-text-primary dark:text-white tracking-tight">
                 Reports
               </h1>
-              <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">
                 Booking register, vendor payables, customer balances, trip P&amp;L and GST.
               </p>
             </div>
@@ -778,7 +778,7 @@ function ReportsContent() {
         <div className="flex items-center gap-3">
           <button
             onClick={handleExportCsv}
-            className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 shrink-0 cursor-pointer"
+            className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 shrink-0 cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>Export CSV</span>
@@ -787,11 +787,11 @@ function ReportsContent() {
       </div>
 
       {/* Report Switcher Tabs & Filter Toolbar */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 p-4 shadow-xs space-y-4">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 p-4 shadow-xs space-y-4">
         {/* Horizontal Navigation Tabs */}
         {visibleReportTabs.length === 0 ? (
-          <div className="flex items-center justify-center py-6 px-4 rounded-xl bg-[#F7F8F8] dark:bg-slate-800/60 border border-dashed border-[#D9E2E3] dark:border-slate-700 text-xs text-[#64748B] dark:text-slate-400 font-medium">
-            No reports available for your role. Ask your administrator to grant one of the <code className="mx-1 font-mono text-[#25776F]">reports.*</code> permissions.
+          <div className="flex items-center justify-center py-6 px-4 rounded-xl bg-fp-background dark:bg-slate-800/60 border border-dashed border-fp-border dark:border-slate-700 text-xs text-fp-text-secondary dark:text-slate-400 font-medium">
+            No reports available for your role. Ask your administrator to grant one of the <code className="mx-1 font-mono text-fp-primary-dark">reports.*</code> permissions.
           </div>
         ) : (
           <div className="flex items-center gap-2 w-full overflow-x-auto pb-1 scrollbar-thin">
@@ -804,8 +804,8 @@ function ReportsContent() {
                   onClick={() => setActiveTab(tab.id as ReportTab)}
                   className={`px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer flex items-center gap-2 ${
                     isSelected
-                      ? "bg-[#2F8E86] text-white shadow-xs"
-                      : "bg-[#F7F8F8] dark:bg-slate-800 text-[#64748B] dark:text-slate-300 hover:bg-[#E7F1F2] dark:hover:bg-slate-700 hover:text-[#25776F] border border-[#E5EAEB] dark:border-slate-700"
+                      ? "bg-fp-primary text-white shadow-xs"
+                      : "bg-fp-background dark:bg-slate-800 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-primary-soft dark:hover:bg-slate-700 hover:text-fp-primary-dark border border-fp-border-light dark:border-slate-700"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -817,23 +817,23 @@ function ReportsContent() {
         )}
 
         {/* Filter Controls Bar with CustomSelect & DateRangePicker */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E5EAEB] dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-fp-border-light dark:border-slate-800">
           <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
             {/* Search Box */}
             <div className="relative min-w-[220px] flex-1 sm:flex-initial">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-fp-text-muted" />
               <input
                 type="text"
                 placeholder="Search name, GR, invoice, route..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 bg-[#F7F8F8] dark:bg-slate-800/80 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs text-[#111827] dark:text-slate-100 placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2F8E86] focus:ring-1 focus:ring-[#2F8E86] transition"
+                className="w-full pl-9 pr-8 py-2 bg-fp-background dark:bg-slate-800/80 border border-fp-border dark:border-slate-700 rounded-xl text-xs text-fp-text-primary dark:text-slate-100 placeholder:text-fp-text-muted focus:outline-none focus:border-fp-primary focus:ring-1 focus:ring-fp-primary transition"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#64748B] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fp-text-muted hover:text-fp-text-secondary cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -938,7 +938,7 @@ function ReportsContent() {
                     setDueFilter("ALL");
                   }}
                   title="Clear all filters"
-                  className="p-2 text-xs text-[#D95C5C] hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition cursor-pointer flex items-center gap-1 border border-rose-200 dark:border-rose-900/50"
+                  className="p-2 text-xs text-fp-error hover:bg-rose-50 dark:bg-rose-950/30 dark:hover:bg-rose-950/40 rounded-xl transition cursor-pointer flex items-center gap-1 border border-rose-200 dark:border-rose-900/50"
                 >
                   <X className="w-3.5 h-3.5" />
                   <span className="text-[11px] font-bold">Clear</span>
@@ -950,9 +950,9 @@ function ReportsContent() {
       </div>
 
       {loading && (
-        <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800">
-          <div className="w-8 h-8 mx-auto border-3 border-[#2F8E86] border-t-transparent rounded-full animate-spin"></div>
-          <p className="mt-3 text-xs font-semibold text-[#64748B] dark:text-slate-400">Loading report records...</p>
+        <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800">
+          <div className="w-8 h-8 mx-auto border-3 border-fp-primary border-t-transparent rounded-full animate-spin"></div>
+          <p className="mt-3 text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Loading report records...</p>
         </div>
       )}
 
@@ -968,25 +968,25 @@ function ReportsContent() {
               onClick={() => setDueFilter("ALL")}
               className={`bg-white dark:bg-slate-900 rounded-2xl p-5 border transition-all cursor-pointer ${
                 dueFilter === "ALL"
-                  ? "border-[#2F8E86] shadow-sm ring-1 ring-[#2F8E86]"
-                  : "border-[#E5EAEB] dark:border-slate-800 shadow-xs hover:border-[#D9E2E3]"
+                  ? "border-fp-primary shadow-sm ring-1 ring-fp-primary"
+                  : "border-fp-border-light dark:border-slate-800 shadow-xs hover:border-fp-border"
               }`}
             >
               <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Total Bookings</p>
+                <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Total Bookings</p>
                 {dueFilter === "ALL" && (
-                  <span className="text-[10px] font-bold text-[#2F8E86] bg-[#E7F1F2] px-1.5 py-0.5 rounded">All</span>
+                  <span className="text-[10px] font-bold text-fp-primary bg-fp-primary-soft px-1.5 py-0.5 rounded">All</span>
                 )}
               </div>
-              <p className="text-2xl font-extrabold text-[#111827] dark:text-white mt-1">
+              <p className="text-2xl font-extrabold text-fp-text-primary dark:text-white mt-1">
                 {baseBookingRecords.length}
               </p>
             </div>
 
             {/* Total Freight Card */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Total Freight</p>
-              <p className="text-xl font-bold text-[#111827] dark:text-slate-200 font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Total Freight</p>
+              <p className="text-xl font-bold text-fp-text-primary dark:text-slate-200 font-mono mt-1">
                 {formatCurrency(baseBookingRecords.reduce((s, r) => s + (r.totalFreight || 0), 0))}
               </p>
             </div>
@@ -994,10 +994,10 @@ function ReportsContent() {
             {/* GrandTotal Card */}
             <div
               onClick={() => setDueFilter("ALL")}
-              className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs hover:border-[#D9E2E3] transition-all cursor-pointer"
+              className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs hover:border-fp-border transition-all cursor-pointer"
             >
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">GrandTotal</p>
-              <p className="text-xl font-bold text-[#2F8E86] font-mono mt-1">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">GrandTotal</p>
+              <p className="text-xl font-bold text-fp-primary font-mono mt-1">
                 {formatCurrency(baseBookingRecords.reduce((s, r) => s + (r.grandTotal || 0), 0))}
               </p>
             </div>
@@ -1008,7 +1008,7 @@ function ReportsContent() {
               className={`bg-white dark:bg-slate-900 rounded-2xl p-5 border transition-all cursor-pointer select-none group ${
                 dueFilter === "RECEIVED"
                   ? "border-emerald-500 shadow-md ring-2 ring-emerald-500/20 bg-emerald-50/30 dark:bg-emerald-950/20"
-                  : "border-[#E5EAEB] dark:border-slate-800 shadow-xs hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-sm"
+                  : "border-fp-border-light dark:border-slate-800 shadow-xs hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-sm"
               }`}
             >
               <div className="flex items-center justify-between">
@@ -1039,7 +1039,7 @@ function ReportsContent() {
                   }, 0)
                 )}
               </p>
-              <p className="text-[11px] text-[#64748B] dark:text-slate-400 mt-1">
+              <p className="text-[11px] text-fp-text-secondary dark:text-slate-400 mt-1">
                 {baseBookingRecords.filter((r) => (r.dueAmount || 0) <= 0).length} bilties with zero due
               </p>
             </div>
@@ -1049,22 +1049,22 @@ function ReportsContent() {
               onClick={() => setDueFilter(dueFilter === "DUE" ? "ALL" : "DUE")}
               className={`bg-white dark:bg-slate-900 rounded-2xl p-5 border transition-all cursor-pointer select-none group ${
                 dueFilter === "DUE"
-                  ? "border-[#D95C5C] shadow-md ring-2 ring-rose-500/20 bg-rose-50/30 dark:bg-rose-950/20"
-                  : "border-[#E5EAEB] dark:border-slate-800 shadow-xs hover:border-rose-300 dark:hover:border-rose-700 hover:shadow-sm"
+                  ? "border-fp-error shadow-md ring-2 ring-rose-500/20 bg-rose-50/30 dark:bg-rose-950/20"
+                  : "border-fp-border-light dark:border-slate-800 shadow-xs hover:border-rose-300 dark:hover:border-rose-700 hover:shadow-sm"
               }`}
             >
               <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold text-[#D95C5C]">Outstanding Due</p>
+                <p className="text-xs font-semibold text-fp-error">Outstanding Due</p>
                 {dueFilter === "DUE" && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D95C5C] text-white">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fp-error text-white">
                     Active
                   </span>
                 )}
               </div>
-              <p className="text-xl font-bold text-[#D95C5C] font-mono mt-1">
+              <p className="text-xl font-bold text-fp-error font-mono mt-1">
                 {formatCurrency(baseBookingRecords.reduce((s, r) => s + (r.dueAmount || 0), 0))}
               </p>
-              <p className="text-[11px] text-[#64748B] dark:text-slate-400 mt-1">
+              <p className="text-[11px] text-fp-text-secondary dark:text-slate-400 mt-1">
                 {baseBookingRecords.filter((r) => (r.dueAmount || 0) > 0).length} bilties with pending due
               </p>
             </div>
@@ -1072,8 +1072,8 @@ function ReportsContent() {
 
           {/* Active Due Filter Status Indicator */}
           {dueFilter !== "ALL" && (
-            <div className="flex items-center gap-2 p-2.5 px-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-[#E5EAEB] dark:border-slate-800 text-xs">
-              <span className="font-semibold text-[#64748B] dark:text-slate-400">Filtered View:</span>
+            <div className="flex items-center gap-2 p-2.5 px-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-fp-border-light dark:border-slate-800 text-xs">
+              <span className="font-semibold text-fp-text-secondary dark:text-slate-400">Filtered View:</span>
               {dueFilter === "RECEIVED" ? (
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md font-bold text-xs bg-emerald-100 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800">
                   <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1087,7 +1087,7 @@ function ReportsContent() {
               )}
               <button
                 onClick={() => setDueFilter("ALL")}
-                className="ml-auto text-xs font-semibold text-[#2F8E86] hover:underline cursor-pointer flex items-center gap-1"
+                className="ml-auto text-xs font-semibold text-fp-primary hover:underline cursor-pointer flex items-center gap-1"
               >
                 <span>Reset to All</span>
                 <X className="w-3.5 h-3.5" />
@@ -1095,14 +1095,14 @@ function ReportsContent() {
             </div>
           )}
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs overflow-hidden">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs overflow-hidden">
             {/* Table Header Bar with Bulk Print Bilties Action */}
-            <div className="px-4 sm:px-6 py-3 sm:py-4 bg-[#F7F8F8] dark:bg-slate-800/60 border-b border-[#E5EAEB] dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="px-4 sm:px-6 py-3 sm:py-4 bg-fp-background dark:bg-slate-800/60 border-b border-fp-border-light dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2 flex-wrap min-w-0">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-200">
                   Booking Register
                 </span>
-                <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400">
+                <span className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">
                   ({filteredBookingRecords.length}
                   {partyFilter !== "ALL" ? ` · ${partyFilter}` : ""})
                 </span>
@@ -1111,7 +1111,7 @@ function ReportsContent() {
               {/* Bulk Bilty Printing CTA */}
               <div className="flex items-center gap-2.5">
                 {selectedShipmentIds.length > 0 && (
-                  <span className="text-xs font-bold text-[#2F8E86]">
+                  <span className="text-xs font-bold text-fp-primary">
                     {selectedShipmentIds.length} selected
                   </span>
                 )}
@@ -1119,7 +1119,7 @@ function ReportsContent() {
                   onClick={handleInitiateBulkPrint}
                   disabled={filteredBookingRecords.length === 0}
                   title="Print all selected or filtered bilties with copy options"
-                  className="px-3.5 py-1.5 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="px-3.5 py-1.5 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>
@@ -1135,15 +1135,15 @@ function ReportsContent() {
             <div className="overflow-x-auto scrollbar-thin">
               <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
                 <thead>
-                  <tr className="bg-[#F7F8F8] dark:bg-slate-800/40 border-b border-[#E5EAEB] dark:border-slate-800 text-[10px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                  <tr className="bg-fp-background dark:bg-slate-800/40 border-b border-fp-border-light dark:border-slate-800 text-[10px] font-bold text-fp-text-secondary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
                     <th className="py-3 px-3 text-center w-10">
                       <button
                         onClick={toggleSelectAll}
                         aria-label="Select all shipments"
-                        className="text-[#64748B] hover:text-[#2F8E86] transition cursor-pointer"
+                        className="text-fp-text-secondary hover:text-fp-primary transition cursor-pointer"
                       >
                         {isAllSelected ? (
-                          <CheckSquare className="w-4 h-4 text-[#2F8E86]" />
+                          <CheckSquare className="w-4 h-4 text-fp-primary" />
                         ) : (
                           <Square className="w-4 h-4" />
                         )}
@@ -1164,7 +1164,7 @@ function ReportsContent() {
                     <th className="py-3 px-4 text-center">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5EAEB] dark:divide-slate-800">
+                <tbody className="divide-y divide-fp-border-light dark:divide-slate-800">
                   {paginatedBooking.length > 0 ? (
                     paginatedBooking.map((r) => {
                       const isSelected = r.id ? selectedShipmentIds.includes(r.id) : false;
@@ -1175,7 +1175,7 @@ function ReportsContent() {
                       return (
                         <tr
                           key={r.id ?? r.shipmentNo}
-                          className={`hover:bg-[#F5FAFA] dark:hover:bg-slate-800/60 transition whitespace-nowrap ${
+                          className={`hover:bg-fp-primary-wash dark:hover:bg-slate-800/60 transition whitespace-nowrap ${
                             isSelected ? "bg-teal-50/40 dark:bg-teal-950/20" : ""
                           }`}
                         >
@@ -1183,32 +1183,32 @@ function ReportsContent() {
                             <button
                               onClick={() => toggleSelectRow(r.id)}
                               aria-label={`Select shipment ${r.shipmentNo}`}
-                              className="text-[#64748B] hover:text-[#2F8E86] transition cursor-pointer"
+                              className="text-fp-text-secondary hover:text-fp-primary transition cursor-pointer"
                             >
                               {isSelected ? (
-                                <CheckSquare className="w-4 h-4 text-[#2F8E86]" />
+                                <CheckSquare className="w-4 h-4 text-fp-primary" />
                               ) : (
                                 <Square className="w-4 h-4 text-slate-300 dark:text-slate-600" />
                               )}
                             </button>
                           </td>
-                          <td className="py-3 px-4 font-mono font-bold text-[#2F8E86]">{r.shipmentNo || "—"}</td>
-                          <td className="py-3 px-4 text-[#64748B] dark:text-slate-400">{r.shipmentDate ? formatDate(r.shipmentDate) : "—"}</td>
+                          <td className="py-3 px-4 font-mono font-bold text-fp-primary">{r.shipmentNo || "—"}</td>
+                          <td className="py-3 px-4 text-fp-text-secondary dark:text-slate-400">{r.shipmentDate ? formatDate(r.shipmentDate) : "—"}</td>
                           <td className="py-3 px-4 text-center">{renderPaymentTermBadge(r.paymentTerm)}</td>
-                          <td className="py-3 px-4 font-semibold text-[#111827] dark:text-slate-200">{r.consignorName || "—"}</td>
-                          <td className="py-3 px-4 text-[#64748B] dark:text-slate-300 font-medium">{r.consigneeName || "—"}</td>
-                          <td className="py-3 px-4 text-[#64748B] dark:text-slate-400">
+                          <td className="py-3 px-4 font-semibold text-fp-text-primary dark:text-slate-200">{r.consignorName || "—"}</td>
+                          <td className="py-3 px-4 text-fp-text-secondary dark:text-slate-300 font-medium">{r.consigneeName || "—"}</td>
+                          <td className="py-3 px-4 text-fp-text-secondary dark:text-slate-400">
                             {r.fromLocation || "—"} → {r.toLocation || "—"}
                           </td>
-                          <td className="py-3 px-4 font-mono text-[#64748B] dark:text-slate-400">{r.truckNo || "—"}</td>
-                          <td className="py-3 px-4 text-right font-mono font-bold text-[#111827] dark:text-slate-100">{formatCurrency(r.grandTotal || 0)}</td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-[#2F8E86] dark:text-teal-400">
+                          <td className="py-3 px-4 font-mono text-fp-text-secondary dark:text-slate-400">{r.truckNo || "—"}</td>
+                          <td className="py-3 px-4 text-right font-mono font-bold text-fp-text-primary dark:text-slate-100">{formatCurrency(r.grandTotal || 0)}</td>
+                          <td className="py-3 px-4 text-right font-mono font-semibold text-fp-primary dark:text-teal-400">
                             {collected > 0 ? formatCurrency(collected) : "—"}
                           </td>
                           <td className="py-3 px-4 text-right font-mono text-xs">
                             {deduction > 0 ? (
                               <span
-                                className="inline-flex items-center gap-1 text-[#D95C5C] font-semibold cursor-help"
+                                className="inline-flex items-center gap-1 text-fp-error font-semibold cursor-help"
                                 title={`Deduction / Shortage: ₹${deduction} | Reason: ${r.discountReason || "Shortage/Allowance"}${r.discountRemarks ? ` - ${r.discountRemarks}` : ""}`}
                               >
                                 <Percent className="w-3 h-3 text-amber-500" />
@@ -1218,9 +1218,9 @@ function ReportsContent() {
                               <span className="text-slate-400">—</span>
                             )}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-[#D95C5C]">{formatCurrency(r.dueAmount || 0)}</td>
+                          <td className="py-3 px-4 text-right font-mono font-semibold text-fp-error">{formatCurrency(r.dueAmount || 0)}</td>
                           <td className="py-3 px-4 text-center">
-                            <span className="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold border bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-teal-300 border-[#D9E2E3] dark:border-slate-700">
+                            <span className="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold border bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-teal-300 border-fp-border dark:border-slate-700">
                               {statusLabel(r.status)}
                             </span>
                           </td>
@@ -1234,7 +1234,7 @@ function ReportsContent() {
                                     setViewSettlementModalOpen(true);
                                   }}
                                   title="View Settlement Details"
-                                  className="p-1.5 rounded-lg text-[#2F8E86] hover:bg-[#E7F1F2] dark:hover:bg-slate-700 transition cursor-pointer"
+                                  className="p-1.5 rounded-lg text-fp-primary hover:bg-fp-primary-soft dark:hover:bg-slate-700 transition cursor-pointer"
                                 >
                                   <Eye className="w-4 h-4" />
                                 </button>
@@ -1252,7 +1252,7 @@ function ReportsContent() {
                                 type="button"
                                 onClick={() => handleInitiateRowPrint(r)}
                                 title="Print Bilty (Customer / Consignee Copy)"
-                                className="p-1.5 rounded-lg text-[#2F8E86] hover:bg-[#E7F1F2] dark:hover:bg-slate-700 transition cursor-pointer"
+                                className="p-1.5 rounded-lg text-fp-primary hover:bg-fp-primary-soft dark:hover:bg-slate-700 transition cursor-pointer"
                               >
                                 <Printer className="w-4 h-4" />
                               </button>
@@ -1263,7 +1263,7 @@ function ReportsContent() {
                     })
                   ) : (
                     <tr>
-                      <td colSpan={14} className="py-12 text-center text-[#64748B] dark:text-slate-400">
+                      <td colSpan={14} className="py-12 text-center text-fp-text-secondary dark:text-slate-400">
                         No consignment bookings found matching the selected filter criteria.
                       </td>
                     </tr>
@@ -1283,38 +1283,38 @@ function ReportsContent() {
       {activeTab === "vendorLedger" && !loading && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Active Vendors / Brokers</p>
-              <p className="text-2xl font-extrabold text-[#111827] dark:text-white mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Active Vendors / Brokers</p>
+              <p className="text-2xl font-extrabold text-fp-text-primary dark:text-white mt-1">
                 {filteredVendorLedger.length}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Total Lorry Hire Cost</p>
-              <p className="text-xl font-bold text-[#111827] dark:text-slate-200 font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Total Lorry Hire Cost</p>
+              <p className="text-xl font-bold text-fp-text-primary dark:text-slate-200 font-mono mt-1">
                 {formatCurrency(filteredVendorLedger.reduce((s, v) => s + (v.totalHireAmount || 0), 0))}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Advances Paid</p>
-              <p className="text-xl font-bold text-[#2F9E8F] font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Advances Paid</p>
+              <p className="text-xl font-bold text-fp-success font-mono mt-1">
                 {formatCurrency(filteredVendorLedger.reduce((s, v) => s + (v.totalAdvancePaid || 0), 0))}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Net Balance Payable</p>
-              <p className="text-xl font-bold text-[#D95C5C] font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Net Balance Payable</p>
+              <p className="text-xl font-bold text-fp-error font-mono mt-1">
                 {formatCurrency(filteredVendorLedger.reduce((s, v) => s + (v.totalBalancePayable || 0), 0))}
               </p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs overflow-hidden">
-            <div className="px-6 py-4 bg-[#F7F8F8] dark:bg-slate-800/60 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-200">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs overflow-hidden">
+            <div className="px-6 py-4 bg-fp-background dark:bg-slate-800/60 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-200">
                 Market Fleet Vendor & Broker Payable Ledger
               </span>
-              <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400">
+              <span className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">
                 {filteredVendorLedger.length} vendor{filteredVendorLedger.length === 1 ? "" : "s"}
               </span>
             </div>
@@ -1322,7 +1322,7 @@ function ReportsContent() {
             <div className="overflow-x-auto scrollbar-thin">
               <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
                 <thead>
-                  <tr className="bg-[#F7F8F8] dark:bg-slate-800/40 border-b border-[#E5EAEB] dark:border-slate-800 text-[10px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                  <tr className="bg-fp-background dark:bg-slate-800/40 border-b border-fp-border-light dark:border-slate-800 text-[10px] font-bold text-fp-text-secondary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
                     <th className="py-3 px-4">Vendor / Broker Name</th>
                     <th className="py-3 px-4">PAN</th>
                     <th className="py-3 px-4">Contact</th>
@@ -1332,22 +1332,22 @@ function ReportsContent() {
                     <th className="py-3 px-4 text-right">Net Balance Payable</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5EAEB] dark:divide-slate-800">
+                <tbody className="divide-y divide-fp-border-light dark:divide-slate-800">
                   {paginatedVendor.length > 0 ? (
                     paginatedVendor.map((v) => (
-                      <tr key={v.vendorId} className="hover:bg-[#F5FAFA] dark:hover:bg-slate-800/60 transition whitespace-nowrap">
-                        <td className="py-3 px-4 font-bold text-[#111827] dark:text-white">{v.vendorName}</td>
-                        <td className="py-3 px-4 font-mono text-[#64748B] dark:text-slate-400">{v.panNo || "No PAN"}</td>
-                        <td className="py-3 px-4 font-mono text-[#64748B] dark:text-slate-400">{v.mobile || "—"}</td>
-                        <td className="py-3 px-4 text-right font-mono font-bold text-[#111827] dark:text-slate-200">{formatCurrency(v.totalHireAmount)}</td>
-                        <td className="py-3 px-4 text-right font-mono text-[#2F9E8F] font-semibold">{formatCurrency(v.totalAdvancePaid)}</td>
-                        <td className="py-3 px-4 text-right font-mono text-[#64748B] dark:text-slate-400">{formatCurrency(v.totalTdsDeducted)}</td>
-                        <td className="py-3 px-4 text-right font-mono font-bold text-[#D95C5C]">{formatCurrency(v.totalBalancePayable)}</td>
+                      <tr key={v.vendorId} className="hover:bg-fp-primary-wash dark:hover:bg-slate-800/60 transition whitespace-nowrap">
+                        <td className="py-3 px-4 font-bold text-fp-text-primary dark:text-white">{v.vendorName}</td>
+                        <td className="py-3 px-4 font-mono text-fp-text-secondary dark:text-slate-400">{v.panNo || "No PAN"}</td>
+                        <td className="py-3 px-4 font-mono text-fp-text-secondary dark:text-slate-400">{v.mobile || "—"}</td>
+                        <td className="py-3 px-4 text-right font-mono font-bold text-fp-text-primary dark:text-slate-200">{formatCurrency(v.totalHireAmount)}</td>
+                        <td className="py-3 px-4 text-right font-mono text-fp-success font-semibold">{formatCurrency(v.totalAdvancePaid)}</td>
+                        <td className="py-3 px-4 text-right font-mono text-fp-text-secondary dark:text-slate-400">{formatCurrency(v.totalTdsDeducted)}</td>
+                        <td className="py-3 px-4 text-right font-mono font-bold text-fp-error">{formatCurrency(v.totalBalancePayable)}</td>
                       </tr>
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={7} className="py-12 text-center text-[#64748B] dark:text-slate-400">
+                      <td colSpan={7} className="py-12 text-center text-fp-text-secondary dark:text-slate-400">
                         No vendor ledger records available matching your search criteria.
                       </td>
                     </tr>
@@ -1367,32 +1367,32 @@ function ReportsContent() {
       {activeTab === "partyLedger" && !loading && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Total Billed</p>
-              <p className="text-xl font-bold text-[#111827] dark:text-slate-200 font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Total Billed</p>
+              <p className="text-xl font-bold text-fp-text-primary dark:text-slate-200 font-mono mt-1">
                 {formatCurrency(filteredPartyLedger.reduce((s, p) => s + (p.totalBilledAmount || 0), 0))}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Total Received</p>
-              <p className="text-xl font-bold text-[#2F9E8F] font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Total Received</p>
+              <p className="text-xl font-bold text-fp-success font-mono mt-1">
                 {formatCurrency(filteredPartyLedger.reduce((s, p) => s + (p.totalPaidAmount || 0), 0))}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Outstanding Balance</p>
-              <p className="text-xl font-bold text-[#D95C5C] font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Outstanding Balance</p>
+              <p className="text-xl font-bold text-fp-error font-mono mt-1">
                 {formatCurrency(filteredPartyLedger.reduce((s, p) => s + (p.totalOutstandingDue || 0), 0))}
               </p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs overflow-hidden">
-            <div className="px-6 py-4 bg-[#F7F8F8] dark:bg-slate-800/60 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-200">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs overflow-hidden">
+            <div className="px-6 py-4 bg-fp-background dark:bg-slate-800/60 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-200">
                 Customer / Party Accounts Receivable Ledger
               </span>
-              <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400">
+              <span className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">
                 {filteredPartyLedger.length} customer{filteredPartyLedger.length === 1 ? "" : "s"}
               </span>
             </div>
@@ -1400,7 +1400,7 @@ function ReportsContent() {
             <div className="overflow-x-auto scrollbar-thin">
               <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
                 <thead>
-                  <tr className="bg-[#F7F8F8] dark:bg-slate-800/40 border-b border-[#E5EAEB] dark:border-slate-800 text-[10px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                  <tr className="bg-fp-background dark:bg-slate-800/40 border-b border-fp-border-light dark:border-slate-800 text-[10px] font-bold text-fp-text-secondary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
                     <th className="py-3 px-4">Party Name</th>
                     <th className="py-3 px-4">GSTIN</th>
                     <th className="py-3 px-4">Contact</th>
@@ -1409,21 +1409,21 @@ function ReportsContent() {
                     <th className="py-3 px-4 text-right">Balance Outstanding</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5EAEB] dark:divide-slate-800">
+                <tbody className="divide-y divide-fp-border-light dark:divide-slate-800">
                   {paginatedParty.length > 0 ? (
                     paginatedParty.map((p) => (
-                      <tr key={p.partyId} className="hover:bg-[#F5FAFA] dark:hover:bg-slate-800/60 transition whitespace-nowrap">
-                        <td className="py-3 px-4 font-bold text-[#111827] dark:text-white">{p.partyName}</td>
-                        <td className="py-3 px-4 font-mono text-[#64748B] dark:text-slate-400">{p.gstNo || "Unregistered"}</td>
-                        <td className="py-3 px-4 font-mono text-[#64748B] dark:text-slate-400">{p.mobile || "—"}</td>
-                        <td className="py-3 px-4 text-right font-mono font-bold text-[#111827] dark:text-slate-200">{formatCurrency(p.totalBilledAmount)}</td>
-                        <td className="py-3 px-4 text-right font-mono text-[#2F9E8F] font-semibold">{formatCurrency(p.totalPaidAmount)}</td>
-                        <td className="py-3 px-4 text-right font-mono font-bold text-[#D95C5C]">{formatCurrency(p.totalOutstandingDue)}</td>
+                      <tr key={p.partyId} className="hover:bg-fp-primary-wash dark:hover:bg-slate-800/60 transition whitespace-nowrap">
+                        <td className="py-3 px-4 font-bold text-fp-text-primary dark:text-white">{p.partyName}</td>
+                        <td className="py-3 px-4 font-mono text-fp-text-secondary dark:text-slate-400">{p.gstNo || "Unregistered"}</td>
+                        <td className="py-3 px-4 font-mono text-fp-text-secondary dark:text-slate-400">{p.mobile || "—"}</td>
+                        <td className="py-3 px-4 text-right font-mono font-bold text-fp-text-primary dark:text-slate-200">{formatCurrency(p.totalBilledAmount)}</td>
+                        <td className="py-3 px-4 text-right font-mono text-fp-success font-semibold">{formatCurrency(p.totalPaidAmount)}</td>
+                        <td className="py-3 px-4 text-right font-mono font-bold text-fp-error">{formatCurrency(p.totalOutstandingDue)}</td>
                       </tr>
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={6} className="py-12 text-center text-[#64748B] dark:text-slate-400">No party ledger records found.</td>
+                      <td colSpan={6} className="py-12 text-center text-fp-text-secondary dark:text-slate-400">No party ledger records found.</td>
                     </tr>
                   )}
                 </tbody>
@@ -1441,15 +1441,15 @@ function ReportsContent() {
       {activeTab === "profitability" && !loading && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Total Freight Revenue</p>
-              <p className="text-xl font-bold text-[#111827] dark:text-slate-200 font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Total Freight Revenue</p>
+              <p className="text-xl font-bold text-fp-text-primary dark:text-slate-200 font-mono mt-1">
                 {formatCurrency(profitability?.totalFreightRevenue || 0)}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Fuel & On-Road Expenses</p>
-              <p className="text-xl font-bold text-[#D95C5C] font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Fuel & On-Road Expenses</p>
+              <p className="text-xl font-bold text-fp-error font-mono mt-1">
                 {formatCurrency(
                   (profitability?.totalDriverCashAdvance || 0) +
                   (profitability?.totalDieselAdvance || 0) +
@@ -1457,26 +1457,26 @@ function ReportsContent() {
                 )}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Net Trip Profit</p>
-              <p className="text-xl font-bold text-[#2F9E8F] font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Net Trip Profit</p>
+              <p className="text-xl font-bold text-fp-success font-mono mt-1">
                 {formatCurrency(profitability?.netTripProfit || 0)}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Average Profit Margin</p>
-              <p className="text-2xl font-bold text-[#2F8E86] mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Average Profit Margin</p>
+              <p className="text-2xl font-bold text-fp-primary mt-1">
                 {profitability?.profitMarginPercentage?.toFixed(1) || "0.0"}%
               </p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs overflow-hidden">
-            <div className="px-6 py-4 bg-[#F7F8F8] dark:bg-slate-800/60 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-200">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs overflow-hidden">
+            <div className="px-6 py-4 bg-fp-background dark:bg-slate-800/60 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-200">
                 Trip Margins Breakdown
               </span>
-              <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400">
+              <span className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">
                 {filteredTripProfitability.length} trip{filteredTripProfitability.length === 1 ? "" : "s"}
               </span>
             </div>
@@ -1484,7 +1484,7 @@ function ReportsContent() {
             <div className="overflow-x-auto scrollbar-thin">
               <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
                 <thead>
-                  <tr className="bg-[#F7F8F8] dark:bg-slate-800/40 border-b border-[#E5EAEB] dark:border-slate-800 text-[10px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                  <tr className="bg-fp-background dark:bg-slate-800/40 border-b border-fp-border-light dark:border-slate-800 text-[10px] font-bold text-fp-text-secondary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
                     <th className="py-3 px-4">Trip No</th>
                     <th className="py-3 px-4">Date</th>
                     <th className="py-3 px-4">Vehicle & Driver</th>
@@ -1495,23 +1495,23 @@ function ReportsContent() {
                     <th className="py-3 px-4 text-right">Margin (%)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5EAEB] dark:divide-slate-800">
+                <tbody className="divide-y divide-fp-border-light dark:divide-slate-800">
                   {paginatedTrips.length > 0 ? (
                     paginatedTrips.map((td) => (
-                      <tr key={td.tripId} className="hover:bg-[#F5FAFA] dark:hover:bg-slate-800/60 transition whitespace-nowrap">
-                        <td className="py-3 px-4 font-mono font-bold text-[#2F8E86]">{td.tripNo}</td>
-                        <td className="py-3 px-4 text-[#64748B] dark:text-slate-400">{formatDate(td.tripDate)}</td>
-                        <td className="py-3 px-4 font-medium text-[#111827] dark:text-slate-200">{td.vehicleNo} ({td.driverName || "Driver"})</td>
-                        <td className="py-3 px-4 text-[#64748B] dark:text-slate-400">{td.originLocation} → {td.destinationLocation}</td>
-                        <td className="py-3 px-4 text-right font-mono font-bold text-[#111827] dark:text-slate-200">{formatCurrency(td.revenue)}</td>
-                        <td className="py-3 px-4 text-right font-mono text-[#D95C5C]">{formatCurrency(td.totalCost)}</td>
-                        <td className="py-3 px-4 text-right font-mono font-bold text-[#2F9E8F]">{formatCurrency(td.netProfit)}</td>
-                        <td className="py-3 px-4 text-right font-bold text-[#2F8E86]">{td.profitMarginPct?.toFixed(1)}%</td>
+                      <tr key={td.tripId} className="hover:bg-fp-primary-wash dark:hover:bg-slate-800/60 transition whitespace-nowrap">
+                        <td className="py-3 px-4 font-mono font-bold text-fp-primary">{td.tripNo}</td>
+                        <td className="py-3 px-4 text-fp-text-secondary dark:text-slate-400">{formatDate(td.tripDate)}</td>
+                        <td className="py-3 px-4 font-medium text-fp-text-primary dark:text-slate-200">{td.vehicleNo} ({td.driverName || "Driver"})</td>
+                        <td className="py-3 px-4 text-fp-text-secondary dark:text-slate-400">{td.originLocation} → {td.destinationLocation}</td>
+                        <td className="py-3 px-4 text-right font-mono font-bold text-fp-text-primary dark:text-slate-200">{formatCurrency(td.revenue)}</td>
+                        <td className="py-3 px-4 text-right font-mono text-fp-error">{formatCurrency(td.totalCost)}</td>
+                        <td className="py-3 px-4 text-right font-mono font-bold text-fp-success">{formatCurrency(td.netProfit)}</td>
+                        <td className="py-3 px-4 text-right font-bold text-fp-primary">{td.profitMarginPct?.toFixed(1)}%</td>
                       </tr>
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={8} className="py-12 text-center text-[#64748B] dark:text-slate-400">No trip profitability records found for this period.</td>
+                      <td colSpan={8} className="py-12 text-center text-fp-text-secondary dark:text-slate-400">No trip profitability records found for this period.</td>
                     </tr>
                   )}
                 </tbody>
@@ -1529,27 +1529,27 @@ function ReportsContent() {
       {activeTab === "gst" && !loading && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Taxable Freight (Regular)</p>
-              <p className="text-xl font-bold text-[#111827] dark:text-slate-200 font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Taxable Freight (Regular)</p>
+              <p className="text-xl font-bold text-fp-text-primary dark:text-slate-200 font-mono mt-1">
                 {formatCurrency(gstSummary?.totalTaxableFreight || 0)}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">GST RCM Freight (Reverse)</p>
-              <p className="text-xl font-bold text-[#2F8E86] font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">GST RCM Freight (Reverse)</p>
+              <p className="text-xl font-bold text-fp-primary font-mono mt-1">
                 {formatCurrency(gstSummary?.totalGstRcmFreight || 0)}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Exempt & Non-Taxable</p>
-              <p className="text-xl font-bold text-[#94A3B8] font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Exempt & Non-Taxable</p>
+              <p className="text-xl font-bold text-fp-text-muted font-mono mt-1">
                 {formatCurrency(gstSummary?.totalNonTaxableFreight || 0)}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-              <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400">Total GST Tax Collected</p>
-              <p className="text-xl font-bold text-[#2F8E86] font-mono mt-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+              <p className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">Total GST Tax Collected</p>
+              <p className="text-xl font-bold text-fp-primary font-mono mt-1">
                 {formatCurrency(gstSummary?.totalTaxCollected || 0)}
               </p>
             </div>
@@ -1560,23 +1560,23 @@ function ReportsContent() {
       {/* Delivery Settlement Details Viewer Modal */}
       {viewSettlementModalOpen && viewSettlementShipment && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-[#E5EAEB] dark:border-slate-800 animate-in fade-in zoom-in duration-150 max-h-[90vh] overflow-y-auto scrollbar-thin space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-fp-border-light dark:border-slate-800 animate-in fade-in zoom-in duration-150 max-h-[90vh] overflow-y-auto scrollbar-thin space-y-4">
             {/* Header */}
-            <div className="flex items-center justify-between pb-3.5 border-b border-[#E5EAEB] dark:border-slate-800">
+            <div className="flex items-center justify-between pb-3.5 border-b border-fp-border-light dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#E7F1F2] dark:bg-teal-950/40 text-[#2F8E86] flex items-center justify-center font-bold shadow-2xs shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-fp-primary-soft dark:bg-teal-950/40 text-fp-primary flex items-center justify-center font-bold shadow-2xs shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-base font-bold text-[#111827] dark:text-white">
+                    <h3 className="text-base font-bold text-fp-text-primary dark:text-white">
                       Settlement Details
                     </h3>
-                    <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-teal-300 border border-[#2F8E86]/30">
+                    <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-teal-300 border border-fp-primary/30">
                       {viewSettlementShipment.shipmentNo}
                     </span>
                   </div>
-                  <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">
                     Reconciliation & delivery closure details
                   </p>
                 </div>
@@ -1591,7 +1591,7 @@ function ReportsContent() {
             </div>
 
             {/* Financial Reconciliation Summary */}
-            <div className="p-3.5 bg-[#F7F8F8] dark:bg-slate-800/50 rounded-xl border border-[#E5EAEB] dark:border-slate-700 space-y-2.5 text-xs">
+            <div className="p-3.5 bg-fp-background dark:bg-slate-800/50 rounded-xl border border-fp-border-light dark:border-slate-700 space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-slate-500 font-medium">Grand Total Billed:</span>
                 <span className="font-mono font-bold text-slate-900 dark:text-white">
@@ -1600,7 +1600,7 @@ function ReportsContent() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-emerald-700 dark:text-emerald-400 font-medium">Amount Received / Collected:</span>
-                <span className="font-mono font-bold text-[#2F8E86] dark:text-teal-400">
+                <span className="font-mono font-bold text-fp-primary dark:text-teal-400">
                   {formatCurrency(
                     viewSettlementShipment.settledReceivedAmount ??
                     (viewSettlementShipment.paidAmount || (viewSettlementShipment.isSettled ? viewSettlementShipment.grandTotal : 0))
@@ -1615,7 +1615,7 @@ function ReportsContent() {
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700">
                 <span className="text-slate-700 dark:text-slate-300 font-bold">Remaining Due:</span>
-                <span className={`font-mono font-bold ${viewSettlementShipment.dueAmount > 0 ? "text-[#D95C5C]" : "text-[#2F8E86]"}`}>
+                <span className={`font-mono font-bold ${viewSettlementShipment.dueAmount > 0 ? "text-fp-error" : "text-fp-primary"}`}>
                   {formatCurrency(viewSettlementShipment.dueAmount || 0)}
                 </span>
               </div>
@@ -1676,11 +1676,11 @@ function ReportsContent() {
             )}
 
             {/* Close CTA */}
-            <div className="pt-2 border-t border-[#E5EAEB] dark:border-slate-800 flex justify-end">
+            <div className="pt-2 border-t border-fp-border-light dark:border-slate-800 flex justify-end">
               <button
                 type="button"
                 onClick={() => setViewSettlementModalOpen(false)}
-                className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
+                className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
               >
                 Close
               </button>

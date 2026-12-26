@@ -148,7 +148,7 @@ export default function ShipmentsListPage() {
         {hasPermission("consignments.create.create") && (
           <Link
             href="/shipments/create"
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>New Bilty</span>
@@ -157,12 +157,12 @@ export default function ShipmentsListPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs space-y-3">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Search Form */}
           <form onSubmit={handleSearchSubmit} className="flex-1 flex gap-2">
             <div className="relative flex-1">
-              <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-[#94A3B8]">
+              <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-fp-text-muted">
                 <Search className="w-3.5 h-3.5" />
               </span>
               <input
@@ -170,12 +170,12 @@ export default function ShipmentsListPage() {
                 placeholder="Search by GR No, Sender, Receiver, Vehicle, or City..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86]"
+                className="w-full pl-8 pr-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white rounded-lg text-xs font-semibold transition cursor-pointer"
+              className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white rounded-lg text-xs font-semibold transition cursor-pointer"
             >
               Search
             </button>
@@ -186,7 +186,7 @@ export default function ShipmentsListPage() {
                   setSearchQuery("");
                   fetchShipments("");
                 }}
-                className="px-3 py-2 bg-white dark:bg-slate-800 hover:bg-[#E7F1F2] dark:hover:bg-slate-700 text-[#25776F] border border-[#D9E2E3] rounded-lg text-xs font-semibold transition cursor-pointer"
+                className="px-3 py-2 bg-white dark:bg-slate-800 hover:bg-fp-primary-soft dark:hover:bg-slate-700 text-fp-primary-dark border border-fp-border rounded-lg text-xs font-semibold transition cursor-pointer"
               >
                 Clear
               </button>
@@ -229,13 +229,13 @@ export default function ShipmentsListPage() {
       )}
 
       {/* Shipments / All Bilty Table (Money Receipts Matching Design) */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs overflow-hidden">
-        <div className="px-4 sm:px-6 py-3 sm:py-4 bg-[#F7F8F8] dark:bg-slate-800/60 border-b border-[#E5EAEB] dark:border-slate-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs overflow-hidden">
+        <div className="px-4 sm:px-6 py-3 sm:py-4 bg-fp-background dark:bg-slate-800/60 border-b border-fp-border-light dark:border-slate-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 flex-wrap min-w-0">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-200">
               All Bilties
             </span>
-            <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400">
+            <span className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400">
               ({totalCount})
             </span>
           </div>
@@ -243,7 +243,7 @@ export default function ShipmentsListPage() {
           {hasPermission("consignments.create.create") && (
             <Link
               href="/shipments/create"
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-semibold rounded-lg text-xs shadow-xs transition w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-semibold rounded-lg text-xs shadow-xs transition w-full sm:w-auto"
             >
               <Plus className="w-3.5 h-3.5" /> New Bilty
             </Link>
@@ -253,7 +253,7 @@ export default function ShipmentsListPage() {
         <div className="overflow-x-auto scrollbar-thin">
           <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
             <thead>
-              <tr className="bg-[#F7F8F8] dark:bg-slate-800/40 border-b border-[#E5EAEB] dark:border-slate-800 text-[10px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
+              <tr className="bg-fp-background dark:bg-slate-800/40 border-b border-fp-border-light dark:border-slate-800 text-[10px] font-bold text-fp-text-secondary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
                 <th className="py-3 px-4">GR / Waybill No</th>
                 <th className="py-3 px-4">Invoice No</th>
                 <th className="py-3 px-4">Booking Date</th>
@@ -267,11 +267,11 @@ export default function ShipmentsListPage() {
                 <th className="py-3 px-4 text-center">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5EAEB] dark:divide-slate-800">
+            <tbody className="divide-y divide-fp-border-light dark:divide-slate-800">
               {loading ? (
                 <tr>
-                  <td colSpan={11} className="py-12 text-center text-[#64748B] dark:text-slate-400">
-                    <div className="w-6 h-6 mx-auto border-2 border-[#2F8E86] border-t-transparent rounded-full animate-spin mb-2" />
+                  <td colSpan={11} className="py-12 text-center text-fp-text-secondary dark:text-slate-400">
+                    <div className="w-6 h-6 mx-auto border-2 border-fp-primary border-t-transparent rounded-full animate-spin mb-2" />
                     Loading consignments...
                   </td>
                 </tr>
@@ -283,45 +283,45 @@ export default function ShipmentsListPage() {
                   return (
                     <tr
                       key={s.id}
-                      className="hover:bg-[#F5FAFA] dark:hover:bg-slate-800/60 transition whitespace-nowrap"
+                      className="hover:bg-fp-primary-wash dark:hover:bg-slate-800/60 transition whitespace-nowrap"
                     >
                       <td className="py-3 px-4">
                         <Link
                           href={`/shipments/details?id=${s.id}`}
-                          className="font-mono font-bold text-[#2F8E86] dark:text-teal-400 hover:text-[#25776F] hover:underline whitespace-nowrap block"
+                          className="font-mono font-bold text-fp-primary dark:text-teal-400 hover:text-fp-primary-dark hover:underline whitespace-nowrap block"
                         >
                           {s.shipmentNo}
                         </Link>
                       </td>
                       <td className="py-3 px-4">
                         <span className="font-mono text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                          {s.invoiceNo || <span className="text-[#94A3B8] font-normal">—</span>}
+                          {s.invoiceNo || <span className="text-fp-text-muted font-normal">—</span>}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-[#64748B] dark:text-slate-400 font-medium">
+                      <td className="py-3 px-4 text-fp-text-secondary dark:text-slate-400 font-medium">
                         {new Date(s.shipmentDate || s.createdAt).toLocaleDateString("en-IN")}
                       </td>
                       <td className="py-3 px-4">
-                        <div className="flex items-center gap-1.5 font-bold text-[#111827] dark:text-slate-200 whitespace-nowrap">
+                        <div className="flex items-center gap-1.5 font-bold text-fp-text-primary dark:text-slate-200 whitespace-nowrap">
                           <span>{s.fromLocation}</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#4A90E2] shrink-0" />
+                          <ArrowRight className="w-3.5 h-3.5 text-fp-info shrink-0" />
                           <span>{s.toLocation}</span>
                         </div>
                       </td>
                       <td className="py-3 px-4">
                         <div
-                          className="font-semibold text-[#111827] dark:text-white truncate max-w-[150px]"
+                          className="font-semibold text-fp-text-primary dark:text-white truncate max-w-[150px]"
                           title={s.consignorName}
                         >
-                          {s.consignorName || <span className="text-[#94A3B8] font-normal">—</span>}
+                          {s.consignorName || <span className="text-fp-text-muted font-normal">—</span>}
                         </div>
                       </td>
                       <td className="py-3 px-4">
                         <div
-                          className="font-semibold text-[#111827] dark:text-white truncate max-w-[150px]"
+                          className="font-semibold text-fp-text-primary dark:text-white truncate max-w-[150px]"
                           title={s.consigneeName}
                         >
-                          {s.consigneeName || <span className="text-[#94A3B8] font-normal">—</span>}
+                          {s.consigneeName || <span className="text-fp-text-muted font-normal">—</span>}
                         </div>
                       </td>
                       <td className="py-3 px-4 text-center">
@@ -338,14 +338,14 @@ export default function ShipmentsListPage() {
                         </span>
                       </td>
                       <td className="py-3 px-4">
-                        <span className="whitespace-nowrap font-mono font-bold text-[#111827] dark:text-slate-300">
-                          {s.truckNo || <span className="text-[#94A3B8] font-normal">—</span>}
+                        <span className="whitespace-nowrap font-mono font-bold text-fp-text-primary dark:text-slate-300">
+                          {s.truckNo || <span className="text-fp-text-muted font-normal">—</span>}
                         </span>
                       </td>
                       <td className="py-3 px-4 text-center">
                         <ShipmentStatusBadge status={s.status} />
                       </td>
-                      <td className="py-3 px-4 text-right font-mono font-bold text-[#111827] dark:text-white">
+                      <td className="py-3 px-4 text-right font-mono font-bold text-fp-text-primary dark:text-white">
                         ₹{(s.grandTotal || 0).toLocaleString("en-IN", {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
@@ -355,7 +355,7 @@ export default function ShipmentsListPage() {
                         <div className="flex items-center justify-center gap-1.5">
                           <Link
                             href={`/shipments/details?id=${s.id}`}
-                            className="px-2.5 py-1 bg-white hover:bg-[#E7F1F2] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#25776F] dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700 rounded-md font-semibold text-[11px] transition shadow-2xs"
+                            className="px-2.5 py-1 bg-white hover:bg-fp-primary-soft dark:bg-slate-800 dark:hover:bg-slate-700 text-fp-primary-dark dark:text-teal-300 border border-fp-border dark:border-slate-700 rounded-md font-semibold text-[11px] transition shadow-2xs"
                             title="View Details & Timeline"
                           >
                             View
@@ -364,7 +364,7 @@ export default function ShipmentsListPage() {
                             <button
                               type="button"
                               onClick={() => setSelectedForStatus(s)}
-                              className="px-2.5 py-1 bg-[#E7F1F2] hover:bg-[#D9E2E3] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#25776F] dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700 rounded-md font-semibold text-[11px] transition cursor-pointer shadow-2xs"
+                              className="px-2.5 py-1 bg-fp-primary-soft hover:bg-fp-border dark:bg-slate-800 dark:hover:bg-slate-700 text-fp-primary-dark dark:text-teal-300 border border-fp-border dark:border-slate-700 rounded-md font-semibold text-[11px] transition cursor-pointer shadow-2xs"
                               title="Update Status Stage"
                             >
                               Status
@@ -374,7 +374,7 @@ export default function ShipmentsListPage() {
                             <button
                               type="button"
                               onClick={() => setPrintTarget(s)}
-                              className="p-1.5 bg-white hover:bg-[#E7F1F2] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#64748B] dark:text-slate-300 border border-[#D9E2E3] dark:border-slate-700 rounded-md transition cursor-pointer shadow-2xs"
+                              className="p-1.5 bg-white hover:bg-fp-primary-soft dark:bg-slate-800 dark:hover:bg-slate-700 text-fp-text-secondary dark:text-slate-300 border border-fp-border dark:border-slate-700 rounded-md transition cursor-pointer shadow-2xs"
                               title="Print Waybill"
                             >
                               <Printer className="w-3.5 h-3.5" />
@@ -383,7 +383,7 @@ export default function ShipmentsListPage() {
                           {(hasPermission("consignments.create.edit") || hasPermission("consignments.all.edit")) && (
                             <Link
                               href={`/shipments/create?id=${s.id}`}
-                              className="p-1.5 text-[#64748B] hover:text-[#111827] hover:bg-[#E7F1F2] dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-700 rounded-md transition"
+                              className="p-1.5 text-fp-text-secondary hover:text-fp-text-primary hover:bg-fp-primary-soft dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-700 rounded-md transition"
                               title="Edit Consignment"
                             >
                               <Edit className="w-3.5 h-3.5" />
@@ -394,7 +394,7 @@ export default function ShipmentsListPage() {
                               <button
                                 type="button"
                                 onClick={() => handleCancelShipment(s.id, s.shipmentNo)}
-                                className="p-1.5 text-[#94A3B8] hover:text-[#D95C5C] hover:bg-red-50 dark:hover:bg-red-950/40 rounded-md transition cursor-pointer"
+                                className="p-1.5 text-fp-text-muted hover:text-fp-error hover:bg-red-50 dark:bg-red-950/30 dark:hover:bg-red-950/40 rounded-md transition cursor-pointer"
                                 title="Cancel Consignment"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -407,7 +407,7 @@ export default function ShipmentsListPage() {
                 })
               ) : (
                 <tr>
-                  <td colSpan={11} className="py-12 text-center text-[#64748B] dark:text-slate-400">
+                  <td colSpan={11} className="py-12 text-center text-fp-text-secondary dark:text-slate-400">
                     <Package className="w-10 h-10 mx-auto text-slate-300 dark:text-slate-600 mb-2" />
                     <p className="font-bold text-slate-700 dark:text-slate-300">No Consignments Found</p>
                     <p className="text-xs text-slate-400 mt-0.5">
@@ -417,7 +417,7 @@ export default function ShipmentsListPage() {
                       <div className="mt-4 flex justify-center">
                         <Link
                           href="/shipments/create"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-semibold rounded-lg text-xs"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-semibold rounded-lg text-xs"
                         >
                           <Plus className="w-3.5 h-3.5" /> New Bilty
                         </Link>
@@ -432,12 +432,12 @@ export default function ShipmentsListPage() {
 
         {/* Pagination Footer (Matching Money Receipts) */}
         {totalCount > 0 && (
-          <div className="px-6 py-4 bg-white dark:bg-slate-900 border-t border-[#E5EAEB] dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748B] dark:text-slate-400">
+          <div className="px-6 py-4 bg-white dark:bg-slate-900 border-t border-fp-border-light dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-fp-text-secondary dark:text-slate-400">
               <span>
-                Showing <strong className="text-[#111827] dark:text-slate-200">{(page - 1) * pageSize + 1}</strong> to{" "}
-                <strong className="text-[#111827] dark:text-slate-200">{Math.min(page * pageSize, totalCount)}</strong> of{" "}
-                <strong className="text-[#111827] dark:text-slate-200">{totalCount}</strong> consignments
+                Showing <strong className="text-fp-text-primary dark:text-slate-200">{(page - 1) * pageSize + 1}</strong> to{" "}
+                <strong className="text-fp-text-primary dark:text-slate-200">{Math.min(page * pageSize, totalCount)}</strong> of{" "}
+                <strong className="text-fp-text-primary dark:text-slate-200">{totalCount}</strong> consignments
               </span>
 
               <div className="flex items-center gap-1.5 ml-2 border-l border-slate-200 dark:border-slate-700 pl-3">
@@ -467,7 +467,7 @@ export default function ShipmentsListPage() {
                 disabled={page <= 1}
                 title="First Page"
                 aria-label="First page"
-                className="p-1.5 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8] dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                className="p-1.5 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-800 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
               >
                 <ChevronsLeft className="w-4 h-4" />
               </button>
@@ -477,13 +477,13 @@ export default function ShipmentsListPage() {
                 disabled={page <= 1}
                 title="Previous Page"
                 aria-label="Previous page"
-                className="p-1.5 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8] dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                className="p-1.5 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-800 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
 
               <div className="flex items-center gap-1 px-2">
-                <span className="text-xs font-semibold text-[#111827] dark:text-slate-200">
+                <span className="text-xs font-semibold text-fp-text-primary dark:text-slate-200">
                   Page {page} of {totalPages}
                 </span>
               </div>
@@ -494,7 +494,7 @@ export default function ShipmentsListPage() {
                 disabled={page >= totalPages}
                 title="Next Page"
                 aria-label="Next page"
-                className="p-1.5 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8] dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                className="p-1.5 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-800 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -504,7 +504,7 @@ export default function ShipmentsListPage() {
                 disabled={page >= totalPages}
                 title="Last Page"
                 aria-label="Last page"
-                className="p-1.5 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8] dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                className="p-1.5 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-800 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
               >
                 <ChevronsRight className="w-4 h-4" />
               </button>

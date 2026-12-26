@@ -84,19 +84,19 @@ export default function VehicleLoansPage() {
   return (
     <div className="space-y-6 w-full pb-12">
       {/* Header */}
-      <div className="bg-white rounded-xl p-6 border border-[#E5EAEB] shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-fp-surface rounded-xl p-6 border border-fp-border-light shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-bold text-[#111827] tracking-tight">Vehicle EMI / Loans</h1>
-            <span className="text-xs font-bold px-2.5 py-0.5 bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] rounded-full">Fleet Finance</span>
+            <h1 className="text-xl font-bold text-fp-text-primary tracking-tight">Vehicle EMI / Loans</h1>
+            <span className="text-xs font-bold px-2.5 py-0.5 bg-fp-primary-soft text-fp-primary-dark border border-fp-border rounded-full">Fleet Finance</span>
           </div>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-fp-text-secondary mt-1">
             Track vehicle finance — EMI schedule, EMIs paid vs tenure, next due date and outstanding balance.
           </p>
         </div>
         <button
           onClick={() => { setEditing(null); setModalOpen(true); }}
-          className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 shrink-0 cursor-pointer"
+          className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" /> <span>Add Loan</span>
         </button>
@@ -105,31 +105,31 @@ export default function VehicleLoansPage() {
       {/* KPI cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {kpis.map((k) => (
-          <div key={k.title} className="bg-white rounded-xl p-4 border border-[#E5EAEB] shadow-2xs">
-            <p className="text-xs font-semibold text-[#64748B]">{k.title}</p>
-            <p className={`text-xl font-black text-[#111827] mt-1 ${k.mono ? "font-mono" : ""}`}>{k.value}</p>
-            <p className="text-[10px] text-[#94A3B8] mt-1">{k.hint}</p>
+          <div key={k.title} className="bg-fp-surface rounded-xl p-4 border border-fp-border-light shadow-2xs">
+            <p className="text-xs font-semibold text-fp-text-secondary">{k.title}</p>
+            <p className={`text-xl font-black text-fp-text-primary mt-1 ${k.mono ? "font-mono" : ""}`}>{k.value}</p>
+            <p className="text-[10px] text-fp-text-muted mt-1">{k.hint}</p>
           </div>
         ))}
       </div>
 
       {/* Toolbar */}
-      <div className="bg-white rounded-xl border border-[#E5EAEB] p-4 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-fp-surface rounded-xl border border-fp-border-light p-4 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-4">
         <form onSubmit={(e) => { e.preventDefault(); fetchRows(search); }} className="relative w-full md:w-96">
           <input
             type="text"
             placeholder="Search vehicle, lender, A/C no…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-20 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+            className="w-full pl-9 pr-20 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
           />
-          <Search className="w-4 h-4 absolute left-3 top-2.5 text-[#94A3B8]" />
-          <button type="submit" className="absolute right-1.5 top-1 px-3 py-1 bg-[#F7F8F8] border border-[#D9E2E3] hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-md text-[11px] transition cursor-pointer">Search</button>
+          <Search className="w-4 h-4 absolute left-3 top-2.5 text-fp-text-muted" />
+          <button type="submit" className="absolute right-1.5 top-1 px-3 py-1 bg-fp-background border border-fp-border hover:bg-fp-primary-soft text-fp-primary-dark font-bold rounded-md text-[11px] transition cursor-pointer">Search</button>
         </form>
         <button
           onClick={() => setActiveOnly((v) => !v)}
           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap cursor-pointer border ${
-            activeOnly ? "bg-[#2F8E86] text-white border-[#2F8E86]" : "bg-white text-[#64748B] hover:bg-[#E7F1F2] border-[#E5EAEB]"
+            activeOnly ? "bg-fp-primary text-white border-fp-primary" : "bg-fp-surface text-fp-text-secondary hover:bg-fp-primary-soft border-fp-border-light"
           }`}
         >
           {activeOnly ? "Showing Active" : "Active Only"}
@@ -137,7 +137,7 @@ export default function VehicleLoansPage() {
       </div>
 
       {error && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-[#D95C5C] text-xs font-semibold flex items-center gap-2">
+        <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 rounded-xl text-fp-error text-xs font-semibold flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" /> <span>{error}</span>
         </div>
       )}
@@ -151,7 +151,7 @@ export default function VehicleLoansPage() {
         emptyTitle="No vehicle loans yet"
         emptyMessage="Add vehicle finance records to track EMIs, tenure progress and outstanding balances."
         emptyAction={
-          <button onClick={() => { setEditing(null); setModalOpen(true); }} className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-lg text-xs transition cursor-pointer inline-flex items-center gap-2">
+          <button onClick={() => { setEditing(null); setModalOpen(true); }} className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-lg text-xs transition cursor-pointer inline-flex items-center gap-2">
             <Plus className="w-4 h-4" /> Add Loan
           </button>
         }
@@ -161,35 +161,35 @@ export default function VehicleLoansPage() {
             header: "Vehicle / Lender",
             render: (r) => (
               <div>
-                <div className="font-mono font-bold text-[#111827]">{r.vehicleNo || "—"}</div>
-                <div className="text-[10px] text-[#94A3B8]">{r.lender}</div>
+                <div className="font-mono font-bold text-fp-text-primary">{r.vehicleNo || "—"}</div>
+                <div className="text-[10px] text-fp-text-muted">{r.lender}</div>
               </div>
             ),
           },
-          { key: "emiAmount", header: "EMI", align: "right", render: (r) => <span className="font-mono font-bold text-[#111827]">{inr(r.emiAmount)}</span> },
+          { key: "emiAmount", header: "EMI", align: "right", render: (r) => <span className="font-mono font-bold text-fp-text-primary">{inr(r.emiAmount)}</span> },
           {
             key: "progress",
             header: "Progress",
             render: (r) => (
               <div className="min-w-[120px]">
-                <div className="flex items-center justify-between text-[10px] text-[#64748B] mb-0.5">
+                <div className="flex items-center justify-between text-[10px] text-fp-text-secondary mb-0.5">
                   <span>{r.emisPaid}/{r.tenureMonths}</span>
                   <span>{r.progressPct ?? 0}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-[#EEF2F2] rounded-full overflow-hidden">
-                  <div className="h-full bg-[#2F8E86] rounded-full" style={{ width: `${Math.min(100, r.progressPct ?? 0)}%` }} />
+                <div className="h-1.5 w-full bg-fp-primary-wash rounded-full overflow-hidden">
+                  <div className="h-full bg-fp-primary rounded-full" style={{ width: `${Math.min(100, r.progressPct ?? 0)}%` }} />
                 </div>
               </div>
             ),
           },
-          { key: "nextDueDate", header: "Next Due", render: (r) => <span className="text-[#64748B]">{r.isClosed ? "—" : fmtDate(r.nextDueDate)}</span> },
-          { key: "outstandingApprox", header: "Outstanding", align: "right", render: (r) => <span className="font-mono font-semibold text-[#4A90E2]">{inr(r.outstandingApprox ?? r.emiAmount * Math.max(0, r.tenureMonths - r.emisPaid))}</span> },
+          { key: "nextDueDate", header: "Next Due", render: (r) => <span className="text-fp-text-secondary">{r.isClosed ? "—" : fmtDate(r.nextDueDate)}</span> },
+          { key: "outstandingApprox", header: "Outstanding", align: "right", render: (r) => <span className="font-mono font-semibold text-fp-info">{inr(r.outstandingApprox ?? r.emiAmount * Math.max(0, r.tenureMonths - r.emisPaid))}</span> },
           {
             key: "status",
             header: "Status",
             render: (r) => r.isClosed
-              ? <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Closed</span>
-              : <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3]">Active</span>,
+              ? <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 border border-emerald-200 dark:border-emerald-800/40">Closed</span>
+              : <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-fp-primary-soft text-fp-primary-dark border border-fp-border">Active</span>,
           },
           {
             key: "actions",
@@ -198,10 +198,10 @@ export default function VehicleLoansPage() {
             render: (r) => (
               <div className="flex items-center justify-end gap-1.5">
                 {!r.isClosed && (
-                  <button title="Record EMI paid" onClick={() => handlePayEmi(r)} className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 transition cursor-pointer"><CheckCircle2 className="w-3.5 h-3.5" /></button>
+                  <button title="Record EMI paid" onClick={() => handlePayEmi(r)} className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 dark:bg-emerald-950/30 transition cursor-pointer"><CheckCircle2 className="w-3.5 h-3.5" /></button>
                 )}
-                <button title="Edit" onClick={() => { setEditing(r); setModalOpen(true); }} className="p-1.5 rounded-lg text-[#64748B] hover:bg-[#F1F5F9] transition cursor-pointer"><Pencil className="w-3.5 h-3.5" /></button>
-                <button title="Delete" onClick={() => handleDelete(r)} className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition cursor-pointer"><Trash2 className="w-3.5 h-3.5" /></button>
+                <button title="Edit" onClick={() => { setEditing(r); setModalOpen(true); }} className="p-1.5 rounded-lg text-fp-text-secondary hover:bg-fp-surface-muted transition cursor-pointer"><Pencil className="w-3.5 h-3.5" /></button>
+                <button title="Delete" onClick={() => handleDelete(r)} className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 dark:bg-red-950/30 transition cursor-pointer"><Trash2 className="w-3.5 h-3.5" /></button>
               </div>
             ),
           },

@@ -200,20 +200,20 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-[#E5EAEB] w-full max-w-4xl overflow-hidden my-6 animate-in fade-in zoom-in duration-200">
+      <div className="bg-fp-surface rounded-2xl shadow-2xl border border-fp-border-light w-full max-w-4xl overflow-hidden my-6 animate-in fade-in zoom-in duration-200">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-[#E5EAEB] flex items-center justify-between bg-[#F7F8F8]">
+        <div className="px-6 py-4 border-b border-fp-border-light flex items-center justify-between bg-fp-background">
           <div>
-            <h2 className="text-base font-bold text-[#111827] flex items-center gap-2">
-              <Receipt className="w-5 h-5 text-[#2F8E86]" /> Generate Freight & Commercial Invoice
+            <h2 className="text-base font-bold text-fp-text-primary flex items-center gap-2">
+              <Receipt className="w-5 h-5 text-fp-primary" /> Generate Freight & Commercial Invoice
             </h2>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-fp-text-secondary">
               Create an auto-numbered invoice, link consignments, and balance ledger receivables.
             </p>
           </div>
           <button
             onClick={onClose}
-            className="text-[#94A3B8] hover:text-[#111827] p-1.5 rounded-lg transition cursor-pointer"
+            className="text-fp-text-muted hover:text-fp-text-primary p-1.5 rounded-lg transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -222,7 +222,7 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
         {/* Modal Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
           {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-[#D95C5C] text-xs font-semibold">
+            <div className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 rounded-lg text-fp-error text-xs font-semibold">
               {error}
             </div>
           )}
@@ -230,7 +230,7 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
           {/* Customer / Party Selection & Dates */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-[#64748B] mb-1">
+              <label className="block text-xs font-bold text-fp-text-secondary mb-1">
                 Billed To / Master Customer (Party) *
               </label>
               <SearchableSelect<PartyLookupItem>
@@ -243,27 +243,27 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                 renderItem={(p) => (
                   <div className="flex items-center justify-between w-full">
                     <div>
-                      <div className="font-bold text-[#111827]">{p.name}</div>
-                      <div className="text-[10px] text-[#64748B]">
+                      <div className="font-bold text-fp-text-primary">{p.name}</div>
+                      <div className="text-[10px] text-fp-text-secondary">
                         {p.gstNo ? `GST: ${p.gstNo}` : "Unregistered"} {p.city ? `• ${p.city}` : ""}
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 bg-[#F7F8F8] text-[#64748B] rounded">
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 bg-fp-background text-fp-text-secondary rounded">
                       #{p.id}
                     </span>
                   </div>
                 )}
               />
               {selectedParty && (
-                <div className="mt-1 text-[11px] text-[#64748B] font-medium">
-                  GST: <span className="font-mono font-bold text-[#111827]">{selectedParty.gstNo || "N/A"}</span> •{" "}
+                <div className="mt-1 text-[11px] text-fp-text-secondary font-medium">
+                  GST: <span className="font-mono font-bold text-fp-text-primary">{selectedParty.gstNo || "N/A"}</span> •{" "}
                   Address: {selectedParty.address || "N/A"}
                 </div>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#64748B] mb-1">
+              <label className="block text-xs font-bold text-fp-text-secondary mb-1">
                 Invoice Date *
               </label>
               <input
@@ -271,19 +271,19 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                 required
                 value={invoiceDate}
                 onChange={(e) => setInvoiceDate(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
           </div>
 
           {/* Quick Consignment Linker */}
           {availableShipments.length > 0 && (
-            <div className="bg-[#F7F8F8] p-3.5 rounded-xl border border-[#E5EAEB]">
+            <div className="bg-fp-background p-3.5 rounded-xl border border-fp-border-light">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
-                  <Package className="w-4 h-4 text-[#2F8E86]" /> Quick Link Available Consignments (Waybills):
+                <span className="text-xs font-bold text-fp-text-primary flex items-center gap-1.5">
+                  <Package className="w-4 h-4 text-fp-primary" /> Quick Link Available Consignments (Waybills):
                 </span>
-                <span className="text-[10px] text-[#94A3B8]">Click to import freight line</span>
+                <span className="text-[10px] text-fp-text-muted">Click to import freight line</span>
               </div>
               <div className="flex flex-wrap gap-2 max-h-24 overflow-y-auto">
                 {availableShipments.slice(0, 8).map((shp) => (
@@ -291,10 +291,10 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                     key={shp.id}
                     type="button"
                     onClick={() => handleLinkShipment(shp)}
-                    className="px-2.5 py-1 bg-white hover:bg-[#E7F1F2] border border-[#D9E2E3] hover:border-[#2F8E86] rounded-md text-[11px] font-semibold text-[#111827] transition flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                    className="px-2.5 py-1 bg-fp-surface hover:bg-fp-primary-soft border border-fp-border hover:border-fp-primary rounded-md text-[11px] font-semibold text-fp-text-primary transition flex items-center gap-1.5 cursor-pointer shadow-2xs"
                   >
-                    <span className="font-mono text-[#2F8E86] font-bold">{shp.shipmentNo}</span>
-                    <span className="text-[#64748B]">→ ₹{shp.totalFreight || shp.grandTotal}</span>
+                    <span className="font-mono text-fp-primary font-bold">{shp.shipmentNo}</span>
+                    <span className="text-fp-text-secondary">→ ₹{shp.totalFreight || shp.grandTotal}</span>
                   </button>
                 ))}
               </div>
@@ -302,15 +302,15 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
           )}
 
           {/* Line Items Table */}
-          <div className="border border-[#E5EAEB] rounded-xl overflow-hidden shadow-2xs">
-            <div className="px-4 py-2.5 bg-[#F7F8F8] border-b border-[#E5EAEB] flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+          <div className="border border-fp-border-light rounded-xl overflow-hidden shadow-2xs">
+            <div className="px-4 py-2.5 bg-fp-background border-b border-fp-border-light flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-fp-text-secondary">
                 Invoice Line Items
               </span>
               <button
                 type="button"
                 onClick={handleAddItem}
-                className="px-2.5 py-1 bg-[#E7F1F2] hover:bg-[#D9E2E3] text-[#25776F] font-bold text-xs rounded-md border border-[#D9E2E3] transition cursor-pointer flex items-center gap-1"
+                className="px-2.5 py-1 bg-fp-primary-soft hover:bg-fp-border text-fp-primary-dark font-bold text-xs rounded-md border border-fp-border transition cursor-pointer flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Item
               </button>
@@ -319,7 +319,7 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F7F8F8] border-b border-[#E5EAEB] text-[10px] font-bold text-[#64748B] uppercase tracking-wider">
+                  <tr className="bg-fp-background border-b border-fp-border-light text-[10px] font-bold text-fp-text-secondary uppercase tracking-wider">
                     <th className="py-2 px-3 w-8">#</th>
                     <th className="py-2 px-3">Description / Service</th>
                     <th className="py-2 px-3 w-20">Qty</th>
@@ -328,10 +328,10 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                     <th className="py-2 px-3 w-10 text-center"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5EAEB]">
+                <tbody className="divide-y divide-fp-border-light">
                   {items.map((item, idx) => (
-                    <tr key={idx} className="hover:bg-[#F5FAFA]">
-                      <td className="py-2 px-3 text-[#94A3B8] font-mono text-[11px]">{idx + 1}</td>
+                    <tr key={idx} className="hover:bg-fp-primary-wash">
+                      <td className="py-2 px-3 text-fp-text-muted font-mono text-[11px]">{idx + 1}</td>
                       <td className="py-2 px-3">
                         <input
                           type="text"
@@ -339,7 +339,7 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                           placeholder="e.g. Freight charges Patna to Ranchi"
                           value={item.description}
                           onChange={(e) => handleItemChange(idx, "description", e.target.value)}
-                          className="w-full px-2 py-1.5 bg-white border border-[#D9E2E3] rounded text-xs font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                          className="w-full px-2 py-1.5 bg-fp-surface border border-fp-border rounded text-xs font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                         />
                       </td>
                       <td className="py-2 px-3">
@@ -348,7 +348,7 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                           min="1"
                           value={item.quantity}
                           onChange={(e) => handleItemChange(idx, "quantity", parseFloat(e.target.value) || 1)}
-                          className="w-full px-2 py-1.5 bg-white border border-[#D9E2E3] rounded text-xs font-semibold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                          className="w-full px-2 py-1.5 bg-fp-surface border border-fp-border rounded text-xs font-semibold text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                         />
                       </td>
                       <td className="py-2 px-3">
@@ -358,10 +358,10 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                           min="0"
                           value={item.rate}
                           onChange={(e) => handleItemChange(idx, "rate", parseFloat(e.target.value) || 0)}
-                          className="w-full px-2 py-1.5 bg-white border border-[#D9E2E3] rounded text-xs font-bold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                          className="w-full px-2 py-1.5 bg-fp-surface border border-fp-border rounded text-xs font-bold text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                         />
                       </td>
-                      <td className="py-2 px-3 text-right font-mono font-bold text-[#111827]">
+                      <td className="py-2 px-3 text-right font-mono font-bold text-fp-text-primary">
                         ₹{(item.totalAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                       <td className="py-2 px-3 text-center">
@@ -369,7 +369,7 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                           <button
                             type="button"
                             onClick={() => handleRemoveItem(idx)}
-                            className="text-[#94A3B8] hover:text-[#D95C5C] p-1 rounded transition cursor-pointer"
+                            className="text-fp-text-muted hover:text-fp-error p-1 rounded transition cursor-pointer"
                           >
                             <X className="w-4 h-4" />
                           </button>
@@ -387,36 +387,36 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
             {/* Left: Remarks, Due Date & Payment Collection */}
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-[#64748B] mb-1">
+                <label className="block text-xs font-bold text-fp-text-secondary mb-1">
                   Payment Due Date
                 </label>
                 <input
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                  className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                 />
               </div>
 
               {/* Payment Intake Box */}
-              <div className="p-3.5 bg-[#F7F8F8] border border-[#E5EAEB] rounded-xl space-y-2.5">
+              <div className="p-3.5 bg-fp-background border border-fp-border-light rounded-xl space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
-                    <Receipt className="w-3.5 h-3.5 text-[#2F8E86]" />
+                  <span className="text-xs font-bold text-fp-text-primary flex items-center gap-1.5">
+                    <Receipt className="w-3.5 h-3.5 text-fp-primary" />
                     <span>Received Payment / Initial Settlement</span>
                   </span>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setPaidAmount(0)}
-                      className="px-2 py-0.5 text-[10px] font-bold bg-white border border-[#D9E2E3] text-[#64748B] rounded hover:bg-[#E7F1F2] cursor-pointer"
+                      className="px-2 py-0.5 text-[10px] font-bold bg-fp-surface border border-fp-border text-fp-text-secondary rounded hover:bg-fp-primary-soft cursor-pointer"
                     >
                       Unpaid (₹0)
                     </button>
                     <button
                       type="button"
                       onClick={() => setPaidAmount(grandTotal)}
-                      className="px-2 py-0.5 text-[10px] font-bold bg-[#2F9E8F] text-white rounded hover:bg-[#27867a] cursor-pointer shadow-2xs"
+                      className="px-2 py-0.5 text-[10px] font-bold bg-fp-success text-white rounded hover:bg-fp-primary-dark cursor-pointer shadow-2xs"
                     >
                       Full (₹{grandTotal.toFixed(2)})
                     </button>
@@ -425,7 +425,7 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#64748B] mb-1">
+                    <label className="block text-[11px] font-bold text-fp-text-secondary mb-1">
                       Amount Received Now (₹)
                     </label>
                     <input
@@ -436,19 +436,19 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                       value={paidAmount === 0 ? "" : paidAmount}
                       onChange={(e) => setPaidAmount(parseFloat(e.target.value) || 0)}
                       placeholder="0.00"
-                      className="w-full px-2.5 py-1.5 bg-white border border-[#D9E2E3] rounded-lg text-xs font-mono font-bold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                      className="w-full px-2.5 py-1.5 bg-fp-surface border border-fp-border rounded-lg text-xs font-mono font-bold text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-[#64748B] mb-1">
+                    <label className="block text-[11px] font-bold text-fp-text-secondary mb-1">
                       Payment Mode
                     </label>
                     <select
                       value={paymentMode}
                       onChange={(e) => setPaymentMode(e.target.value)}
                       disabled={paidAmount <= 0}
-                      className="w-full px-2.5 py-1.5 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] disabled:opacity-50 cursor-pointer"
+                      className="w-full px-2.5 py-1.5 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary disabled:opacity-50 cursor-pointer"
                     >
                       <option value="Cash">Cash (Counter)</option>
                       <option value="UPI / QR">UPI / QR</option>
@@ -459,14 +459,14 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                 </div>
 
                 {paidAmount > 0 && grandTotal - paidAmount <= 0 && (
-                  <p className="text-[11px] text-[#2F9E8F] font-bold bg-[#E7F1F2] p-2 rounded-lg border border-[#2F9E8F]/30">
+                  <p className="text-[11px] text-fp-success font-bold bg-fp-primary-soft p-2 rounded-lg border border-fp-success/30">
                     ✓ Full payment recorded. This invoice will immediately settle to Outstanding = ₹0.00.
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#64748B] mb-1">
+                <label className="block text-xs font-bold text-fp-text-secondary mb-1">
                   Invoice Remarks / Terms
                 </label>
                 <textarea
@@ -474,27 +474,27 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                   placeholder="e.g. Payment due within 15 days of invoice date"
                   value={remarks}
                   onChange={(e) => setRemarks(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                  className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                 />
               </div>
             </div>
 
             {/* Right: Balance Ledger */}
-            <div className="bg-[#F7F8F8] p-4 rounded-xl border border-[#E5EAEB] space-y-2.5 text-xs">
-              <div className="flex justify-between text-[#64748B] font-medium">
+            <div className="bg-fp-background p-4 rounded-xl border border-fp-border-light space-y-2.5 text-xs">
+              <div className="flex justify-between text-fp-text-secondary font-medium">
                 <span>Subtotal (Line Items):</span>
-                <span className="font-mono font-bold text-[#111827]">
+                <span className="font-mono font-bold text-fp-text-primary">
                   ₹{subTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between text-[#64748B] font-medium">
+              <div className="flex items-center justify-between text-fp-text-secondary font-medium">
                 <div className="flex items-center gap-2">
                   <span>GST Tax Rate (%):</span>
                   <select
                     value={globalTaxRate}
                     onChange={(e) => setGlobalTaxRate(Number(e.target.value))}
-                    className="px-2 py-0.5 border border-[#D9E2E3] rounded bg-white text-[#111827] text-xs font-bold cursor-pointer"
+                    className="px-2 py-0.5 border border-fp-border rounded bg-fp-surface text-fp-text-primary text-xs font-bold cursor-pointer"
                   >
                     <option value={0}>0% (Exempt)</option>
                     <option value={5}>5% (GTA RCM/ITC)</option>
@@ -502,12 +502,12 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                     <option value={18}>18% (Standard)</option>
                   </select>
                 </div>
-                <span className="font-mono font-bold text-[#111827]">
+                <span className="font-mono font-bold text-fp-text-primary">
                   + ₹{taxAmount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between text-[#64748B] font-medium">
+              <div className="flex items-center justify-between text-fp-text-secondary font-medium">
                 <div className="flex items-center gap-1.5">
                   <span>Other Ancillary Charges (₹):</span>
                 </div>
@@ -518,11 +518,11 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                   value={otherCharges === 0 ? "" : otherCharges}
                   onChange={(e) => setOtherCharges(parseFloat(e.target.value) || 0)}
                   placeholder="0.00"
-                  className="w-24 px-2 py-0.5 border border-[#D9E2E3] rounded text-right font-mono font-bold bg-white text-[#111827]"
+                  className="w-24 px-2 py-0.5 border border-fp-border rounded text-right font-mono font-bold bg-fp-surface text-fp-text-primary"
                 />
               </div>
 
-              <div className="flex items-center justify-between text-[#64748B] font-medium">
+              <div className="flex items-center justify-between text-fp-text-secondary font-medium">
                 <div className="flex items-center gap-1.5">
                   <span>Discount / Rebate (₹):</span>
                 </div>
@@ -533,27 +533,27 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
                   value={discount === 0 ? "" : discount}
                   onChange={(e) => setDiscount(parseFloat(e.target.value) || 0)}
                   placeholder="0.00"
-                  className="w-24 px-2 py-0.5 border border-[#D9E2E3] rounded text-right font-mono font-bold bg-white text-[#2F9E8F]"
+                  className="w-24 px-2 py-0.5 border border-fp-border rounded text-right font-mono font-bold bg-fp-surface text-fp-success"
                 />
               </div>
 
-              <div className="pt-2 border-t border-[#E5EAEB] flex justify-between items-center">
-                <span className="text-sm font-black text-[#111827]">Grand Total:</span>
-                <span className="text-base font-mono font-black text-[#2F8E86]">
+              <div className="pt-2 border-t border-fp-border-light flex justify-between items-center">
+                <span className="text-sm font-black text-fp-text-primary">Grand Total:</span>
+                <span className="text-base font-mono font-black text-fp-primary">
                   ₹{grandTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                 </span>
               </div>
 
-              <div className="flex justify-between items-center text-[#64748B]">
+              <div className="flex justify-between items-center text-fp-text-secondary">
                 <span className="font-semibold">Paid / Received:</span>
-                <span className="font-mono font-bold text-[#2F9E8F]">
+                <span className="font-mono font-bold text-fp-success">
                   - ₹{(Number(paidAmount) || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                 </span>
               </div>
 
-              <div className="pt-2 border-t border-dashed border-[#E5EAEB] flex justify-between items-center">
-                <span className="text-xs font-bold text-[#64748B]">Balance Due (Outstanding):</span>
-                <span className={`text-sm font-mono font-bold ${grandTotal - paidAmount <= 0 && grandTotal > 0 ? "text-[#2F9E8F]" : "text-[#4A90E2]"}`}>
+              <div className="pt-2 border-t border-dashed border-fp-border-light flex justify-between items-center">
+                <span className="text-xs font-bold text-fp-text-secondary">Balance Due (Outstanding):</span>
+                <span className={`text-sm font-mono font-bold ${grandTotal - paidAmount <= 0 && grandTotal > 0 ? "text-fp-success" : "text-fp-info"}`}>
                   ₹{Math.max(0, grandTotal - paidAmount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                 </span>
               </div>
@@ -561,18 +561,18 @@ export default function InvoiceModal({ isOpen, onClose, onSaved }: InvoiceModalP
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-[#E5EAEB] flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-fp-border-light flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-white border border-[#D9E2E3] hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-lg text-xs transition cursor-pointer"
+              className="px-4 py-2 bg-fp-surface border border-fp-border hover:bg-fp-primary-soft text-fp-primary-dark font-bold rounded-lg text-xs transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-lg text-xs shadow-xs transition flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="px-6 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-lg text-xs shadow-xs transition flex items-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {loading ? "Saving..." : "Create"}
             </button>

@@ -586,8 +586,8 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
     return (
       <div className="flex items-center justify-center p-16">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#2F8E86] mx-auto mb-3" />
-          <p className="text-[#64748B] font-medium text-xs">Loading consignment data...</p>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-fp-primary mx-auto mb-3" />
+          <p className="text-fp-text-secondary font-medium text-xs">Loading consignment data...</p>
         </div>
       </div>
     );
@@ -596,17 +596,17 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
   return (
     <form onSubmit={handleSubmit} className="space-y-6 max-w-6xl mx-auto pb-12">
       {/* Top Action Header */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5">
-            <span className="p-1.5 bg-[#E7F1F2] text-[#2F8E86] rounded-lg text-sm font-bold shadow-2xs shrink-0">
+            <span className="p-1.5 bg-fp-primary-soft text-fp-primary rounded-lg text-sm font-bold shadow-2xs shrink-0">
               <Package className="w-5 h-5" />
             </span>
-            <h1 className="text-lg sm:text-xl font-bold text-[#111827] dark:text-slate-100 tracking-tight">
+            <h1 className="text-lg sm:text-xl font-bold text-fp-text-primary dark:text-slate-100 tracking-tight">
               {initialId ? `Edit Consignment #${shipmentNo || initialId}` : "Consignment Booking"}
             </h1>
           </div>
-          <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1">
+          <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-1">
             Fill in booking route, parties, attach customer commercial invoices, cargo items, and review charges.
           </p>
         </div>
@@ -654,9 +654,9 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
       )}
 
       {/* SECTION 1: Booking & Route */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#E5EAEB] dark:border-slate-800 p-5 shadow-xs space-y-4">
-        <div className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-200 flex items-center gap-1.5 border-b border-[#E5EAEB] dark:border-slate-800 pb-2.5">
-          <MapPin className="w-4 h-4 text-[#2F8E86]" />
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-fp-border-light dark:border-slate-800 p-5 shadow-xs space-y-4">
+        <div className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-200 flex items-center gap-1.5 border-b border-fp-border-light dark:border-slate-800 pb-2.5">
+          <MapPin className="w-4 h-4 text-fp-primary" />
           <span>1. Booking & Route</span>
         </div>
 
@@ -674,7 +674,7 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
 
           {/* TASK-034 — Booking Location (determines the GSTIN this bilty is issued under) */}
           <div>
-            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
               Booking Location (branch/office) *
             </label>
             <LocationPicker
@@ -687,18 +687,18 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
               placeholder="— Pick booking branch —"
             />
             {bookingLocationError && (
-              <div className="mt-1 text-[11px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded-md px-2 py-1">
+              <div className="mt-1 text-[11px] font-semibold text-red-700 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 rounded-md px-2 py-1">
                 {bookingLocationError}
               </div>
             )}
-            <span className="text-[10px] text-[#94A3B8] mt-0.5 block">
+            <span className="text-[10px] text-fp-text-muted mt-0.5 block">
               Drives the GSTIN & tax scheme used on this bilty's calculation.
             </span>
           </div>
 
           {/* Origin Hub */}
           <div>
-            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
               From (Origin Hub / Point A) *
             </label>
             <SearchableSelect<LocationLookupItem>
@@ -720,7 +720,7 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
 
           {/* Destination City */}
           <div>
-            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
               To (Destination Station / Point B) *
             </label>
             <SearchableSelect<LocationLookupItem>
@@ -742,7 +742,7 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
 
           {/* Payment Term */}
           <div>
-            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
               Freight Payment Term *
             </label>
             <CustomSelect
@@ -759,7 +759,7 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
 
           {/* Vehicle No */}
           <div>
-            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
               Direct Truck / Lorry No (Optional)
             </label>
             <SearchableSelect<VehicleLookupItem>
@@ -781,9 +781,9 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
 
           {/* Declared Goods Value */}
           <div>
-            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1 flex items-center justify-between">
+            <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1 flex items-center justify-between">
               <span>Total Declared Value (₹)</span>
-              <span className="text-[10px] text-[#2F8E86] font-semibold flex items-center gap-1">
+              <span className="text-[10px] text-fp-primary font-semibold flex items-center gap-1">
                 <Lock className="w-3 h-3" /> Auto from Bills
               </span>
             </label>
@@ -795,16 +795,16 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
               readOnly={true}
               placeholder="0.00"
               value={goodsValue === 0 ? "" : goodsValue}
-              className="w-full px-3 py-2 bg-[#F7F8F8] dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-black text-[#111827] dark:text-slate-200 font-mono cursor-not-allowed"
+              className="w-full px-3 py-2 bg-fp-background dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-black text-fp-text-primary dark:text-slate-200 font-mono cursor-not-allowed"
             />
-            <span className="text-[10px] text-[#94A3B8] mt-0.5 block">
+            <span className="text-[10px] text-fp-text-muted mt-0.5 block">
               Auto-sum of all customer invoices entered below
             </span>
           </div>
 
           {/* Booking Operator */}
           <div>
-            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
               Booking Clerk / Counter
             </label>
             <input
@@ -812,7 +812,7 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
               placeholder="e.g. Counter 01"
               value={bookingClerk}
               onChange={(e) => setBookingClerk(e.target.value)}
-              className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-medium text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+              className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-medium text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
             />
           </div>
         </div>
@@ -821,20 +821,20 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
       {/* SECTION 2: Consignor & Consignee Details */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Consignor (Sender) */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#E5EAEB] dark:border-slate-800 p-5 shadow-xs space-y-3">
-          <div className="flex items-center justify-between border-b border-[#E5EAEB] dark:border-slate-800 pb-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-200 flex items-center gap-1.5">
-              <Upload className="w-3.5 h-3.5 text-[#2F8E86]" /> 2.1 Consignor (Sender) *
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-fp-border-light dark:border-slate-800 p-5 shadow-xs space-y-3">
+          <div className="flex items-center justify-between border-b border-fp-border-light dark:border-slate-800 pb-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-200 flex items-center gap-1.5">
+              <Upload className="w-3.5 h-3.5 text-fp-primary" /> 2.1 Consignor (Sender) *
             </div>
             {consignorPartyId && (
-              <span className="text-[10px] font-bold px-2 py-0.5 bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-[#2F8E86] border border-[#D9E2E3] dark:border-slate-700 rounded">
+              <span className="text-[10px] font-bold px-2 py-0.5 bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-fp-primary border border-fp-border dark:border-slate-700 rounded">
                 Linked Master Party #{consignorPartyId}
               </span>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+            <label className="block text-xs font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
               Consignor / Sender Name *
             </label>
             <SearchableSelect<PartyLookupItem>
@@ -865,12 +865,12 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
           </div>
 
           {!consignorPartyId && consignorName.trim().length > 2 && (
-            <label className="flex items-center gap-2 text-[11px] font-medium text-[#25776F] dark:text-slate-300 bg-[#E7F1F2] dark:bg-slate-800 p-2 rounded-lg border border-[#D9E2E3] dark:border-slate-700 cursor-pointer">
+            <label className="flex items-center gap-2 text-[11px] font-medium text-fp-primary-dark dark:text-slate-300 bg-fp-primary-soft dark:bg-slate-800 p-2 rounded-lg border border-fp-border dark:border-slate-700 cursor-pointer">
               <input
                 type="checkbox"
                 checked={saveConsignorAsParty}
                 onChange={(e) => setSaveConsignorAsParty(e.target.checked)}
-                className="rounded text-[#2F8E86] focus:ring-[#2F8E86]"
+                className="rounded text-fp-primary focus:ring-fp-primary"
               />
               <span>Save &ldquo;{consignorName}&rdquo; as a reusable Master Party</span>
             </label>
@@ -879,7 +879,7 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {isGstRelevant && (
               <div>
-                <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+                <label className="block text-xs font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
                   Consignor GSTIN
                 </label>
                 <input
@@ -888,13 +888,13 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
                   placeholder="10AAAAA0000A1Z5"
                   value={consignorGstNo}
                   onChange={(e) => setConsignorGstNo(e.target.value.toUpperCase())}
-                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-mono font-bold text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-mono font-bold text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
                 />
               </div>
             )}
 
             <div className={!isGstRelevant ? "sm:col-span-2" : ""}>
-              <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+              <label className="block text-xs font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
                 Sender Mobile
               </label>
               <input
@@ -904,13 +904,13 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
                 placeholder="9876543210"
                 value={consignorMobile}
                 onChange={(e) => setConsignorMobile(sanitizeMobile(e.target.value))}
-                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-mono text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-mono text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+            <label className="block text-xs font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
               Pickup / Sender Address
             </label>
             <textarea
@@ -918,26 +918,26 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
               placeholder="Sender address, warehouse, city, pin"
               value={consignorAddress}
               onChange={(e) => setConsignorAddress(e.target.value)}
-              className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-medium text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+              className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-medium text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
             />
           </div>
         </div>
 
         {/* Consignee (Receiver) */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#E5EAEB] dark:border-slate-800 p-5 shadow-xs space-y-3">
-          <div className="flex items-center justify-between border-b border-[#E5EAEB] dark:border-slate-800 pb-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-200 flex items-center gap-1.5">
-              <Download className="w-3.5 h-3.5 text-[#4A90E2]" /> 2.2 Consignee (Receiver) *
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-fp-border-light dark:border-slate-800 p-5 shadow-xs space-y-3">
+          <div className="flex items-center justify-between border-b border-fp-border-light dark:border-slate-800 pb-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-200 flex items-center gap-1.5">
+              <Download className="w-3.5 h-3.5 text-fp-info" /> 2.2 Consignee (Receiver) *
             </div>
             {consigneePartyId && (
-              <span className="text-[10px] font-bold px-2 py-0.5 bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-[#2F8E86] border border-[#D9E2E3] dark:border-slate-700 rounded">
+              <span className="text-[10px] font-bold px-2 py-0.5 bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-fp-primary border border-fp-border dark:border-slate-700 rounded">
                 Linked Master Party #{consigneePartyId}
               </span>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+            <label className="block text-xs font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
               Consignee / Receiver Name *
             </label>
             <SearchableSelect<PartyLookupItem>
@@ -968,12 +968,12 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
           </div>
 
           {!consigneePartyId && consigneeName.trim().length > 2 && (
-            <label className="flex items-center gap-2 text-[11px] font-medium text-[#25776F] dark:text-slate-300 bg-[#E7F1F2] dark:bg-slate-800 p-2 rounded-lg border border-[#D9E2E3] dark:border-slate-700 cursor-pointer">
+            <label className="flex items-center gap-2 text-[11px] font-medium text-fp-primary-dark dark:text-slate-300 bg-fp-primary-soft dark:bg-slate-800 p-2 rounded-lg border border-fp-border dark:border-slate-700 cursor-pointer">
               <input
                 type="checkbox"
                 checked={saveConsigneeAsParty}
                 onChange={(e) => setSaveConsigneeAsParty(e.target.checked)}
-                className="rounded text-[#2F8E86] focus:ring-[#2F8E86]"
+                className="rounded text-fp-primary focus:ring-fp-primary"
               />
               <span>Save &ldquo;{consigneeName}&rdquo; as a reusable Master Party</span>
             </label>
@@ -982,7 +982,7 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {isGstRelevant && (
               <div>
-                <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+                <label className="block text-xs font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
                   Consignee GSTIN
                 </label>
                 <input
@@ -991,13 +991,13 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
                   placeholder="10BBBBB0000B1Z6"
                   value={consigneeGstNo}
                   onChange={(e) => setConsigneeGstNo(e.target.value.toUpperCase())}
-                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-mono font-bold text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-mono font-bold text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
                 />
               </div>
             )}
 
             <div className={!isGstRelevant ? "sm:col-span-2" : ""}>
-              <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+              <label className="block text-xs font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
                 Receiver Contact Mobile
               </label>
               <input
@@ -1007,13 +1007,13 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
                 placeholder="9876543210"
                 value={consigneeMobile}
                 onChange={(e) => setConsigneeMobile(sanitizeMobile(e.target.value))}
-                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-medium text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-medium text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+            <label className="block text-xs font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
               Destination Delivery Address
             </label>
             <textarea
@@ -1021,7 +1021,7 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
               placeholder="Recipient address in destination city, shop/godown number, pin"
               value={consigneeAddress}
               onChange={(e) => setConsigneeAddress(e.target.value)}
-              className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-medium text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+              className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-medium text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
             />
           </div>
         </div>
@@ -1064,12 +1064,12 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
       />
 
       {/* SECTION 6: Tax Treatment & GST Regime */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#E5EAEB] dark:border-slate-800 p-5 shadow-xs space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E5EAEB] dark:border-slate-800 pb-2.5 gap-1">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-200 flex items-center gap-1.5">
-            <Scale className="w-3.5 h-3.5 text-[#2F8E86]" /> 6. GST Treatment
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-fp-border-light dark:border-slate-800 p-5 shadow-xs space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-fp-border-light dark:border-slate-800 pb-2.5 gap-1">
+          <div className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-200 flex items-center gap-1.5">
+            <Scale className="w-3.5 h-3.5 text-fp-primary" /> 6. GST Treatment
           </div>
-          <span className="text-[11px] text-[#64748B] font-medium">Controls GST calculation on freight</span>
+          <span className="text-[11px] text-fp-text-secondary font-medium">Controls GST calculation on freight</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1088,21 +1088,21 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
                 }}
                 className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between gap-2 cursor-pointer ${
                   isSelected
-                    ? "bg-[#E7F1F2] dark:bg-slate-800 border-[#2F8E86] ring-1 ring-[#2F8E86]/30"
-                    : "bg-white dark:bg-slate-800 border-[#D9E2E3] dark:border-slate-700 hover:bg-[#F5FAFA] dark:hover:bg-slate-755"
+                    ? "bg-fp-primary-soft dark:bg-slate-800 border-fp-primary ring-1 ring-fp-primary/30"
+                    : "bg-white dark:bg-slate-800 border-fp-border dark:border-slate-700 hover:bg-fp-primary-wash dark:hover:bg-slate-755"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <Icon className="w-4 h-4 text-[#2F8E86]" />
+                  <Icon className="w-4 h-4 text-fp-primary" />
                   {isSelected && (
-                    <span className="w-2 h-2 rounded-full bg-[#2F8E86]" />
+                    <span className="w-2 h-2 rounded-full bg-fp-primary" />
                   )}
                 </div>
                 <div>
-                  <div className={`text-xs font-bold ${isSelected ? "text-[#111827] dark:text-white" : "text-[#111827] dark:text-slate-200"}`}>
+                  <div className={`text-xs font-bold ${isSelected ? "text-fp-text-primary dark:text-white" : "text-fp-text-primary dark:text-slate-200"}`}>
                     {opt.label}
                   </div>
-                  <div className="text-[10px] text-[#64748B] mt-0.5 leading-tight">{opt.desc}</div>
+                  <div className="text-[10px] text-fp-text-secondary mt-0.5 leading-tight">{opt.desc}</div>
                 </div>
               </button>
             );
@@ -1111,9 +1111,9 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
 
         {/* GST Paid By */}
         {isGstRelevant && (
-          <div className="p-3.5 bg-[#F7F8F8] dark:bg-slate-800/60 rounded-lg border border-[#E5EAEB] dark:border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mt-3">
-            <div className="text-xs font-bold text-[#111827] dark:text-slate-200 flex items-center gap-1.5 shrink-0">
-              <Building2 className="w-4 h-4 text-[#64748B] dark:text-slate-300" /> GST Liability & Paid By:
+          <div className="p-3.5 bg-fp-background dark:bg-slate-800/60 rounded-lg border border-fp-border-light dark:border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mt-3">
+            <div className="text-xs font-bold text-fp-text-primary dark:text-slate-200 flex items-center gap-1.5 shrink-0">
+              <Building2 className="w-4 h-4 text-fp-text-secondary dark:text-slate-300" /> GST Liability & Paid By:
             </div>
             <div className="flex flex-wrap items-center gap-4 sm:gap-5">
               {[
@@ -1128,13 +1128,13 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
                   (opt.value === "Consignee" && s.includes("consignee")) ||
                   (opt.value === "Consignor" && (s.includes("consignor") || s.includes("consigner")));
                 return (
-                  <label key={opt.value} className="flex items-center gap-1.5 text-xs font-semibold text-[#111827] dark:text-slate-300 cursor-pointer">
+                  <label key={opt.value} className="flex items-center gap-1.5 text-xs font-semibold text-fp-text-primary dark:text-slate-300 cursor-pointer">
                     <input
                       type="radio"
                       name="gstPaidBy"
                       checked={isChecked}
                       onChange={() => setGstPaidBy(opt.value)}
-                      className="text-[#2F8E86] focus:ring-[#2F8E86] w-4 h-4 cursor-pointer"
+                      className="text-fp-primary focus:ring-fp-primary w-4 h-4 cursor-pointer"
                     />
                     <span>{opt.label}</span>
                   </label>
@@ -1146,10 +1146,10 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
       </div>
 
       {/* SECTION 7: Delivery Remarks & Final Submit */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#E5EAEB] dark:border-slate-800 p-5 shadow-xs">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-fp-border-light dark:border-slate-800 p-5 shadow-xs">
         <div className="grid grid-cols-1 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-[#111827] dark:text-slate-300 mb-1.5">
+            <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-300 mb-1.5">
               Operational Remarks / Delivery Instructions
             </label>
             <textarea
@@ -1157,7 +1157,7 @@ export default function UnifiedShipmentForm({ initialId, initialData }: UnifiedS
               placeholder="e.g. Handle with care, deliver at godown, call receiver before delivery"
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
-              className="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-medium text-[#111827] dark:text-slate-100 placeholder:text-[#94A3B8] focus:outline-none focus:ring-1 focus:ring-[#2F8E86] focus:border-[#2F8E86]"
+              className="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-medium text-fp-text-primary dark:text-slate-100 placeholder:text-fp-text-muted focus:outline-none focus:ring-1 focus:ring-fp-primary focus:border-fp-primary"
             />
           </div>
         </div>

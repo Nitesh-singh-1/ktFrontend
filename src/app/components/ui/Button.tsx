@@ -34,15 +34,15 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants: Record<Variant, string> = {
       primary:
-        "bg-[#2F8E86] hover:bg-[#25776F] active:bg-[#1E645C] text-white focus:ring-[#2F8E86]/30 shadow-xs hover:shadow min-w-[120px]",
+        "bg-fp-primary hover:bg-fp-primary-dark active:bg-fp-primary-active text-white focus:ring-fp-primary/30 shadow-xs hover:shadow min-w-[120px]",
       secondary:
-        "bg-white dark:bg-slate-900 text-[#25776F] dark:text-slate-200 hover:bg-[#E7F1F2] dark:hover:bg-slate-800 active:bg-[#D8EAEC] border border-[#D9E2E3] dark:border-slate-700 focus:ring-[#2F8E86]/20 shadow-2xs min-w-[100px]",
+        "bg-white dark:bg-slate-900 text-fp-primary-dark dark:text-slate-200 hover:bg-fp-primary-soft dark:hover:bg-slate-800 active:bg-fp-primary-soft-active border border-fp-border dark:border-slate-700 focus:ring-fp-primary/20 shadow-2xs min-w-[100px]",
       outline:
-        "bg-transparent text-[#2F8E86] hover:bg-[#E7F1F2] dark:hover:bg-slate-800 border border-[#2F8E86] focus:ring-[#2F8E86]/30 min-w-[100px]",
+        "bg-transparent text-fp-primary hover:bg-fp-primary-soft dark:hover:bg-slate-800 border border-fp-primary focus:ring-fp-primary/30 min-w-[100px]",
       ghost:
-        "text-[#64748B] hover:text-[#111827] dark:hover:text-white hover:bg-[#E7F1F2] dark:hover:bg-slate-800 focus:ring-[#2F8E86]/20",
+        "text-fp-text-secondary hover:text-fp-text-primary dark:hover:text-white hover:bg-fp-primary-soft dark:hover:bg-slate-800 focus:ring-fp-primary/20",
       danger:
-        "bg-[#D95C5C] hover:bg-[#C54A4A] active:bg-[#B23C3C] text-white focus:ring-[#D95C5C]/30 shadow-xs min-w-[100px]",
+        "bg-fp-error hover:bg-fp-error-dark active:bg-fp-error-active text-white focus:ring-fp-error/30 shadow-xs min-w-[100px]",
     };
 
     const sizes: Record<Size, string> = {

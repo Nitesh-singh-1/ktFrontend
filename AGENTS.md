@@ -65,24 +65,55 @@ Do NOT reinvent these — the design language is already set.
 
 ---
 
-## Design tokens (teal/slate enterprise look)
+## Design tokens — never write a raw hex
 
-| Token | Value | Use |
-|---|---|---|
-| Teal primary | `#2F8E86` | Primary buttons, active tabs, focus accent |
-| Teal hover | `#25776F` | Primary hover state |
-| Teal tint bg | `#E7F1F2` | Subtle teal background panels |
-| Card border | `#E5EAEB` (dark: `slate-800`) | Panel borders |
-| Text body | `#111827` (dark: `slate-100`) | Headlines, body copy |
-| Text label | `#64748B` (dark: `slate-400`) | Secondary / labels |
-| Input bg | `#F7F8F8` (dark: `slate-800/80`) | Form inputs |
+Colour is themeable at runtime: the user picks a palette and a light/dark mode from the
+avatar menu. That works only because components reference **tokens**, not literals.
 
-Dark mode is driven by Tailwind's `dark:` modifier. Every surface needs an explicit `dark:bg-*` AND a dark text color — never rely on inheritance.
+`bg-[#2F8E86]` compiles to `background-color:#2f8e86` — a dead literal. That element
+then ignores both the palette and dark mode. `bg-fp-primary` compiles to
+`background-color:var(--fp-primary)`, which follows both. **ESLint warns on the hex form.**
 
-Status indicators are **dot indicators**, not colored pills:
+| Use | Token utility | Light | Dark |
+|---|---|---|---|
+| Brand / primary buttons, active tabs | `fp-primary` | per palette | same hue |
+| Primary hover | `fp-primary-dark` | per palette | same hue |
+| Primary pressed | `fp-primary-active` | per palette | same hue |
+| Subtle brand panel | `fp-primary-soft` | pale tint | dark wash of the hue |
+| Page canvas | `fp-background` | `#F7F8F8` | `#0C131A` |
+| Card / panel / input surface | `fp-surface` | `#FFFFFF` | `#0F172A` |
+| Inset strip, table head | `fp-surface-muted` | `#F7F8F8` | `#16202E` |
+| Headline / body text | `fp-text-primary` | `#111827` | `#F1F5F9` |
+| Secondary text, labels | `fp-text-secondary` | `#64748B` | `#94A3B8` |
+| Placeholder, disabled | `fp-text-muted` | `#94A3B8` | `#64748B` |
+| Panel border | `fp-border` | `#D9E2E3` | `#1E293B` |
+| Hairline border | `fp-border-light` | `#E5EAEB` | `#1E293B` |
+| Info / success / warning / error | `fp-info` `fp-success` `fp-warning` `fp-error` | fixed | fixed |
+
+Status colours deliberately do **not** follow the palette — an error must never render in
+the brand hue, whatever palette is active.
+
+All of it is defined in one place: `src/app/globals.css`. A palette is a
+`[data-theme="…"]` block that moves the hue; dark mode is a `.dark` block that moves
+surfaces, text and borders. Add a colour there first, then use its utility.
+
+### Dark mode
+
+Use the surface tokens and dark mode is automatic — `bg-fp-surface` is white in light
+and slate-900 in dark, so no `dark:` variant is needed for it.
+
+Write a `dark:` variant only for a colour with no token (an amber warning banner, a rose
+danger panel). Never leave `bg-white` or a hex on a panel: that is exactly what used to
+leave white rectangles on dark pages.
+
+Three cases legitimately stay white in dark mode, and they already do: translucent
+overlays on a coloured background (`bg-white/20`), toggle knobs and dots
+(`rounded-full bg-white`), and anything printed (`print:bg-white`).
+
+Status indicators are **dot indicators**, not coloured pills:
 ```tsx
-<span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#25776F] dark:text-teal-400">
-  <span className="w-1.5 h-1.5 rounded-full bg-[#2F8E86] shrink-0" />
+<span className="inline-flex items-center gap-1.5 text-xs font-medium text-fp-primary-dark">
+  <span className="w-1.5 h-1.5 rounded-full bg-fp-primary shrink-0" />
   <span>Delivered</span>
 </span>
 ```

@@ -55,23 +55,23 @@ export default function GstSetupBanner() {
 
   return (
     <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 sm:p-5 flex items-start gap-3 shadow-xs">
-      <div className="w-9 h-9 rounded-xl bg-amber-100 border border-amber-200 flex items-center justify-center shrink-0">
-        <ShieldAlert className="w-4 h-4 text-[#B76E32]" />
+      <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/40 flex items-center justify-center shrink-0">
+        <ShieldAlert className="w-4 h-4 text-amber-700 dark:text-amber-400" />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-bold text-[#8E5519] dark:text-amber-200">{title}</div>
-        <div className="text-xs text-[#8E5519]/90 dark:text-amber-100/80 mt-1">{body}</div>
+        <div className="text-sm font-bold text-amber-800 dark:text-amber-200">{title}</div>
+        <div className="text-xs text-amber-800/90 dark:text-amber-100/80 mt-1">{body}</div>
         <div className="mt-3 flex items-center gap-2">
           <Link
             href={href}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-semibold rounded-xl shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-semibold rounded-xl shadow-xs cursor-pointer"
           >
             <span>{reason === "no-registration" ? "Add registration" : "Finish setup"}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <button
             onClick={handleDismiss}
-            className="px-3 py-1.5 text-xs font-semibold text-[#8E5519] hover:bg-amber-100 rounded-xl cursor-pointer"
+            className="px-3 py-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:bg-amber-950/40 rounded-xl cursor-pointer"
           >
             Dismiss for this session
           </button>
@@ -79,7 +79,7 @@ export default function GstSetupBanner() {
       </div>
       <button
         onClick={handleDismiss}
-        className="text-[#B76E32] hover:text-[#8E5519] p-1 rounded cursor-pointer"
+        className="text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:text-amber-300 p-1 rounded cursor-pointer"
         aria-label="Dismiss"
       >
         <X className="w-4 h-4" />

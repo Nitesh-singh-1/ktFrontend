@@ -121,17 +121,17 @@ function CheckoutScreen() {
     const good = result.kind === "activated" || result.kind === "pending";
     return (
       <Shell mode={mode}>
-        <div className="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl shadow-xs p-6 sm:p-8 text-center space-y-5">
+        <div className="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs p-6 sm:p-8 text-center space-y-5">
           <div
             className={`w-14 h-14 mx-auto rounded-2xl grid place-items-center text-white ${
-              good ? "bg-[#2F8E86]" : "bg-[#D95C5C]"
+              good ? "bg-fp-primary" : "bg-fp-error"
             }`}
           >
             {good ? <CheckCircle2 className="w-7 h-7" /> : <XCircle className="w-7 h-7" />}
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-white">
+            <h1 className="text-2xl font-bold tracking-tight text-fp-text-primary dark:text-white">
               {result.kind === "activated"
                 ? "Payment successful"
                 : result.kind === "pending"
@@ -142,14 +142,14 @@ function CheckoutScreen() {
                       ? "Checkout cancelled"
                       : "Checkout failed"}
             </h1>
-            <p className="text-sm text-[#64748B] dark:text-slate-400">{result.message}</p>
+            <p className="text-sm text-fp-text-secondary dark:text-slate-400">{result.message}</p>
             {good && order && order.cycleMonths > 1 && (
-              <p className="text-xs text-[#64748B] dark:text-slate-400">
+              <p className="text-xs text-fp-text-secondary dark:text-slate-400">
                 {cycleLabel(order.cycleMonths)} of access was added.
               </p>
             )}
             {result.kind === "activated" && result.expiresAt && (
-              <p className="text-xs font-semibold text-[#25776F] dark:text-teal-300">
+              <p className="text-xs font-semibold text-fp-primary-dark dark:text-teal-300">
                 Active until {formatDate(result.expiresAt)}
               </p>
             )}
@@ -159,24 +159,24 @@ function CheckoutScreen() {
               screenshots or writes them down. The payment id exists only once money has
               actually been captured; the order id and receipt were minted with the order. */}
           {good && order && (
-            <dl className="text-left rounded-xl bg-[#F7F8F8] dark:bg-slate-800/60 border border-[#E5EAEB] dark:border-slate-700 divide-y divide-[#E5EAEB] dark:divide-slate-700 text-xs">
+            <dl className="text-left rounded-xl bg-fp-background dark:bg-slate-800/60 border border-fp-border-light dark:border-slate-700 divide-y divide-fp-border-light dark:divide-slate-700 text-xs">
               {"paymentRef" in result && result.paymentRef && (
                 <div className="flex items-center justify-between gap-3 px-3.5 py-2">
-                  <dt className="text-[#64748B] dark:text-slate-400 shrink-0">Payment ID</dt>
-                  <dd className="font-mono text-[10px] text-[#111827] dark:text-slate-200 truncate">
+                  <dt className="text-fp-text-secondary dark:text-slate-400 shrink-0">Payment ID</dt>
+                  <dd className="font-mono text-[10px] text-fp-text-primary dark:text-slate-200 truncate">
                     {result.paymentRef}
                   </dd>
                 </div>
               )}
               <div className="flex items-center justify-between gap-3 px-3.5 py-2">
-                <dt className="text-[#64748B] dark:text-slate-400 shrink-0">Order</dt>
-                <dd className="font-mono text-[10px] text-[#111827] dark:text-slate-200 truncate">
+                <dt className="text-fp-text-secondary dark:text-slate-400 shrink-0">Order</dt>
+                <dd className="font-mono text-[10px] text-fp-text-primary dark:text-slate-200 truncate">
                   {order.razorpayOrderId}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3 px-3.5 py-2">
-                <dt className="text-[#64748B] dark:text-slate-400 shrink-0">Receipt</dt>
-                <dd className="font-mono text-[10px] text-[#64748B] dark:text-slate-400 truncate">
+                <dt className="text-fp-text-secondary dark:text-slate-400 shrink-0">Receipt</dt>
+                <dd className="font-mono text-[10px] text-fp-text-secondary dark:text-slate-400 truncate">
                   {order.receipt}
                 </dd>
               </div>
@@ -187,7 +187,7 @@ function CheckoutScreen() {
             {good ? (
               <Link
                 href={returnTo}
-                className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-[#2F8E86] hover:bg-[#25776F] text-white text-sm font-bold rounded-xl transition"
+                className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-fp-primary hover:bg-fp-primary-dark text-white text-sm font-bold rounded-xl transition"
               >
                 <span>Continue</span>
                 <ArrowRight className="w-4 h-4" />
@@ -197,13 +197,13 @@ function CheckoutScreen() {
                 <button
                   type="button"
                   onClick={retry}
-                  className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-[#2F8E86] hover:bg-[#25776F] text-white text-sm font-bold rounded-xl transition cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-fp-primary hover:bg-fp-primary-dark text-white text-sm font-bold rounded-xl transition cursor-pointer"
                 >
                   Try another payment method
                 </button>
                 <Link
                   href={returnTo}
-                  className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 text-xs font-semibold text-[#64748B] dark:text-slate-400 hover:text-[#111827] dark:hover:text-white rounded-xl transition"
+                  className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 text-xs font-semibold text-fp-text-secondary dark:text-slate-400 hover:text-fp-text-primary dark:hover:text-white rounded-xl transition"
                 >
                   Back without paying
                 </Link>
@@ -220,8 +220,8 @@ function CheckoutScreen() {
     return (
       <Shell mode={mode}>
         <div className="flex flex-col items-center gap-4 py-24">
-          <Loader2 className="w-8 h-8 animate-spin text-[#2F8E86]" />
-          <p className="text-sm text-[#64748B] dark:text-slate-400">Preparing your order…</p>
+          <Loader2 className="w-8 h-8 animate-spin text-fp-primary" />
+          <p className="text-sm text-fp-text-secondary dark:text-slate-400">Preparing your order…</p>
         </div>
       </Shell>
     );
@@ -231,19 +231,19 @@ function CheckoutScreen() {
   if (fatalError) {
     return (
       <Shell mode={mode}>
-        <div className="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl shadow-xs p-6 sm:p-8 space-y-5">
+        <div className="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs p-6 sm:p-8 space-y-5">
           <div className="flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-[#D95C5C] shrink-0 mt-0.5" />
+            <AlertCircle className="w-5 h-5 text-fp-error shrink-0 mt-0.5" />
             <div className="space-y-1.5">
-              <h1 className="text-lg font-bold text-[#111827] dark:text-white">
+              <h1 className="text-lg font-bold text-fp-text-primary dark:text-white">
                 This payment can&apos;t be taken here
               </h1>
-              <p className="text-sm text-[#64748B] dark:text-slate-400">{fatalError}</p>
+              <p className="text-sm text-fp-text-secondary dark:text-slate-400">{fatalError}</p>
             </div>
           </div>
           <Link
             href={returnTo}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#2F8E86] hover:underline"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-fp-primary hover:underline"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Go back</span>
@@ -258,15 +258,15 @@ function CheckoutScreen() {
       <div className="mb-5">
         <Link
           href={returnTo}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] dark:text-slate-400 hover:text-[#111827] dark:hover:text-white transition"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-fp-text-secondary dark:text-slate-400 hover:text-fp-text-primary dark:hover:text-white transition"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back</span>
         </Link>
-        <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-white mt-2">
+        <h1 className="text-2xl font-bold tracking-tight text-fp-text-primary dark:text-white mt-2">
           Complete your payment
         </h1>
-        <p className="text-sm text-[#64748B] dark:text-slate-400 mt-1">
+        <p className="text-sm text-fp-text-secondary dark:text-slate-400 mt-1">
           One payment covers one month. There&apos;s no auto-debit — you renew when you choose to.
         </p>
       </div>
@@ -275,9 +275,9 @@ function CheckoutScreen() {
         {/* ── Left: how long, then how you want to pay ──────────────────── */}
         <div className="space-y-5">
         {cycleOptions.length > 1 && (
-          <section className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl shadow-xs px-5 sm:px-6 py-4">
-            <h2 className="text-sm font-bold text-[#111827] dark:text-white">Billing period</h2>
-            <p className="text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5 mb-3">
+          <section className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs px-5 sm:px-6 py-4">
+            <h2 className="text-sm font-bold text-fp-text-primary dark:text-white">Billing period</h2>
+            <p className="text-[11px] text-fp-text-secondary dark:text-slate-400 mt-0.5 mb-3">
               Pay for longer up front and the rate drops. Still no auto-debit — the term simply
               runs out and you choose whether to renew.
             </p>
@@ -291,10 +291,10 @@ function CheckoutScreen() {
           </section>
         )}
 
-        <section className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl shadow-xs">
-          <div className="px-5 sm:px-6 py-4 border-b border-[#E5EAEB] dark:border-slate-800">
-            <h2 className="text-sm font-bold text-[#111827] dark:text-white">Payment method</h2>
-            <p className="text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
+        <section className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs">
+          <div className="px-5 sm:px-6 py-4 border-b border-fp-border-light dark:border-slate-800">
+            <h2 className="text-sm font-bold text-fp-text-primary dark:text-white">Payment method</h2>
+            <p className="text-[11px] text-fp-text-secondary dark:text-slate-400 mt-0.5">
               {mode === "gateway"
                 ? "You'll enter your card or UPI details in Razorpay's secure window."
                 : "Choose how you'd like to pay."}
@@ -327,12 +327,12 @@ function CheckoutScreen() {
           </div>
 
           {/* ── Pay ──────────────────────────────────────────────────────── */}
-          <div className="px-5 sm:px-6 pb-5 space-y-2.5 border-t border-[#E5EAEB] dark:border-slate-800 pt-4">
+          <div className="px-5 sm:px-6 pb-5 space-y-2.5 border-t border-fp-border-light dark:border-slate-800 pt-4">
             <button
               type="button"
               onClick={() => submit("pay")}
               disabled={busy}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 text-sm font-bold text-white bg-[#2F8E86] hover:bg-[#25776F] disabled:opacity-60 disabled:cursor-not-allowed rounded-xl transition cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 text-sm font-bold text-white bg-fp-primary hover:bg-fp-primary-dark disabled:opacity-60 disabled:cursor-not-allowed rounded-xl transition cursor-pointer"
             >
               {busy ? (
                 <>
@@ -354,14 +354,14 @@ function CheckoutScreen() {
                 type="button"
                 onClick={() => submit("decline")}
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] font-semibold text-[#D95C5C] bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-950/60 border border-[#D95C5C]/30 disabled:opacity-60 disabled:cursor-not-allowed rounded-xl transition cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] font-semibold text-fp-error bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-950/60 border border-fp-error/30 disabled:opacity-60 disabled:cursor-not-allowed rounded-xl transition cursor-pointer"
               >
                 <XCircle className="w-3.5 h-3.5" />
                 <span>Simulate a declined payment</span>
               </button>
             )}
 
-            <p className="flex items-center justify-center gap-1.5 text-[10px] text-[#94A3B8] dark:text-slate-500 pt-0.5">
+            <p className="flex items-center justify-center gap-1.5 text-[10px] text-fp-text-muted dark:text-slate-500 pt-0.5">
               <ShieldCheck className="w-3 h-3 shrink-0" />
               <span>
                 {mode === "gateway"
@@ -371,11 +371,11 @@ function CheckoutScreen() {
             </p>
 
             {/* The terms that govern this purchase, reachable at the moment of paying. */}
-            <p className="text-center text-[10px] text-[#94A3B8] dark:text-slate-500">
+            <p className="text-center text-[10px] text-fp-text-muted dark:text-slate-500">
               By paying you accept our{" "}
-              <Link href="/terms" className="font-semibold text-[#2F8E86] hover:underline">Terms</Link>
+              <Link href="/terms" className="font-semibold text-fp-primary hover:underline">Terms</Link>
               {" and "}
-              <Link href="/refund" className="font-semibold text-[#2F8E86] hover:underline">
+              <Link href="/refund" className="font-semibold text-fp-primary hover:underline">
                 Refund &amp; Cancellation Policy
               </Link>
               . Nothing is auto-debited.
@@ -408,13 +408,13 @@ function CheckoutScreen() {
 /** Gateway mode: there is nothing for us to collect, so say what happens next instead. */
 function GatewayHandoff() {
   return (
-    <div className="flex items-start gap-3 px-4 py-4 rounded-xl bg-[#F7F8F8] dark:bg-slate-800/60 border border-[#E5EAEB] dark:border-slate-700">
-      <ShieldCheck className="w-5 h-5 text-[#2F8E86] shrink-0 mt-0.5" />
+    <div className="flex items-start gap-3 px-4 py-4 rounded-xl bg-fp-background dark:bg-slate-800/60 border border-fp-border-light dark:border-slate-700">
+      <ShieldCheck className="w-5 h-5 text-fp-primary shrink-0 mt-0.5" />
       <div className="space-y-1">
-        <p className="text-xs font-bold text-[#111827] dark:text-white">
+        <p className="text-xs font-bold text-fp-text-primary dark:text-white">
           Card, UPI, netbanking and wallets — all in one secure window
         </p>
-        <p className="text-[11px] text-[#64748B] dark:text-slate-400">
+        <p className="text-[11px] text-fp-text-secondary dark:text-slate-400">
           Pressing Pay opens Razorpay&apos;s payment window, where you choose the method and enter
           the details. We never see or store your card number.
         </p>
@@ -454,24 +454,24 @@ function ProgressPanel({
           <li key={s.key} className="flex items-start gap-3">
             <span className="mt-0.5 shrink-0">
               {done ? (
-                <CheckCircle2 className="w-4 h-4 text-[#2F8E86]" />
+                <CheckCircle2 className="w-4 h-4 text-fp-primary" />
               ) : active ? (
-                <Loader2 className="w-4 h-4 animate-spin text-[#2F8E86]" />
+                <Loader2 className="w-4 h-4 animate-spin text-fp-primary" />
               ) : (
-                <span className="block w-4 h-4 rounded-full border-2 border-[#D9E2E3] dark:border-slate-700" />
+                <span className="block w-4 h-4 rounded-full border-2 border-fp-border dark:border-slate-700" />
               )}
             </span>
             <span className="min-w-0">
               <span
                 className={`block text-xs font-bold ${
                   done || active
-                    ? "text-[#111827] dark:text-white"
-                    : "text-[#94A3B8] dark:text-slate-500"
+                    ? "text-fp-text-primary dark:text-white"
+                    : "text-fp-text-muted dark:text-slate-500"
                 }`}
               >
                 {s.label}
               </span>
-              <span className="block text-[10px] text-[#64748B] dark:text-slate-400">{s.detail}</span>
+              <span className="block text-[10px] text-fp-text-secondary dark:text-slate-400">{s.detail}</span>
             </span>
           </li>
         );
@@ -482,7 +482,7 @@ function ProgressPanel({
 
 function Shell({ mode, children }: { mode: string; children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#F7F8F8] dark:bg-slate-950 text-[#111827] dark:text-white font-sans flex flex-col">
+    <div className="min-h-screen bg-fp-background dark:bg-slate-950 text-fp-text-primary dark:text-white font-sans flex flex-col">
       {/* The test-mode banner sits above everything and is never conditional on state: a
           simulated payment must be impossible to mistake for a real one. */}
       {mode === "simulator" && (
@@ -494,11 +494,11 @@ function Shell({ mode, children }: { mode: string; children: React.ReactNode }) 
         </div>
       )}
 
-      <header className="border-b border-[#E5EAEB] dark:border-slate-800 bg-white dark:bg-slate-900">
+      <header className="border-b border-fp-border-light dark:border-slate-800 bg-white dark:bg-slate-900">
         <div className="max-w-5xl mx-auto px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
           <BrandLogo size="md" name="FleetPulse" tagline="Multi-Tenant TMS Platform" />
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#64748B] dark:text-slate-400">
-            <Lock className="w-3.5 h-3.5 text-[#2F8E86]" />
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-fp-text-secondary dark:text-slate-400">
+            <Lock className="w-3.5 h-3.5 text-fp-primary" />
             Secure checkout
           </span>
         </div>
@@ -521,8 +521,8 @@ export default function CheckoutPage() {
     <SessionWatcher>
     <React.Suspense
       fallback={
-        <div className="min-h-screen grid place-items-center bg-[#F7F8F8] dark:bg-slate-950">
-          <Loader2 className="w-8 h-8 animate-spin text-[#2F8E86]" />
+        <div className="min-h-screen grid place-items-center bg-fp-background dark:bg-slate-950">
+          <Loader2 className="w-8 h-8 animate-spin text-fp-primary" />
         </div>
       }
     >

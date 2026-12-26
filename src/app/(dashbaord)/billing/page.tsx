@@ -72,37 +72,37 @@ function BillingContent() {
   const getStatusBadge = (status: InvoicePaymentStatus) => {
     switch (status) {
       case InvoicePaymentStatus.Paid:
-        return { text: "PAID", class: "bg-[#E7F1F2] text-[#2F9E8F] border-[#2F9E8F]/30" };
+        return { text: "PAID", class: "bg-fp-primary-soft text-fp-success border-fp-success/30" };
       case InvoicePaymentStatus.PartiallyPaid:
-        return { text: "PARTIALLY PAID", class: "bg-[#F0F7FF] text-[#4A90E2] border-[#D0E2FF]" };
+        return { text: "PARTIALLY PAID", class: "bg-blue-50 dark:bg-blue-950/30 text-fp-info border-blue-200 dark:border-blue-800/40" };
       case InvoicePaymentStatus.Cancelled:
-        return { text: "CANCELLED", class: "bg-red-50 text-[#D95C5C] border-red-200" };
+        return { text: "CANCELLED", class: "bg-red-50 dark:bg-red-950/30 text-fp-error border-red-200 dark:border-red-800/40" };
       default:
-        return { text: "UNPAID", class: "bg-[#FDF3E7] text-[#B76E32] border-[#F4A261]/30" };
+        return { text: "UNPAID", class: "bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border-fp-accent/30" };
     }
   };
 
   return (
     <div className="space-y-6 w-full pb-12">
       {/* Header Banner */}
-      <div className="bg-white rounded-xl p-6 border border-[#E5EAEB] shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-fp-surface rounded-xl p-6 border border-fp-border-light shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-bold text-[#111827] tracking-tight">
+            <h1 className="text-xl font-bold text-fp-text-primary tracking-tight">
               Freight Invoicing & AR Ledger
             </h1>
-            <span className="text-xs font-bold px-2.5 py-0.5 bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] rounded-full">
+            <span className="text-xs font-bold px-2.5 py-0.5 bg-fp-primary-soft text-fp-primary-dark border border-fp-border rounded-full">
               Commercial Billing
             </span>
           </div>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-fp-text-secondary mt-1">
             Generate GST freight bills, link multiple consignments (waybills), track payment receipts, and balance outstanding receivables.
           </p>
         </div>
 
         <button
           onClick={() => setIsCreateOpen(true)}
-          className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 shrink-0 cursor-pointer"
+          className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Create Invoice</span>
@@ -111,39 +111,39 @@ function BillingContent() {
 
       {/* KPI Financial Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl p-4 border border-[#E5EAEB] shadow-2xs">
-          <p className="text-xs font-semibold text-[#64748B]">Total Invoiced (Billed)</p>
-          <p className="text-xl font-black text-[#111827] font-mono mt-1">
+        <div className="bg-fp-surface rounded-xl p-4 border border-fp-border-light shadow-2xs">
+          <p className="text-xs font-semibold text-fp-text-secondary">Total Invoiced (Billed)</p>
+          <p className="text-xl font-black text-fp-text-primary font-mono mt-1">
             ₹{totalInvoiced.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </p>
-          <p className="text-[10px] text-[#94A3B8] mt-1">Across all registered bills</p>
+          <p className="text-[10px] text-fp-text-muted mt-1">Across all registered bills</p>
         </div>
 
-        <div className="bg-white rounded-xl p-4 border border-[#E5EAEB] shadow-2xs">
-          <p className="text-xs font-semibold text-[#64748B]">Collected Receipts</p>
-          <p className="text-xl font-black text-[#2F9E8F] font-mono mt-1">
+        <div className="bg-fp-surface rounded-xl p-4 border border-fp-border-light shadow-2xs">
+          <p className="text-xs font-semibold text-fp-text-secondary">Collected Receipts</p>
+          <p className="text-xl font-black text-fp-success font-mono mt-1">
             ₹{totalCollected.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </p>
-          <p className="text-[10px] text-[#2F9E8F] mt-1">Settled & deposited</p>
+          <p className="text-[10px] text-fp-success mt-1">Settled & deposited</p>
         </div>
 
-        <div className="bg-white rounded-xl p-4 border border-[#E5EAEB] shadow-2xs">
-          <p className="text-xs font-semibold text-[#64748B]">Outstanding Receivables</p>
-          <p className="text-xl font-black text-[#4A90E2] font-mono mt-1">
+        <div className="bg-fp-surface rounded-xl p-4 border border-fp-border-light shadow-2xs">
+          <p className="text-xs font-semibold text-fp-text-secondary">Outstanding Receivables</p>
+          <p className="text-xl font-black text-fp-info font-mono mt-1">
             ₹{totalOutstanding.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
           </p>
-          <p className="text-[10px] text-[#4A90E2] mt-1">Due balance from parties</p>
+          <p className="text-[10px] text-fp-info mt-1">Due balance from parties</p>
         </div>
 
-        <div className="bg-white rounded-xl p-4 border border-[#E5EAEB] shadow-2xs">
-          <p className="text-xs font-semibold text-[#64748B]">Pending Invoices</p>
-          <p className="text-xl font-black text-[#F4A261] mt-1">{unpaidCount}</p>
-          <p className="text-[10px] text-[#B76E32] mt-1">Awaiting full payment</p>
+        <div className="bg-fp-surface rounded-xl p-4 border border-fp-border-light shadow-2xs">
+          <p className="text-xs font-semibold text-fp-text-secondary">Pending Invoices</p>
+          <p className="text-xl font-black text-fp-accent mt-1">{unpaidCount}</p>
+          <p className="text-[10px] text-amber-700 dark:text-amber-400 mt-1">Awaiting full payment</p>
         </div>
       </div>
 
       {/* Search & Filter Toolbar */}
-      <div className="bg-white rounded-xl border border-[#E5EAEB] p-4 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-fp-surface rounded-xl border border-fp-border-light p-4 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Search Input */}
         <form onSubmit={handleSearchSubmit} className="relative w-full md:w-96">
           <input
@@ -151,12 +151,12 @@ function BillingContent() {
             placeholder="Search invoice no, party name, GST..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-20 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+            className="w-full pl-9 pr-20 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
           />
-          <Search className="w-4 h-4 absolute left-3 top-2.5 text-[#94A3B8]" />
+          <Search className="w-4 h-4 absolute left-3 top-2.5 text-fp-text-muted" />
           <button
             type="submit"
-            className="absolute right-1.5 top-1 px-3 py-1 bg-[#F7F8F8] border border-[#D9E2E3] hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-md text-[11px] transition cursor-pointer"
+            className="absolute right-1.5 top-1 px-3 py-1 bg-fp-background border border-fp-border hover:bg-fp-primary-soft text-fp-primary-dark font-bold rounded-md text-[11px] transition cursor-pointer"
           >
             Search
           </button>
@@ -178,8 +178,8 @@ function BillingContent() {
                 onClick={() => setStatusFilter(tab.value)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   isSelected
-                    ? "bg-[#2F8E86] text-white shadow-xs"
-                    : "bg-white text-[#64748B] hover:bg-[#E7F1F2] border border-[#E5EAEB]"
+                    ? "bg-fp-primary text-white shadow-xs"
+                    : "bg-fp-surface text-fp-text-secondary hover:bg-fp-primary-soft border border-fp-border-light"
                 }`}
               >
                 {tab.label}
@@ -191,7 +191,7 @@ function BillingContent() {
 
       {/* Error Alert */}
       {error && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-[#D95C5C] text-xs font-semibold flex items-center gap-2">
+        <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 rounded-xl text-fp-error text-xs font-semibold flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -207,7 +207,7 @@ function BillingContent() {
         emptyTitle="No Invoices Found"
         emptyMessage="Generate your first freight invoice to bill customers, link consignments, and balance receipts."
         emptyAction={
-          <button onClick={() => setIsCreateOpen(true)} className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-lg text-xs transition cursor-pointer inline-flex items-center gap-2">
+          <button onClick={() => setIsCreateOpen(true)} className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-lg text-xs transition cursor-pointer inline-flex items-center gap-2">
             <Plus className="w-4 h-4" /> Create Invoice
           </button>
         }
@@ -216,21 +216,21 @@ function BillingContent() {
             key: "invoiceNo",
             header: "Invoice No",
             render: (inv) => (
-              <button onClick={() => setSelectedForDetails(inv.id)} className="font-mono font-bold text-[#2F8E86] hover:underline cursor-pointer">{inv.invoiceNo}</button>
+              <button onClick={() => setSelectedForDetails(inv.id)} className="font-mono font-bold text-fp-primary hover:underline cursor-pointer">{inv.invoiceNo}</button>
             ),
           },
           {
             key: "invoiceDate",
             header: "Invoice Date",
-            render: (inv) => <span className="font-medium text-[#111827] dark:text-slate-200 whitespace-nowrap">{inv.invoiceDate ? inv.invoiceDate.split("T")[0] : "—"}</span>,
+            render: (inv) => <span className="font-medium text-fp-text-primary dark:text-slate-200 whitespace-nowrap">{inv.invoiceDate ? inv.invoiceDate.split("T")[0] : "—"}</span>,
           },
           {
             key: "party",
             header: "Billed Customer (Party)",
             render: (inv) => (
               <div>
-                <div className="font-bold text-[#111827] dark:text-white">{inv.partyName || inv.party?.name || "Customer"}</div>
-                {inv.partyGstNo && <div className="text-[10px] font-mono text-[#94A3B8]">GST: {inv.partyGstNo}</div>}
+                <div className="font-bold text-fp-text-primary dark:text-white">{inv.partyName || inv.party?.name || "Customer"}</div>
+                {inv.partyGstNo && <div className="text-[10px] font-mono text-fp-text-muted">GST: {inv.partyGstNo}</div>}
               </div>
             ),
           },
@@ -238,19 +238,19 @@ function BillingContent() {
             key: "grandTotal",
             header: "Grand Total (₹)",
             align: "right",
-            render: (inv) => <span className="font-mono font-bold text-[#111827] dark:text-white whitespace-nowrap">₹{(inv.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>,
+            render: (inv) => <span className="font-mono font-bold text-fp-text-primary dark:text-white whitespace-nowrap">₹{(inv.grandTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>,
           },
           {
             key: "paid",
             header: "Paid (₹)",
             align: "right",
-            render: (inv) => <span className="font-mono font-bold text-[#2F9E8F] whitespace-nowrap">₹{(inv.paidAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>,
+            render: (inv) => <span className="font-mono font-bold text-fp-success whitespace-nowrap">₹{(inv.paidAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>,
           },
           {
             key: "balance",
             header: "Balance Due (₹)",
             align: "right",
-            render: (inv) => <span className="font-mono font-bold text-[#4A90E2] whitespace-nowrap">₹{(inv.balanceAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>,
+            render: (inv) => <span className="font-mono font-bold text-fp-info whitespace-nowrap">₹{(inv.balanceAmount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>,
           },
           {
             key: "status",
@@ -269,16 +269,16 @@ function BillingContent() {
               const isSettled = inv.paymentStatus === InvoicePaymentStatus.Paid || inv.balanceAmount <= 0;
               return (
                 <div className="flex items-center justify-end gap-2">
-                  <button onClick={() => setSelectedForDetails(inv.id)} className="px-2.5 py-1 bg-white border border-[#D9E2E3] hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-lg text-xs transition cursor-pointer inline-flex items-center gap-1" title="View Invoice Breakdown">
+                  <button onClick={() => setSelectedForDetails(inv.id)} className="px-2.5 py-1 bg-fp-surface border border-fp-border hover:bg-fp-primary-soft text-fp-primary-dark font-bold rounded-lg text-xs transition cursor-pointer inline-flex items-center gap-1" title="View Invoice Breakdown">
                     <Eye className="w-3.5 h-3.5" /> View
                   </button>
                   {!isSettled && inv.paymentStatus !== InvoicePaymentStatus.Cancelled && (
-                    <button onClick={() => setSelectedForPayment(inv)} className="px-2.5 py-1 bg-[#E7F1F2] hover:bg-[#2F9E8F] text-[#2F9E8F] hover:text-white border border-[#2F9E8F]/30 font-bold rounded-lg text-xs transition cursor-pointer inline-flex items-center gap-1" title="Record Payment Receipt">
+                    <button onClick={() => setSelectedForPayment(inv)} className="px-2.5 py-1 bg-fp-primary-soft hover:bg-fp-success text-fp-success hover:text-white border border-fp-success/30 font-bold rounded-lg text-xs transition cursor-pointer inline-flex items-center gap-1" title="Record Payment Receipt">
                       <CreditCard className="w-3.5 h-3.5" /> Receive
                     </button>
                   )}
                   {inv.paymentStatus !== InvoicePaymentStatus.Cancelled && (
-                    <button onClick={() => handleCancelInvoice(inv)} className="p-1.5 text-[#94A3B8] hover:text-[#D95C5C] rounded-lg transition cursor-pointer" title="Cancel / Void Invoice">
+                    <button onClick={() => handleCancelInvoice(inv)} className="p-1.5 text-fp-text-muted hover:text-fp-error rounded-lg transition cursor-pointer" title="Cancel / Void Invoice">
                       <X className="w-4 h-4" />
                     </button>
                   )}

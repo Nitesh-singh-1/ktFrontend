@@ -161,15 +161,15 @@ export default function TripDetailsModal({
     switch (status) {
       case TripStatus.Dispatched:
       case TripStatus.InTransit:
-        return { text: "IN TRANSIT", class: "bg-blue-50 text-[#4A90E2] border-[#4A90E2]/30" };
+        return { text: "IN TRANSIT", class: "bg-blue-50 dark:bg-blue-950/30 text-fp-info border-fp-info/30" };
       case TripStatus.Arrived:
-        return { text: "ARRIVED", class: "bg-[#E7F1F2] text-[#25776F] border-[#2F8E86]/30" };
+        return { text: "ARRIVED", class: "bg-fp-primary-soft text-fp-primary-dark border-fp-primary/30" };
       case TripStatus.Completed:
-        return { text: "COMPLETED", class: "bg-[#E7F1F2] text-[#2F9E8F] border-[#2F9E8F]/30" };
+        return { text: "COMPLETED", class: "bg-fp-primary-soft text-fp-success border-fp-success/30" };
       case TripStatus.Cancelled:
-        return { text: "CANCELLED", class: "bg-red-50 text-[#D95C5C] border-[#D95C5C]/30" };
+        return { text: "CANCELLED", class: "bg-red-50 dark:bg-red-950/30 text-fp-error border-fp-error/30" };
       default:
-        return { text: "LOADING / DRAFT", class: "bg-amber-50 text-[#B76E32] border-[#F4A261]/30" };
+        return { text: "LOADING / DRAFT", class: "bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border-fp-accent/30" };
     }
   };
 
@@ -185,24 +185,24 @@ export default function TripDetailsModal({
       }`}
     >
       <div
-        className={`bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-[#D9E2E3] dark:border-slate-800 w-full max-w-4xl overflow-hidden my-6 animate-in fade-in zoom-in duration-200 ${
+        className={`bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-fp-border dark:border-slate-800 w-full max-w-4xl overflow-hidden my-6 animate-in fade-in zoom-in duration-200 ${
           showPrintView ? "print:hidden" : ""
         }`}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
+        <div className="px-6 py-4 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
           <div className="flex items-center gap-3">
-            <span className="p-1.5 bg-[#E7F1F2] text-[#2F8E86] rounded-lg">
-              <Truck className="w-5 h-5 text-[#2F8E86]" />
+            <span className="p-1.5 bg-fp-primary-soft text-fp-primary rounded-lg">
+              <Truck className="w-5 h-5 text-fp-primary" />
             </span>
             <div>
-              <h2 className="text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
+              <h2 className="text-base font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
                 <span>Manifest & Truck Challan:</span>
-                <span className="font-mono text-[#2F8E86] font-black">
+                <span className="font-mono text-fp-primary font-black">
                   {trip?.tripNo || "Loading..."}
                 </span>
               </h2>
-              <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">
                 Route: <span className="font-semibold">{trip?.originLocationName || "Origin"}</span> →{" "}
                 <span className="font-semibold">{trip?.destinationLocationName || "Destination"}</span>
               </p>
@@ -210,7 +210,7 @@ export default function TripDetailsModal({
           </div>
           <button
             onClick={onClose}
-            className="text-[#94A3B8] hover:text-[#111827] dark:hover:text-white p-1.5 rounded-lg hover:bg-[#F7F8F8] dark:hover:bg-slate-800 transition cursor-pointer font-bold"
+            className="text-fp-text-muted hover:text-fp-text-primary dark:hover:text-white p-1.5 rounded-lg hover:bg-fp-background dark:hover:bg-slate-800 transition cursor-pointer font-bold"
           >
             <X className="w-5 h-5" />
           </button>
@@ -219,30 +219,30 @@ export default function TripDetailsModal({
         {/* Modal Body */}
         <div className="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
           {loading ? (
-            <div className="p-16 text-center text-[#94A3B8] text-xs">Loading truck challan...</div>
+            <div className="p-16 text-center text-fp-text-muted text-xs">Loading truck challan...</div>
           ) : error ? (
-            <div className="p-4 bg-red-50 text-[#D95C5C] text-xs font-semibold rounded-xl border border-red-200">{error}</div>
+            <div className="p-4 bg-red-50 dark:bg-red-950/30 text-fp-error text-xs font-semibold rounded-xl border border-red-200 dark:border-red-800/40">{error}</div>
           ) : trip ? (
             <>
               {/* Overview Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-[#F7F8F8] dark:bg-slate-800/40 rounded-xl border border-[#E5EAEB] dark:border-slate-700 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-fp-background dark:bg-slate-800/40 rounded-xl border border-fp-border-light dark:border-slate-700 text-xs">
                 <div>
-                  <p className="text-[10px] font-bold uppercase text-[#94A3B8]">Assigned Lorry</p>
-                  <p className="font-mono font-black text-[#111827] dark:text-white text-sm mt-0.5">
+                  <p className="text-[10px] font-bold uppercase text-fp-text-muted">Assigned Lorry</p>
+                  <p className="font-mono font-black text-fp-text-primary dark:text-white text-sm mt-0.5">
                     {trip.vehicleNo}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold uppercase text-[#94A3B8]">Driver & Crew</p>
-                  <p className="font-bold text-[#111827] dark:text-slate-200 mt-0.5">
+                  <p className="text-[10px] font-bold uppercase text-fp-text-muted">Driver & Crew</p>
+                  <p className="font-bold text-fp-text-primary dark:text-slate-200 mt-0.5">
                     {trip.driverName || "—"}
                   </p>
                   {trip.driverMobile && (
-                    <p className="text-[10px] text-[#94A3B8] font-mono">{trip.driverMobile}</p>
+                    <p className="text-[10px] text-fp-text-muted font-mono">{trip.driverMobile}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold uppercase text-[#94A3B8]">Dispatch Status</p>
+                  <p className="text-[10px] font-bold uppercase text-fp-text-muted">Dispatch Status</p>
                   <span
                     className={`inline-flex px-2 py-0.5 text-[10px] font-bold border rounded-md mt-0.5 ${
                       getStatusBadge(trip.status).class
@@ -252,8 +252,8 @@ export default function TripDetailsModal({
                   </span>
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold uppercase text-[#94A3B8]">Net Profit Margin</p>
-                  <p className="font-mono font-black text-[#2F9E8F] text-sm mt-0.5">
+                  <p className="text-[10px] font-bold uppercase text-fp-text-muted">Net Profit Margin</p>
+                  <p className="font-mono font-black text-fp-success text-sm mt-0.5">
                     ₹
                     {trip.netProfitMargin?.toLocaleString("en-IN", {
                       minimumFractionDigits: 2,
@@ -263,7 +263,7 @@ export default function TripDetailsModal({
               </div>
 
               {/* Action Buttons Toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 p-3 bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-xl shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 p-3 bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-xl shadow-2xs">
                 <div className="flex flex-wrap items-center gap-2">
                   {trip.status === TripStatus.Draft || trip.status === TripStatus.Loading ? (
                     <button
@@ -291,7 +291,7 @@ export default function TripDetailsModal({
                     onClick={() => setShowExpenseForm(!showExpenseForm)}
                     className="btn-secondary"
                   >
-                    <Fuel className="w-4 h-4 text-[#2F8E86]" />
+                    <Fuel className="w-4 h-4 text-fp-primary" />
                     <span>+ Record Expense</span>
                   </button>
                 </div>
@@ -403,16 +403,16 @@ export default function TripDetailsModal({
 
               {/* Loaded Bilties Table */}
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-300 mb-2 flex items-center justify-between">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-300 mb-2 flex items-center justify-between">
                   <span>Loaded Bilties on Truck ({trip.shipments?.length || 0})</span>
-                  <span className="font-mono text-[#2F8E86]">
+                  <span className="font-mono text-fp-primary">
                     Total Packages: {totalLoadedPackages} | Freight: ₹{totalFreight.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </span>
                 </h3>
-                <div className="border border-[#E5EAEB] dark:border-slate-700 rounded-xl overflow-hidden shadow-2xs">
+                <div className="border border-fp-border-light dark:border-slate-700 rounded-xl overflow-hidden shadow-2xs">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="bg-[#F7F8F8] dark:bg-slate-800 border-b border-[#E5EAEB] dark:border-slate-700 text-[10px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">
+                      <tr className="bg-fp-background dark:bg-slate-800 border-b border-fp-border-light dark:border-slate-700 text-[10px] font-bold text-fp-text-secondary dark:text-slate-400 uppercase tracking-wider">
                         <th className="py-2.5 px-3">Bilty / GR No</th>
                         <th className="py-2.5 px-3">Consignee</th>
                         <th className="py-2.5 px-3 text-center">Type</th>
@@ -421,14 +421,14 @@ export default function TripDetailsModal({
                         <th className="py-2.5 px-3 text-right">Freight (₹)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E5EAEB] dark:divide-slate-800">
+                    <tbody className="divide-y divide-fp-border-light dark:divide-slate-800">
                       {trip.shipments && trip.shipments.length > 0 ? (
                         trip.shipments.map((shp) => (
-                          <tr key={shp.id} className="hover:bg-[#F5FAFA] dark:hover:bg-slate-800/40">
-                            <td className="py-2.5 px-3 font-mono font-bold text-[#2F8E86]">
+                          <tr key={shp.id} className="hover:bg-fp-primary-wash dark:hover:bg-slate-800/40">
+                            <td className="py-2.5 px-3 font-mono font-bold text-fp-primary">
                               {shp.shipmentNo}
                             </td>
-                            <td className="py-2.5 px-3 font-semibold text-[#111827] dark:text-slate-200">
+                            <td className="py-2.5 px-3 font-semibold text-fp-text-primary dark:text-slate-200">
                               {shp.consigneeName || "—"}
                             </td>
                             <td className="py-2.5 px-3 text-center font-bold text-[10px]">
@@ -438,14 +438,14 @@ export default function TripDetailsModal({
                             </td>
                             <td className="py-2.5 px-3 font-semibold">{shp.loadedWeight} Kg</td>
                             <td className="py-2.5 px-3">{shp.loadedPackages} PKGS</td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold text-[#111827] dark:text-white">
+                            <td className="py-2.5 px-3 text-right font-mono font-bold text-fp-text-primary dark:text-white">
                               ₹{(Number(shp.freightAmount) || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                             </td>
                           </tr>
                         ))
                       ) : (
                         <tr>
-                          <td colSpan={6} className="py-4 text-center text-[#94A3B8]">
+                          <td colSpan={6} className="py-4 text-center text-fp-text-muted">
                             No Bilties loaded on this Challan yet.
                           </td>
                         </tr>
@@ -458,26 +458,26 @@ export default function TripDetailsModal({
               {/* On-Road Expenses Ledger */}
               {trip.expenses && trip.expenses.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-300 mb-2">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-300 mb-2">
                     On-Road Expense Audit Trail
                   </h3>
-                  <div className="border border-[#E5EAEB] dark:border-slate-700 rounded-xl overflow-hidden divide-y divide-[#E5EAEB] dark:divide-slate-800 text-xs">
+                  <div className="border border-fp-border-light dark:border-slate-700 rounded-xl overflow-hidden divide-y divide-fp-border-light dark:divide-slate-800 text-xs">
                     {trip.expenses.map((exp) => (
                       <div
                         key={exp.id}
-                        className="p-3 bg-[#F7F8F8] dark:bg-slate-800 flex items-center justify-between"
+                        className="p-3 bg-fp-background dark:bg-slate-800 flex items-center justify-between"
                       >
                         <div>
-                          <p className="font-bold text-[#111827] dark:text-white">
+                          <p className="font-bold text-fp-text-primary dark:text-white">
                             {exp.expenseTypeName || "Expense"}
                           </p>
-                          <p className="text-[10px] text-[#64748B]">
+                          <p className="text-[10px] text-fp-text-secondary">
                             {exp.expenseDate ? exp.expenseDate.split("T")[0] : ""}{" "}
                             {exp.receiptNo ? `• Ref: ${exp.receiptNo}` : ""}{" "}
                             {exp.remarks ? `• ${exp.remarks}` : ""}
                           </p>
                         </div>
-                        <div className="text-right font-mono font-bold text-[#D95C5C] text-sm">
+                        <div className="text-right font-mono font-bold text-fp-error text-sm">
                           - ₹{exp.amount}
                         </div>
                       </div>
@@ -490,8 +490,8 @@ export default function TripDetailsModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-[#E5EAEB] dark:border-slate-800 flex justify-between items-center bg-white dark:bg-slate-900">
-          <div className="text-xs text-[#64748B]">
+        <div className="px-6 py-4 border-t border-fp-border-light dark:border-slate-800 flex justify-between items-center bg-white dark:bg-slate-900">
+          <div className="text-xs text-fp-text-secondary">
             Created: {trip?.tripDate ? trip.tripDate.split("T")[0] : ""}
           </div>
           <button
@@ -592,7 +592,7 @@ export default function TripDetailsModal({
                 .pink-challan-slip .bg-white\/80,
                 .pink-challan-slip .bg-white\/70,
                 .pink-challan-slip .bg-rose-200\/50,
-                .pink-challan-slip .bg-rose-100\/70,
+                .pink-challan-slip .bg-rose-100 dark:bg-rose-950/40\/70,
                 .pink-challan-slip .bg-rose-200\/90,
                 .pink-challan-slip .bg-rose-200\/80 {
                   background: #ffffff !important;
@@ -656,7 +656,7 @@ export default function TripDetailsModal({
                     {/* Top Left: Logo & Company Branding */}
                     <div className="flex items-center gap-3.5 min-w-0">
                       {profile.logoUrl ? (
-                        <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white border-2 border-rose-300 rounded-xl flex items-center justify-center p-1.5 overflow-hidden shrink-0 shadow-2xs">
+                        <div className="w-16 h-16 sm:w-20 sm:h-20 bg-fp-surface border-2 border-rose-300 rounded-xl flex items-center justify-center p-1.5 overflow-hidden shrink-0 shadow-2xs">
                           <img
                             src={profile.logoUrl}
                             alt="Logo"
@@ -819,19 +819,19 @@ export default function TripDetailsModal({
                         <span className="text-rose-700 block text-[10px] uppercase">Fuel / Diesel Advance</span>
                         <span className="font-mono text-sm font-black">₹{(trip.driverAdvanceFuel || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                       </div>
-                      <div className="bg-rose-100/70 p-1.5 rounded border border-rose-300">
+                      <div className="bg-rose-100/70 dark:bg-rose-950/40 p-1.5 rounded border border-rose-300">
                         <span className="text-rose-800 block text-[10px] uppercase font-bold">TBB</span>
                         <span className="font-mono text-sm font-black text-rose-950 block mt-0.5">
                           ₹{tbbTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </span>
                       </div>
-                      <div className="bg-rose-100/70 p-1.5 rounded border border-rose-300">
+                      <div className="bg-rose-100/70 dark:bg-rose-950/40 p-1.5 rounded border border-rose-300">
                         <span className="text-rose-800 block text-[10px] uppercase font-bold">ToPay</span>
                         <span className="font-mono text-sm font-black text-rose-950 block mt-0.5">
                           ₹{toPayTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </span>
                       </div>
-                      <div className="bg-rose-100/70 p-1.5 rounded border border-rose-300">
+                      <div className="bg-rose-100/70 dark:bg-rose-950/40 p-1.5 rounded border border-rose-300">
                         <span className="text-rose-800 block text-[10px] uppercase font-bold">Paid</span>
                         <span className="font-mono text-sm font-black text-rose-950 block mt-0.5">
                           ₹{paidTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}

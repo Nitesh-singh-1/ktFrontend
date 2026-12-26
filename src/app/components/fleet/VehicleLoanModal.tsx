@@ -14,8 +14,8 @@ interface VehicleLoanModalProps {
 }
 
 const inputCls =
-  "w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86] focus:border-[#2F8E86]";
-const labelCls = "block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1";
+  "w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary focus:border-fp-primary";
+const labelCls = "block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1";
 
 export default function VehicleLoanModal({ isOpen, onClose, onSaved, initial }: VehicleLoanModalProps) {
   const [loading, setLoading] = useState(false);
@@ -98,16 +98,16 @@ export default function VehicleLoanModal({ isOpen, onClose, onSaved, initial }: 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-[#E5EAEB] dark:border-slate-800 w-full max-w-2xl overflow-hidden my-6">
-        <div className="px-6 py-4 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between bg-[#F7F8F8] dark:bg-slate-800/60">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-fp-border-light dark:border-slate-800 w-full max-w-2xl overflow-hidden my-6">
+        <div className="px-6 py-4 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between bg-fp-background dark:bg-slate-800/60">
           <div>
-            <h2 className="text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <Landmark className="w-4 h-4 text-[#2F8E86]" />
+            <h2 className="text-base font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <Landmark className="w-4 h-4 text-fp-primary" />
               <span>{initial ? "Edit Vehicle Loan" : "Add Vehicle Loan / EMI"}</span>
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-slate-400">Vehicle finance with EMI schedule and next due date.</p>
+            <p className="text-xs text-fp-text-secondary dark:text-slate-400">Vehicle finance with EMI schedule and next due date.</p>
           </div>
-          <button onClick={onClose} className="text-[#94A3B8] hover:text-[#111827] dark:hover:text-white p-1.5 rounded-lg transition cursor-pointer">
+          <button onClick={onClose} className="text-fp-text-muted hover:text-fp-text-primary dark:hover:text-white p-1.5 rounded-lg transition cursor-pointer">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -134,7 +134,7 @@ export default function VehicleLoanModal({ isOpen, onClose, onSaved, initial }: 
             </div>
           </div>
 
-          <div className="bg-[#F7F8F8] dark:bg-slate-800/40 p-3.5 rounded-xl border border-[#E5EAEB] dark:border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className="bg-fp-background dark:bg-slate-800/40 p-3.5 rounded-xl border border-fp-border-light dark:border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div>
               <label className={labelCls}>Principal (₹)</label>
               <input type="number" step="0.01" min="0" value={principalAmount} onChange={(e) => setPrincipalAmount(e.target.value)} placeholder="0.00" className={inputCls} />
@@ -173,7 +173,7 @@ export default function VehicleLoanModal({ isOpen, onClose, onSaved, initial }: 
             <input type="text" value={remarks} onChange={(e) => setRemarks(e.target.value)} placeholder="Optional notes" className={inputCls} />
           </div>
 
-          <div className="pt-4 border-t border-[#E5EAEB] dark:border-slate-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-fp-border-light dark:border-slate-800 flex items-center justify-end gap-3">
             <button type="button" onClick={onClose} className="btn-secondary">Cancel</button>
             <button type="submit" disabled={loading} className="btn-primary">
               {loading ? "Saving…" : initial ? "Update" : "Save"}

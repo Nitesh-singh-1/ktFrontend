@@ -156,21 +156,21 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-[#D9E2E3] dark:border-slate-800 w-full max-w-2xl overflow-hidden my-6 animate-in fade-in zoom-in duration-200">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-fp-border dark:border-slate-800 w-full max-w-2xl overflow-hidden my-6 animate-in fade-in zoom-in duration-200">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
+        <div className="px-6 py-4 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
           <div>
-            <h2 className="text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="p-1.5 bg-[#E7F1F2] text-[#2F8E86] rounded-lg">
-                <FileText className="w-4 h-4 text-[#2F8E86]" />
+            <h2 className="text-base font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="p-1.5 bg-fp-primary-soft text-fp-primary rounded-lg">
+                <FileText className="w-4 h-4 text-fp-primary" />
               </span>
               <span>Issue Lorry Hire Memo (Market Truck Contract)</span>
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">
               Calculate TDS deductions, fuel advances, and track balance payable to vendor/broker.
             </p>
           </div>
-          <button onClick={onClose} className="text-[#94A3B8] hover:text-[#111827] dark:hover:text-slate-200 p-1.5 rounded-lg hover:bg-[#F7F8F8] dark:hover:bg-slate-800 transition cursor-pointer">
+          <button onClick={onClose} className="text-fp-text-muted hover:text-fp-text-primary dark:hover:text-slate-200 p-1.5 rounded-lg hover:bg-fp-background dark:hover:bg-slate-800 transition cursor-pointer">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -186,13 +186,13 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
           {/* Vendor & Date */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Market Broker / Vendor *
               </label>
               <select
                 value={vendorId || ""}
                 onChange={handleVendorSelect}
-                className="w-full px-3 py-2 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-[#111827] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full px-3 py-2 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-fp-text-primary dark:text-white focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               >
                 <option value="">-- Direct Truck Owner / Ad-hoc --</option>
                 {vendors.map((v) => (
@@ -204,7 +204,7 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Agreement Date *
               </label>
               <input
@@ -212,7 +212,7 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
                 required
                 value={contractDate}
                 onChange={(e) => setContractDate(e.target.value)}
-                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-medium text-[#111827] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-medium text-fp-text-primary dark:text-white focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
           </div>
@@ -220,7 +220,7 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
           {/* Vehicle & Driver */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Hired Vehicle No *
               </label>
               <SearchableSelect<VehicleLookupItem>
@@ -239,7 +239,7 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Driver Name
               </label>
               <input
@@ -247,12 +247,12 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
                 placeholder="e.g. Balwinder Singh"
                 value={driverName}
                 onChange={(e) => setDriverName(e.target.value)}
-                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Driver Mobile
               </label>
               <input
@@ -262,7 +262,7 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
                 placeholder="9876543210"
                 value={driverMobile}
                 onChange={(e) => setDriverMobile(sanitizeMobile(e.target.value))}
-                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-mono font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-mono font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
           </div>
@@ -270,7 +270,7 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
           {/* Route */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Loading Station (From)
               </label>
               <SearchableSelect<LocationLookupItem>
@@ -285,7 +285,7 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Unloading Destination (To)
               </label>
               <SearchableSelect<LocationLookupItem>
@@ -301,14 +301,14 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
           </div>
 
           {/* Financial Breakdown & TDS Balancer */}
-          <div className="bg-[#F7F8F8] dark:bg-slate-800/60 p-4 rounded-xl border border-[#E5EAEB] dark:border-slate-700 space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-300">
+          <div className="bg-fp-background dark:bg-slate-800/60 p-4 rounded-xl border border-fp-border-light dark:border-slate-700 space-y-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-300">
               Lorry Freight & Settlement Balancer
             </span>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+                <label className="block text-[11px] font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
                   Total Lorry Hire Rate (₹) *
                 </label>
                 <input
@@ -319,12 +319,12 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
                   placeholder="0.00"
                   value={totalHireAmount === 0 ? "" : totalHireAmount}
                   onChange={(e) => setTotalHireAmount(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-mono font-black text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-mono font-black text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+                <label className="block text-[11px] font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
                   Advance Cash Paid (₹)
                 </label>
                 <input
@@ -334,12 +334,12 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
                   placeholder="0.00"
                   value={advanceCashPaid === 0 ? "" : advanceCashPaid}
                   onChange={(e) => setAdvanceCashPaid(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-mono font-bold text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-mono font-bold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+                <label className="block text-[11px] font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
                   Diesel / Fuel Advance (₹)
                 </label>
                 <input
@@ -349,28 +349,28 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
                   placeholder="0.00"
                   value={dieselAdvanceAmount === 0 ? "" : dieselAdvanceAmount}
                   onChange={(e) => setDieselAdvanceAmount(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-mono font-bold text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-mono font-bold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+                <label className="block text-[11px] font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
                   TDS Deduction Rate (%)
                 </label>
                 <select
                   value={tdsPercentage}
                   onChange={(e) => setTdsPercentage(Number(e.target.value))}
-                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-semibold text-[#111827] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-semibold text-fp-text-primary dark:text-white focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                 >
                   <option value={0}>0% (Exempt)</option>
                   <option value={1}>1% (Individual / Prop)</option>
                   <option value={2}>2% (Company)</option>
                 </select>
-                <span className="text-[10px] text-[#94A3B8]">TDS: ₹{tdsAmount.toFixed(2)}</span>
+                <span className="text-[10px] text-fp-text-muted">TDS: ₹{tdsAmount.toFixed(2)}</span>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-[#64748B] dark:text-slate-400 mb-1">
+                <label className="block text-[11px] font-semibold text-fp-text-secondary dark:text-slate-400 mb-1">
                   Other Deductions (₹)
                 </label>
                 <input
@@ -380,13 +380,13 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
                   placeholder="0.00"
                   value={otherDeductions === 0 ? "" : otherDeductions}
                   onChange={(e) => setOtherDeductions(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-mono font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-mono font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                 />
               </div>
 
-              <div className="bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-[#E5EAEB] dark:border-slate-700 flex flex-col justify-center">
-                <span className="text-[10px] font-bold uppercase text-[#94A3B8]">Net Balance Due</span>
-                <span className="text-sm font-mono font-black text-[#2F8E86]">
+              <div className="bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-fp-border-light dark:border-slate-700 flex flex-col justify-center">
+                <span className="text-[10px] font-bold uppercase text-fp-text-muted">Net Balance Due</span>
+                <span className="text-sm font-mono font-black text-fp-primary">
                   ₹{balancePayable.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                 </span>
               </div>
@@ -395,7 +395,7 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
 
           {/* Remarks */}
           <div>
-            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
               Hire Remarks / Terms
             </label>
             <textarea
@@ -403,12 +403,12 @@ export default function LorryHireModal({ isOpen, onClose, onSaved }: LorryHireMo
               placeholder="e.g. Balance payable upon submission of signed POD copy"
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
-              className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+              className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
             />
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-[#E5EAEB] dark:border-slate-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-fp-border-light dark:border-slate-800 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}

@@ -126,25 +126,25 @@ export function Dropdown({
         onKeyDown={onKeyDown}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={`w-full flex items-center justify-between gap-2 px-3 py-2 h-10 bg-white dark:bg-slate-900 border rounded-lg text-xs font-semibold text-left transition focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${
-          error ? "border-red-300" : "border-[#D9E2E3] dark:border-slate-700"
-        } ${open ? "ring-2 ring-[#2F8E86]/20 border-[#2F8E86]" : ""}`}
+        className={`w-full flex items-center justify-between gap-2 px-3 py-2 h-10 bg-white dark:bg-slate-900 border rounded-lg text-xs font-semibold text-left transition focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${
+          error ? "border-red-300" : "border-fp-border dark:border-slate-700"
+        } ${open ? "ring-2 ring-fp-primary/20 border-fp-primary" : ""}`}
       >
-        <span className={`truncate ${selected ? "text-[#111827] dark:text-white" : "text-[#94A3B8]"}`}>
+        <span className={`truncate ${selected ? "text-fp-text-primary dark:text-white" : "text-fp-text-muted"}`}>
           {selected ? selected.label : placeholder}
         </span>
-        <ChevronDown className={`w-4 h-4 shrink-0 text-[#94A3B8] transition-transform ${open ? "rotate-180" : ""}`} />
+        <ChevronDown className={`w-4 h-4 shrink-0 text-fp-text-muted transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
         <div
           role="listbox"
-          className="absolute z-50 mt-1.5 w-full bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-700 rounded-xl shadow-lg overflow-hidden animate-in fade-in zoom-in-95 duration-100"
+          className="absolute z-50 mt-1.5 w-full bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-700 rounded-xl shadow-lg overflow-hidden animate-in fade-in zoom-in-95 duration-100"
         >
           {showSearch && (
-            <div className="p-2 border-b border-[#F1F3F4] dark:border-slate-800">
+            <div className="p-2 border-b border-fp-surface-muted dark:border-slate-800">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-[#94A3B8]" />
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-fp-text-muted" />
                 <input
                   ref={searchRef}
                   type="text"
@@ -152,7 +152,7 @@ export function Dropdown({
                   onChange={(e) => { setQuery(e.target.value); setActiveIndex(0); }}
                   onKeyDown={onKeyDown}
                   placeholder="Search…"
-                  className="w-full pl-8 pr-2 py-1.5 bg-[#F7F8F8] dark:bg-slate-800 border border-[#E5EAEB] dark:border-slate-700 rounded-lg text-xs text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2F8E86]"
+                  className="w-full pl-8 pr-2 py-1.5 bg-fp-background dark:bg-slate-800 border border-fp-border-light dark:border-slate-700 rounded-lg text-xs text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:border-fp-primary"
                 />
               </div>
             </div>
@@ -160,7 +160,7 @@ export function Dropdown({
 
           <div className="max-h-60 overflow-y-auto py-1">
             {filtered.length === 0 ? (
-              <div className="px-3 py-6 text-center text-xs text-[#94A3B8]">{emptyText}</div>
+              <div className="px-3 py-6 text-center text-xs text-fp-text-muted">{emptyText}</div>
             ) : (
               filtered.map((opt, i) => {
                 const isSelected = String(opt.value) === String(value);
@@ -175,18 +175,18 @@ export function Dropdown({
                     onMouseEnter={() => setActiveIndex(i)}
                     onClick={() => commit(opt)}
                     className={`w-full text-left px-3 py-2 flex items-center justify-between gap-2 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
-                      isActive ? "bg-[#E7F1F2] dark:bg-slate-800" : ""
+                      isActive ? "bg-fp-primary-soft dark:bg-slate-800" : ""
                     }`}
                   >
                     <span className="min-w-0">
-                      <span className={`block text-xs font-semibold truncate ${isSelected ? "text-[#25776F]" : "text-[#111827] dark:text-slate-200"}`}>
+                      <span className={`block text-xs font-semibold truncate ${isSelected ? "text-fp-primary-dark" : "text-fp-text-primary dark:text-slate-200"}`}>
                         {opt.label}
                       </span>
                       {opt.sublabel && (
-                        <span className="block text-[10px] text-[#94A3B8] truncate">{opt.sublabel}</span>
+                        <span className="block text-[10px] text-fp-text-muted truncate">{opt.sublabel}</span>
                       )}
                     </span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-[#2F8E86] shrink-0" />}
+                    {isSelected && <Check className="w-3.5 h-3.5 text-fp-primary shrink-0" />}
                   </button>
                 );
               })

@@ -99,24 +99,24 @@ export default function CustomersPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header Banner */}
-      <div className="bg-white rounded-2xl p-6 border border-[#E5EAEB] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-fp-surface rounded-2xl p-6 border border-fp-border-light shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-bold text-[#111827] tracking-tight">
+            <h1 className="text-xl font-bold text-fp-text-primary tracking-tight">
               Party Master Directory
             </h1>
-            <span className="text-xs font-bold px-2.5 py-0.5 bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] rounded-full">
+            <span className="text-xs font-bold px-2.5 py-0.5 bg-fp-primary-soft text-fp-primary-dark border border-fp-border rounded-full">
               Consignors & Consignees
             </span>
           </div>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-fp-text-secondary mt-1">
             Maintain your master trading directory. Parties can act interchangeably as Sender or Receiver with auto-fill during booking.
           </p>
         </div>
 
         <button
           onClick={handleAddNew}
-          className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 shrink-0 cursor-pointer"
+          className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add Party</span>
@@ -125,39 +125,39 @@ export default function CustomersPage() {
 
       {/* KPI Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white rounded-xl p-4 border border-[#E5EAEB] shadow-xs flex items-center justify-between">
+        <div className="bg-fp-surface rounded-xl p-4 border border-fp-border-light shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-[#64748B]">Total Master Parties</p>
-            <p className="text-2xl font-bold text-[#111827] mt-1">{totalCount}</p>
+            <p className="text-xs font-semibold text-fp-text-secondary">Total Master Parties</p>
+            <p className="text-2xl font-bold text-fp-text-primary mt-1">{totalCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[#E7F1F2] text-[#2F8E86] flex items-center justify-center font-bold text-lg">
+          <div className="w-10 h-10 rounded-xl bg-fp-primary-soft text-fp-primary flex items-center justify-center font-bold text-lg">
             <Building2 className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-4 border border-[#E5EAEB] shadow-xs flex items-center justify-between">
+        <div className="bg-fp-surface rounded-xl p-4 border border-fp-border-light shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-[#64748B]">GST Registered Entities</p>
-            <p className="text-2xl font-bold text-[#2F9E8F] mt-1">{gstRegisteredCount}</p>
+            <p className="text-xs font-semibold text-fp-text-secondary">GST Registered Entities</p>
+            <p className="text-2xl font-bold text-fp-success mt-1">{gstRegisteredCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[#E8F6F4] text-[#2F9E8F] flex items-center justify-center font-bold text-lg">
+          <div className="w-10 h-10 rounded-xl bg-fp-primary-soft text-fp-success flex items-center justify-center font-bold text-lg">
             <Landmark className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-4 border border-[#E5EAEB] shadow-xs flex items-center justify-between">
+        <div className="bg-fp-surface rounded-xl p-4 border border-fp-border-light shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-[#64748B]">Dual-Role (Consignor & Consignee)</p>
-            <p className="text-2xl font-bold text-[#4A90E2] mt-1">{bothRoleCount}</p>
+            <p className="text-xs font-semibold text-fp-text-secondary">Dual-Role (Consignor & Consignee)</p>
+            <p className="text-2xl font-bold text-fp-info mt-1">{bothRoleCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#4A90E2] flex items-center justify-center font-bold text-lg">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-fp-info flex items-center justify-center font-bold text-lg">
             <RotateCcw className="w-5 h-5" />
           </div>
         </div>
       </div>
 
       {/* Search & Filter Toolbar */}
-      <div className="bg-white rounded-xl border border-[#E5EAEB] p-4 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-fp-surface rounded-xl border border-fp-border-light p-4 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Search Bar */}
         <form onSubmit={handleSearchSubmit} className="relative w-full md:w-96">
           <input
@@ -165,12 +165,12 @@ export default function CustomersPage() {
             placeholder="Search party name, GSTIN, mobile, city..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-20 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] placeholder:text-[#94A3B8] focus:border-[#2F8E86] focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+            className="w-full pl-9 pr-20 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary placeholder:text-fp-text-muted focus:border-fp-primary focus:outline-none focus:ring-1 focus:ring-fp-primary"
           />
-          <Search className="absolute left-3 top-2.5 text-[#94A3B8] w-4 h-4" />
+          <Search className="absolute left-3 top-2.5 text-fp-text-muted w-4 h-4" />
           <button
             type="submit"
-            className="absolute right-1.5 top-1 px-3 py-1 bg-[#F7F8F8] hover:bg-[#E7F1F2] border border-[#D9E2E3] text-[#25776F] font-bold rounded-md text-[11px] transition cursor-pointer"
+            className="absolute right-1.5 top-1 px-3 py-1 bg-fp-background hover:bg-fp-primary-soft border border-fp-border text-fp-primary-dark font-bold rounded-md text-[11px] transition cursor-pointer"
           >
             Search
           </button>
@@ -191,8 +191,8 @@ export default function CustomersPage() {
                 onClick={() => setPartyTypeFilter(tab.value)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   isSelected
-                    ? "bg-[#2F8E86] text-white shadow-xs"
-                    : "bg-[#F7F8F8] text-[#64748B] hover:bg-[#E7F1F2] hover:text-[#25776F] border border-[#E5EAEB]"
+                    ? "bg-fp-primary text-white shadow-xs"
+                    : "bg-fp-background text-fp-text-secondary hover:bg-fp-primary-soft hover:text-fp-primary-dark border border-fp-border-light"
                 }`}
               >
                 {tab.label}
@@ -204,31 +204,31 @@ export default function CustomersPage() {
 
       {/* Error Alert */}
       {error && (
-        <div className="p-4 bg-[#FDF2F2] border border-[#F8B4B4] rounded-xl text-[#D95C5C] text-xs font-semibold flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-[#D95C5C] shrink-0" />
+        <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 rounded-xl text-fp-error text-xs font-semibold flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-fp-error shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Directory Table */}
-      <div className="bg-white rounded-xl border border-[#E5EAEB] shadow-xs overflow-hidden">
+      <div className="bg-fp-surface rounded-xl border border-fp-border-light shadow-xs overflow-hidden">
         {loading ? (
           <div className="p-16 text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#2F8E86] mx-auto mb-3" />
-            <p className="text-xs text-[#64748B] font-medium">Loading party master directory...</p>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-fp-primary mx-auto mb-3" />
+            <p className="text-xs text-fp-text-secondary font-medium">Loading party master directory...</p>
           </div>
         ) : parties.length === 0 ? (
           <div className="p-16 text-center space-y-3">
             <div className="flex justify-center">
-              <Building2 className="w-12 h-12 text-[#94A3B8]" />
+              <Building2 className="w-12 h-12 text-fp-text-muted" />
             </div>
-            <p className="text-sm font-bold text-[#111827]">No Master Parties Found</p>
-            <p className="text-xs text-[#64748B] max-w-sm mx-auto">
+            <p className="text-sm font-bold text-fp-text-primary">No Master Parties Found</p>
+            <p className="text-xs text-fp-text-secondary max-w-sm mx-auto">
               Add your first customer, shipper, or receiver entity to enable instant autocomplete during consignment booking.
             </p>
             <button
               onClick={handleAddNew}
-              className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-lg text-xs shadow-xs transition cursor-pointer flex items-center gap-1.5 mx-auto"
+              className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-lg text-xs shadow-xs transition cursor-pointer flex items-center gap-1.5 mx-auto"
             >
               <Plus className="w-4 h-4" />
               <span>Add Party</span>
@@ -238,7 +238,7 @@ export default function CustomersPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F7F8F8] border-b border-[#E5EAEB] text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
+                <tr className="bg-fp-background border-b border-fp-border-light text-[11px] font-bold text-fp-text-secondary uppercase tracking-wider">
                   <th className="py-3 px-4">Entity / Party Name</th>
                   <th className="py-3 px-4">Role Type</th>
                   <th className="py-3 px-4">GSTIN & PAN</th>
@@ -248,22 +248,22 @@ export default function CustomersPage() {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5EAEB] text-xs">
+              <tbody className="divide-y divide-fp-border-light text-xs">
                 {paginatedParties.map((party) => {
                   const roleBadge =
                     party.partyType === PartyType.Both
-                      ? { text: "Consignor & Consignee", color: "bg-[#EFF6FF] text-[#4A90E2] border-[#BFDBFE]" }
+                      ? { text: "Consignor & Consignee", color: "bg-blue-50 dark:bg-blue-950/30 text-fp-info border-blue-200 dark:border-blue-800/40" }
                       : party.partyType === PartyType.Consignor
-                      ? { text: "Consignor Only", color: "bg-[#E7F1F2] text-[#25776F] border-[#D9E2E3]" }
-                      : { text: "Consignee Only", color: "bg-[#E8F6F4] text-[#2F9E8F] border-[#C2E9E3]" };
+                      ? { text: "Consignor Only", color: "bg-fp-primary-soft text-fp-primary-dark border-fp-border" }
+                      : { text: "Consignee Only", color: "bg-fp-primary-soft text-fp-success border-fp-primary-border" };
 
                   return (
-                    <tr key={party.id} className="hover:bg-[#F5FAFA] transition">
+                    <tr key={party.id} className="hover:bg-fp-primary-wash transition">
                       {/* Name & Code */}
                       <td className="py-3.5 px-4">
-                        <div className="font-bold text-[#111827]">{party.name}</div>
+                        <div className="font-bold text-fp-text-primary">{party.name}</div>
                         {party.code && (
-                          <div className="text-[10px] font-mono text-[#94A3B8]">Code: {party.code}</div>
+                          <div className="text-[10px] font-mono text-fp-text-muted">Code: {party.code}</div>
                         )}
                       </td>
 
@@ -277,34 +277,34 @@ export default function CustomersPage() {
                       {/* GSTIN & PAN */}
                       <td className="py-3.5 px-4 font-mono text-[11px]">
                         {party.gstNo ? (
-                          <div className="font-bold text-[#111827]">{party.gstNo}</div>
+                          <div className="font-bold text-fp-text-primary">{party.gstNo}</div>
                         ) : (
-                          <div className="text-[#94A3B8] italic">Unregistered</div>
+                          <div className="text-fp-text-muted italic">Unregistered</div>
                         )}
                         {party.panNo && (
-                          <div className="text-[10px] text-[#64748B]">PAN: {party.panNo}</div>
+                          <div className="text-[10px] text-fp-text-secondary">PAN: {party.panNo}</div>
                         )}
                       </td>
 
                       {/* Location */}
                       <td className="py-3.5 px-4">
-                        <div className="font-medium text-[#111827]">
+                        <div className="font-medium text-fp-text-primary">
                           {[party.city, party.state].filter(Boolean).join(", ") || "—"}
                         </div>
                         {party.address && (
-                          <div className="text-[10px] text-[#64748B] truncate max-w-xs">{party.address}</div>
+                          <div className="text-[10px] text-fp-text-secondary truncate max-w-xs">{party.address}</div>
                         )}
                       </td>
 
                       {/* Contact */}
                       <td className="py-3.5 px-4">
-                        <div className="font-semibold text-[#111827]">{party.contactPerson || "—"}</div>
-                        <div className="text-[11px] text-[#64748B] font-mono">{party.mobile || party.phone || ""}</div>
+                        <div className="font-semibold text-fp-text-primary">{party.contactPerson || "—"}</div>
+                        <div className="text-[11px] text-fp-text-secondary font-mono">{party.mobile || party.phone || ""}</div>
                       </td>
 
                       {/* Payment Terms */}
                       <td className="py-3.5 px-4">
-                        <span className="text-[11px] font-semibold text-[#25776F] bg-[#E7F1F2] px-2 py-0.5 rounded border border-[#D9E2E3]">
+                        <span className="text-[11px] font-semibold text-fp-primary-dark bg-fp-primary-soft px-2 py-0.5 rounded border border-fp-border">
                           {party.defaultPaymentTerm === PaymentTerm.ToPay
                             ? "To Pay"
                             : party.defaultPaymentTerm === PaymentTerm.Paid
@@ -318,13 +318,13 @@ export default function CustomersPage() {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => handleEdit(party)}
-                            className="px-2.5 py-1 bg-white hover:bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] font-bold rounded-lg text-xs transition cursor-pointer"
+                            className="px-2.5 py-1 bg-fp-surface hover:bg-fp-primary-soft text-fp-primary-dark border border-fp-border font-bold rounded-lg text-xs transition cursor-pointer"
                           >
                             Edit
                           </button>
                           <button
                             onClick={() => handleDelete(party)}
-                            className="p-1.5 text-[#94A3B8] hover:text-[#D95C5C] rounded-lg transition cursor-pointer"
+                            className="p-1.5 text-fp-text-muted hover:text-fp-error rounded-lg transition cursor-pointer"
                             title="Delete Party"
                           >
                             <Trash2 className="w-4 h-4" />

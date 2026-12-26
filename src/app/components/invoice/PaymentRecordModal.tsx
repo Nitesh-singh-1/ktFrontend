@@ -80,20 +80,20 @@ export default function PaymentRecordModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-[#E5EAEB] w-full max-w-lg overflow-hidden my-6 animate-in fade-in zoom-in duration-200">
+      <div className="bg-fp-surface rounded-2xl shadow-2xl border border-fp-border-light w-full max-w-lg overflow-hidden my-6 animate-in fade-in zoom-in duration-200">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#E5EAEB] flex items-center justify-between bg-[#F7F8F8]">
+        <div className="px-6 py-4 border-b border-fp-border-light flex items-center justify-between bg-fp-background">
           <div>
-            <h2 className="text-base font-bold text-[#111827] flex items-center gap-2">
-              <CreditCard className="w-5 h-5 text-[#2F8E86]" /> Record Payment Receipt
+            <h2 className="text-base font-bold text-fp-text-primary flex items-center gap-2">
+              <CreditCard className="w-5 h-5 text-fp-primary" /> Record Payment Receipt
             </h2>
-            <p className="text-xs text-[#64748B]">
-              Invoice <span className="font-mono font-bold text-[#2F8E86]">{invoice.invoiceNo}</span> • {invoice.partyName}
+            <p className="text-xs text-fp-text-secondary">
+              Invoice <span className="font-mono font-bold text-fp-primary">{invoice.invoiceNo}</span> • {invoice.partyName}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="text-[#94A3B8] hover:text-[#111827] p-1.5 rounded-lg transition cursor-pointer"
+            className="text-fp-text-muted hover:text-fp-text-primary p-1.5 rounded-lg transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -102,30 +102,30 @@ export default function PaymentRecordModal({
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-[#D95C5C] text-xs font-semibold">
+            <div className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 rounded-lg text-fp-error text-xs font-semibold">
               {error}
             </div>
           )}
 
           {/* Invoice Balances Banner */}
-          <div className="bg-[#F7F8F8] p-3.5 rounded-xl border border-[#E5EAEB] grid grid-cols-3 gap-2 text-center text-xs">
+          <div className="bg-fp-background p-3.5 rounded-xl border border-fp-border-light grid grid-cols-3 gap-2 text-center text-xs">
             <div>
-              <p className="text-[#64748B] text-[10px] font-bold">Total Invoiced</p>
-              <p className="font-mono font-bold text-[#111827] mt-0.5">₹{invoice.grandTotal}</p>
+              <p className="text-fp-text-secondary text-[10px] font-bold">Total Invoiced</p>
+              <p className="font-mono font-bold text-fp-text-primary mt-0.5">₹{invoice.grandTotal}</p>
             </div>
             <div>
-              <p className="text-[#64748B] text-[10px] font-bold">Already Paid</p>
-              <p className="font-mono font-bold text-[#2F9E8F] mt-0.5">₹{invoice.paidAmount}</p>
+              <p className="text-fp-text-secondary text-[10px] font-bold">Already Paid</p>
+              <p className="font-mono font-bold text-fp-success mt-0.5">₹{invoice.paidAmount}</p>
             </div>
             <div>
-              <p className="text-[#64748B] text-[10px] font-bold">Outstanding</p>
-              <p className="font-mono font-bold text-[#4A90E2] mt-0.5">₹{invoice.balanceAmount}</p>
+              <p className="text-fp-text-secondary text-[10px] font-bold">Outstanding</p>
+              <p className="font-mono font-bold text-fp-info mt-0.5">₹{invoice.balanceAmount}</p>
             </div>
           </div>
 
           {/* Payment Amount */}
           <div>
-            <label className="block text-xs font-bold text-[#64748B] mb-1">
+            <label className="block text-xs font-bold text-fp-text-secondary mb-1">
               Received Payment Amount (₹) *
             </label>
             <input
@@ -136,14 +136,14 @@ export default function PaymentRecordModal({
               required
               value={amount === 0 ? "" : amount}
               onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
-              className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-sm font-mono font-bold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+              className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-sm font-mono font-bold text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
             />
           </div>
 
           {/* Date & Mode */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#64748B] mb-1">
+              <label className="block text-xs font-bold text-fp-text-secondary mb-1">
                 Receipt Date *
               </label>
               <input
@@ -151,18 +151,18 @@ export default function PaymentRecordModal({
                 required
                 value={paymentDate}
                 onChange={(e) => setPaymentDate(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#64748B] mb-1">
+              <label className="block text-xs font-bold text-fp-text-secondary mb-1">
                 Payment Mode
               </label>
               <select
                 value={paymentMode}
                 onChange={(e) => setPaymentMode(e.target.value)}
-                className="w-full px-3 py-2 border border-[#D9E2E3] rounded-lg text-xs font-semibold bg-white text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full px-3 py-2 border border-fp-border rounded-lg text-xs font-semibold bg-fp-surface text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               >
                 <option value="Bank Transfer / NEFT">Bank Transfer / NEFT</option>
                 <option value="UPI / Online">UPI / Online</option>
@@ -175,7 +175,7 @@ export default function PaymentRecordModal({
 
           {/* Reference / UTR */}
           <div>
-            <label className="block text-xs font-bold text-[#64748B] mb-1">
+            <label className="block text-xs font-bold text-fp-text-secondary mb-1">
               Transaction Ref / UTR / Cheque No
             </label>
             <input
@@ -183,13 +183,13 @@ export default function PaymentRecordModal({
               placeholder="e.g. UTR1948205820"
               value={referenceNo}
               onChange={(e) => setReferenceNo(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-mono font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+              className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-mono font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
             />
           </div>
 
           {/* Notes */}
           <div>
-            <label className="block text-xs font-bold text-[#64748B] mb-1">
+            <label className="block text-xs font-bold text-fp-text-secondary mb-1">
               Notes / Receipt Remarks
             </label>
             <textarea
@@ -197,23 +197,23 @@ export default function PaymentRecordModal({
               placeholder="e.g. Received full settlement against bill"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+              className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
             />
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-[#E5EAEB] flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-fp-border-light flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-white border border-[#D9E2E3] hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-lg text-xs transition cursor-pointer"
+              className="px-4 py-2 bg-fp-surface border border-fp-border hover:bg-fp-primary-soft text-fp-primary-dark font-bold rounded-lg text-xs transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-lg text-xs shadow-xs transition flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="px-6 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-lg text-xs shadow-xs transition flex items-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {loading ? "Saving..." : "Save"}
             </button>

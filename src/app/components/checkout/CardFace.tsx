@@ -45,7 +45,7 @@ export default function CardFace({ number, holder, expiry, showBack, cvv, reveal
         }`}
       >
         {/* ── Front ───────────────────────────────────────────────────────── */}
-        <div className="absolute inset-0 [backface-visibility:hidden] rounded-2xl p-5 flex flex-col justify-between bg-gradient-to-br from-[#2F8E86] via-[#25776F] to-[#13453f] text-white shadow-lg overflow-hidden">
+        <div className="absolute inset-0 [backface-visibility:hidden] rounded-2xl p-5 flex flex-col justify-between bg-gradient-to-br from-fp-primary via-fp-primary-dark to-fp-primary-active text-white shadow-lg overflow-hidden">
           {/* Soft sheen, so the face doesn't read as a flat teal rectangle */}
           <div
             aria-hidden
@@ -81,7 +81,7 @@ export default function CardFace({ number, holder, expiry, showBack, cvv, reveal
         </div>
 
         {/* ── Back ────────────────────────────────────────────────────────── */}
-        <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl flex flex-col bg-gradient-to-br from-[#25776F] to-[#13453f] text-white shadow-lg overflow-hidden">
+        <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl flex flex-col bg-gradient-to-br from-fp-primary-dark to-fp-primary-active text-white shadow-lg overflow-hidden">
           <div className="h-9 bg-slate-900/80 mt-5" />
           <div className="px-5 mt-4 flex items-center gap-3">
             <div className="flex-1 h-8 rounded bg-white/90" />

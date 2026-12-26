@@ -79,20 +79,20 @@ export default function PrintOptionsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-[#D9E2E3] dark:border-slate-800 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-        <div className="px-6 py-4 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-fp-border dark:border-slate-800 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="px-6 py-4 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
           <div>
-            <h2 className="text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="p-1.5 bg-[#E7F1F2] text-[#2F8E86] rounded-lg">
-                <Printer className="w-4 h-4 text-[#2F8E86]" />
+            <h2 className="text-base font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="p-1.5 bg-fp-primary-soft text-fp-primary rounded-lg">
+                <Printer className="w-4 h-4 text-fp-primary" />
               </span>
               <span>{title}</span>
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">{subtitle}</p>
+            <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">{subtitle}</p>
           </div>
           <button
             onClick={onClose}
-            className="text-[#94A3B8] hover:text-[#111827] dark:hover:text-white p-1.5 rounded-lg hover:bg-[#F7F8F8] dark:hover:bg-slate-800 transition cursor-pointer"
+            className="text-fp-text-muted hover:text-fp-text-primary dark:hover:text-white p-1.5 rounded-lg hover:bg-fp-background dark:hover:bg-slate-800 transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -102,14 +102,14 @@ export default function PrintOptionsModal({
           {/* Copies */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-300 flex items-center gap-1.5">
-                <FileText className="w-3.5 h-3.5 text-[#2F8E86]" /> Copies to Print
+              <label className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-300 flex items-center gap-1.5">
+                <FileText className="w-3.5 h-3.5 text-fp-primary" /> Copies to Print
               </label>
               <div className="flex items-center gap-1.5 text-[11px]">
                 <button
                   type="button"
                   onClick={() => setOnlyCopy("consignee")}
-                  className="px-2 py-0.5 rounded-md bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-teal-300 hover:bg-[#d5e7e8] font-semibold transition cursor-pointer"
+                  className="px-2 py-0.5 rounded-md bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-teal-300 hover:bg-fp-primary-border font-semibold transition cursor-pointer"
                 >
                   Customer (Consignee)
                 </button>
@@ -137,15 +137,15 @@ export default function PrintOptionsModal({
                     key={kind}
                     className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition ${
                       checked
-                        ? "bg-[#E7F1F2] border-[#2F8E86] text-[#25776F]"
-                        : "bg-white dark:bg-slate-800 border-[#D9E2E3] dark:border-slate-700 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8]"
+                        ? "bg-fp-primary-soft border-fp-primary text-fp-primary-dark"
+                        : "bg-white dark:bg-slate-800 border-fp-border dark:border-slate-700 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background"
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggle(kind)}
-                      className="w-4 h-4 rounded text-[#2F8E86] focus:ring-[#2F8E86] border-slate-300"
+                      className="w-4 h-4 rounded text-fp-primary focus:ring-fp-primary border-slate-300"
                     />
                     <span className="text-xs font-semibold">{copyLabel(kind)}</span>
                   </label>
@@ -153,7 +153,7 @@ export default function PrintOptionsModal({
               })}
             </div>
             {selectedKinds.length === 0 && (
-              <p className="text-[11px] text-[#D95C5C] mt-1.5 font-semibold">
+              <p className="text-[11px] text-fp-error mt-1.5 font-semibold">
                 Select at least one copy to print.
               </p>
             )}
@@ -161,8 +161,8 @@ export default function PrintOptionsModal({
 
           {/* Layout */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-300 mb-2 flex items-center gap-1.5">
-              <Layout className="w-3.5 h-3.5 text-[#2F8E86]" /> Layout
+            <label className="block text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-300 mb-2 flex items-center gap-1.5">
+              <Layout className="w-3.5 h-3.5 text-fp-primary" /> Layout
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -170,15 +170,15 @@ export default function PrintOptionsModal({
                 onClick={() => setLayout("3-up")}
                 className={`p-2.5 rounded-xl border text-xs font-semibold text-left transition cursor-pointer ${
                   layout === "3-up"
-                    ? "bg-[#E7F1F2] border-[#2F8E86] text-[#25776F]"
-                    : "bg-white dark:bg-slate-800 border-[#D9E2E3] dark:border-slate-700 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8]"
+                    ? "bg-fp-primary-soft border-fp-primary text-fp-primary-dark"
+                    : "bg-white dark:bg-slate-800 border-fp-border dark:border-slate-700 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span>Stacked on one page</span>
-                  {layout === "3-up" && <Check className="w-3.5 h-3.5 text-[#2F8E86]" />}
+                  {layout === "3-up" && <Check className="w-3.5 h-3.5 text-fp-primary" />}
                 </div>
-                <div className="text-[10px] font-normal text-[#94A3B8] mt-0.5">
+                <div className="text-[10px] font-normal text-fp-text-muted mt-0.5">
                   All copies fit on a single sheet (recommended for 2–3 copies).
                 </div>
               </button>
@@ -187,15 +187,15 @@ export default function PrintOptionsModal({
                 onClick={() => setLayout("one-per-page")}
                 className={`p-2.5 rounded-xl border text-xs font-semibold text-left transition cursor-pointer ${
                   layout === "one-per-page"
-                    ? "bg-[#E7F1F2] border-[#2F8E86] text-[#25776F]"
-                    : "bg-white dark:bg-slate-800 border-[#D9E2E3] dark:border-slate-700 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8]"
+                    ? "bg-fp-primary-soft border-fp-primary text-fp-primary-dark"
+                    : "bg-white dark:bg-slate-800 border-fp-border dark:border-slate-700 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span>One copy per page</span>
-                  {layout === "one-per-page" && <Check className="w-3.5 h-3.5 text-[#2F8E86]" />}
+                  {layout === "one-per-page" && <Check className="w-3.5 h-3.5 text-fp-primary" />}
                 </div>
-                <div className="text-[10px] font-normal text-[#94A3B8] mt-0.5">
+                <div className="text-[10px] font-normal text-fp-text-muted mt-0.5">
                   Full-size layout on a separate sheet for each copy.
                 </div>
               </button>
@@ -204,7 +204,7 @@ export default function PrintOptionsModal({
 
           {/* Paper */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-300 mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-300 mb-2">
               Paper Size
             </label>
             <div className="flex gap-2">
@@ -215,8 +215,8 @@ export default function PrintOptionsModal({
                   onClick={() => setPaper(size)}
                   className={`px-4 py-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
                     paper === size
-                      ? "bg-[#2F8E86] border-[#2F8E86] text-white"
-                      : "bg-white dark:bg-slate-800 border-[#D9E2E3] dark:border-slate-700 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8]"
+                      ? "bg-fp-primary border-fp-primary text-white"
+                      : "bg-white dark:bg-slate-800 border-fp-border dark:border-slate-700 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background"
                   }`}
                 >
                   {size}
@@ -226,13 +226,13 @@ export default function PrintOptionsModal({
           </div>
 
           {/* Remember + Actions */}
-          <div className="pt-4 border-t border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between">
-            <label className="flex items-center gap-2 text-xs font-semibold text-[#64748B] dark:text-slate-300 cursor-pointer">
+          <div className="pt-4 border-t border-fp-border-light dark:border-slate-800 flex items-center justify-between">
+            <label className="flex items-center gap-2 text-xs font-semibold text-fp-text-secondary dark:text-slate-300 cursor-pointer">
               <input
                 type="checkbox"
                 checked={rememberChoice}
                 onChange={(e) => setRememberChoice(e.target.checked)}
-                className="rounded text-[#2F8E86] focus:ring-[#2F8E86]"
+                className="rounded text-fp-primary focus:ring-fp-primary"
               />
               <span>Remember for next time</span>
             </label>

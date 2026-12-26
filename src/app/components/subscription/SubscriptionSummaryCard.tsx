@@ -11,12 +11,12 @@ function statusDot(status: string): { label: string; cls: string; dot: string } 
   const s = (status || "").toLowerCase();
   // A trial is live but unpaid, so it reads as amber rather than as a healthy paid plan.
   if (s === "trial" || s === "trialing")
-    return { label: "Free trial", cls: "text-[#B45309] dark:text-amber-400", dot: "bg-[#F4A261]" };
+    return { label: "Free trial", cls: "text-amber-700 dark:text-amber-400", dot: "bg-fp-accent" };
   if (s === "active")
-    return { label: status, cls: "text-[#25776F] dark:text-teal-400", dot: "bg-[#2F8E86]" };
+    return { label: status, cls: "text-fp-primary-dark dark:text-teal-400", dot: "bg-fp-primary" };
   if (s === "expired" || s === "suspended")
-    return { label: status, cls: "text-[#D95C5C]", dot: "bg-[#D95C5C]" };
-  return { label: status || "None", cls: "text-[#94A3B8] dark:text-slate-400", dot: "bg-[#94A3B8]" };
+    return { label: status, cls: "text-fp-error", dot: "bg-fp-error" };
+  return { label: status || "None", cls: "text-fp-text-muted dark:text-slate-400", dot: "bg-fp-text-muted" };
 }
 
 function daysLeft(expiresAt: string | null): number | null {
@@ -34,19 +34,19 @@ export function SubscriptionSummaryCard({ sub }: { sub: SubscriptionStatus | nul
   const expired = left !== null && left < 0;
 
   return (
-    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-xl bg-[#2F8E86] flex items-center justify-center shadow-xs text-white shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-fp-primary flex items-center justify-center shadow-xs text-white shrink-0">
             <Crown className="w-6 h-6" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-bold text-[#111827] dark:text-white tracking-tight truncate">
+              <h2 className="text-lg sm:text-xl font-bold text-fp-text-primary dark:text-white tracking-tight truncate">
                 {sub?.planName || "No active plan"}
               </h2>
               {sub?.planTier && (
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] rounded-md dark:bg-slate-800 dark:text-teal-300 dark:border-slate-700">
+                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-fp-primary-soft text-fp-primary-dark border border-fp-border rounded-md dark:bg-slate-800 dark:text-teal-300 dark:border-slate-700">
                   {sub.planTier}
                 </span>
               )}
@@ -59,27 +59,27 @@ export function SubscriptionSummaryCard({ sub }: { sub: SubscriptionStatus | nul
         </div>
 
         <div className="text-left sm:text-right shrink-0">
-          <div className="text-2xl font-bold text-[#111827] dark:text-white">
+          <div className="text-2xl font-bold text-fp-text-primary dark:text-white">
             {sub && sub.monthlyPrice > 0 ? formatCurrency(sub.monthlyPrice) : "—"}
           </div>
-          <div className="text-[11px] text-[#64748B] dark:text-slate-400">per month</div>
+          <div className="text-[11px] text-fp-text-secondary dark:text-slate-400">per month</div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-5 border-t border-[#E5EAEB] dark:border-slate-800">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-5 border-t border-fp-border-light dark:border-slate-800">
         <div className="flex items-start gap-2.5">
-          <CalendarClock className="w-4 h-4 text-[#2F8E86] mt-0.5 shrink-0" />
+          <CalendarClock className="w-4 h-4 text-fp-primary mt-0.5 shrink-0" />
           <div>
-            <div className="text-[11px] uppercase font-bold text-[#64748B] dark:text-slate-400 tracking-wide">
+            <div className="text-[11px] uppercase font-bold text-fp-text-secondary dark:text-slate-400 tracking-wide">
               {expired ? "Expired on" : "Renews / expires"}
             </div>
-            <div className="text-sm font-semibold text-[#111827] dark:text-white">
+            <div className="text-sm font-semibold text-fp-text-primary dark:text-white">
               {sub?.expiresAt ? formatDate(sub.expiresAt) : "—"}
             </div>
             {left !== null && (
               <div
                 className={`text-[11px] font-medium mt-0.5 ${
-                  expired ? "text-[#D95C5C]" : expiringSoon ? "text-[#B45309]" : "text-[#64748B] dark:text-slate-400"
+                  expired ? "text-fp-error" : expiringSoon ? "text-amber-700" : "text-fp-text-secondary dark:text-slate-400"
                 }`}
               >
                 {expired ? `${Math.abs(left)} day(s) ago` : `${left} day(s) left`}
@@ -89,24 +89,24 @@ export function SubscriptionSummaryCard({ sub }: { sub: SubscriptionStatus | nul
         </div>
 
         <div className="flex items-start gap-2.5">
-          <CreditCard className="w-4 h-4 text-[#2F8E86] mt-0.5 shrink-0" />
+          <CreditCard className="w-4 h-4 text-fp-primary mt-0.5 shrink-0" />
           <div>
-            <div className="text-[11px] uppercase font-bold text-[#64748B] dark:text-slate-400 tracking-wide">
+            <div className="text-[11px] uppercase font-bold text-fp-text-secondary dark:text-slate-400 tracking-wide">
               Last payment
             </div>
-            <div className="text-sm font-semibold text-[#111827] dark:text-white">
+            <div className="text-sm font-semibold text-fp-text-primary dark:text-white">
               {sub?.lastPaymentAt ? formatDate(sub.lastPaymentAt) : "No payments yet"}
             </div>
           </div>
         </div>
 
         <div className="flex items-start gap-2.5">
-          <RefreshCcw className="w-4 h-4 text-[#2F8E86] mt-0.5 shrink-0" />
+          <RefreshCcw className="w-4 h-4 text-fp-primary mt-0.5 shrink-0" />
           <div>
-            <div className="text-[11px] uppercase font-bold text-[#64748B] dark:text-slate-400 tracking-wide">
+            <div className="text-[11px] uppercase font-bold text-fp-text-secondary dark:text-slate-400 tracking-wide">
               Auto-renew
             </div>
-            <div className="text-sm font-semibold text-[#111827] dark:text-white">
+            <div className="text-sm font-semibold text-fp-text-primary dark:text-white">
               {sub?.isAutoRenew ? "On" : "Off — renew manually each cycle"}
             </div>
           </div>
@@ -114,7 +114,7 @@ export function SubscriptionSummaryCard({ sub }: { sub: SubscriptionStatus | nul
       </div>
 
       {(expiringSoon || expired) && (
-        <div className="mt-5 p-3 rounded-xl bg-[#FFF7ED] dark:bg-amber-950/30 border border-[#F4A261]/40 text-[#7C2D12] dark:text-amber-300 text-xs font-semibold flex items-center gap-2">
+        <div className="mt-5 p-3 rounded-xl bg-orange-50 dark:bg-amber-950/30 border border-fp-accent/40 text-orange-800 dark:text-amber-300 text-xs font-semibold flex items-center gap-2">
           <CalendarClock className="w-4 h-4 shrink-0" />
           <span>
             {expired

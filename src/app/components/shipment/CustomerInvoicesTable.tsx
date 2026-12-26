@@ -160,24 +160,24 @@ export default function CustomerInvoicesTable({
   );
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
+    <div className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5EAEB] dark:border-slate-800 pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-fp-border-light dark:border-slate-800 pb-3">
         <div>
-          <h3 className="text-base font-semibold text-[#111827] dark:text-slate-100 flex items-center gap-2">
-            <span className="p-1.5 bg-[#E7F1F2] text-[#2F8E86] rounded-lg text-sm">
+          <h3 className="text-base font-semibold text-fp-text-primary dark:text-slate-100 flex items-center gap-2">
+            <span className="p-1.5 bg-fp-primary-soft text-fp-primary rounded-lg text-sm">
               <Receipt className="w-4 h-4" />
             </span>
             Customer Invoices
           </h3>
-          <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">
             Record customer tax invoices, declared cargo value (₹), and e-way bills.
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="text-xs px-3 py-1.5 bg-[#F7F8F8] dark:bg-slate-800 rounded-lg border border-[#E5EAEB] dark:border-slate-700">
-            <span className="text-[#64748B] dark:text-slate-400 font-medium">Total Value: </span>
-            <span className="font-bold text-[#2F8E86] font-mono">
+          <div className="text-xs px-3 py-1.5 bg-fp-background dark:bg-slate-800 rounded-lg border border-fp-border-light dark:border-slate-700">
+            <span className="text-fp-text-secondary dark:text-slate-400 font-medium">Total Value: </span>
+            <span className="font-bold text-fp-primary font-mono">
               ₹{totalDeclaredValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
             </span>
           </div>
@@ -185,7 +185,7 @@ export default function CustomerInvoicesTable({
             <button
               type="button"
               onClick={handleAddRow}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#2F8E86] hover:bg-[#25776F] rounded-lg transition-colors shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-fp-primary hover:bg-fp-primary-dark rounded-lg transition-colors shadow-xs cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Another Bill</span>
@@ -198,7 +198,7 @@ export default function CustomerInvoicesTable({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-[#F7F8F8] dark:bg-slate-800/60 text-[#64748B] dark:text-slate-300 font-semibold border-y border-[#E5EAEB] dark:border-slate-700">
+            <tr className="bg-fp-background dark:bg-slate-800/60 text-fp-text-secondary dark:text-slate-300 font-semibold border-y border-fp-border-light dark:border-slate-700">
               <th className="py-2.5 px-2 w-8 text-center">#</th>
               <th className="py-2.5 px-3 min-w-[150px]">Invoice No *</th>
               <th className="py-2.5 px-2.5 min-w-[145px]">Invoice Date</th>
@@ -211,13 +211,13 @@ export default function CustomerInvoicesTable({
               {!disabled && <th className="py-2.5 px-2 w-10 text-center">Action</th>}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E5EAEB] dark:divide-slate-800">
+          <tbody className="divide-y divide-fp-border-light dark:divide-slate-800">
             {invoices.map((inv, idx) => (
               <tr
                 key={idx}
-                className="hover:bg-[#F5FAFA] dark:hover:bg-slate-800/30 transition-colors"
+                className="hover:bg-fp-primary-wash dark:hover:bg-slate-800/30 transition-colors"
               >
-                <td className="py-2.5 px-2 text-center text-[#64748B] font-bold">
+                <td className="py-2.5 px-2 text-center text-fp-text-secondary font-bold">
                   {idx + 1}
                 </td>
                 <td className="py-2 px-3">
@@ -230,7 +230,7 @@ export default function CustomerInvoicesTable({
                     onChange={(e) =>
                       handleFieldChange(idx, "customerInvoiceNo", e.target.value)
                     }
-                    className="w-full h-9 px-2.5 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-600 rounded-lg focus:ring-1 focus:ring-[#2F8E86] focus:border-[#2F8E86] font-semibold text-[#111827] dark:text-white placeholder:text-[#94A3B8]"
+                    className="w-full h-9 px-2.5 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-600 rounded-lg focus:ring-1 focus:ring-fp-primary focus:border-fp-primary font-semibold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted"
                   />
                 </td>
                 <td className="py-2 px-2.5 min-w-[145px]">
@@ -261,7 +261,7 @@ export default function CustomerInvoicesTable({
                         parseFloat(e.target.value) || 0
                       )
                     }
-                    className="w-full h-9 px-2.5 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-600 rounded-lg focus:ring-1 focus:ring-[#2F8E86] focus:border-[#2F8E86] font-bold font-mono text-[#111827] dark:text-white placeholder:text-[#94A3B8]"
+                    className="w-full h-9 px-2.5 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-600 rounded-lg focus:ring-1 focus:ring-fp-primary focus:border-fp-primary font-bold font-mono text-fp-text-primary dark:text-white placeholder:text-fp-text-muted"
                   />
                 </td>
                 <td className="py-2 px-3">
@@ -273,7 +273,7 @@ export default function CustomerInvoicesTable({
                     onChange={(e) =>
                       handleFieldChange(idx, "ewayBillNo", e.target.value)
                     }
-                    className="w-full h-9 px-2.5 text-xs font-mono bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-600 rounded-lg focus:ring-1 focus:ring-[#2F8E86] focus:border-[#2F8E86] font-semibold text-[#111827] dark:text-white placeholder:text-[#94A3B8]"
+                    className="w-full h-9 px-2.5 text-xs font-mono bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-600 rounded-lg focus:ring-1 focus:ring-fp-primary focus:border-fp-primary font-semibold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted"
                   />
                 </td>
                 <td className="py-2 px-2.5 min-w-[150px]">
@@ -304,7 +304,7 @@ export default function CustomerInvoicesTable({
                     onChange={(e) =>
                       handleFieldChange(idx, "privateMarka", e.target.value)
                     }
-                    className="w-full h-9 px-2.5 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-600 rounded-lg focus:ring-1 focus:ring-[#2F8E86] focus:border-[#2F8E86] font-semibold text-[#111827] dark:text-white placeholder:text-[#94A3B8]"
+                    className="w-full h-9 px-2.5 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-600 rounded-lg focus:ring-1 focus:ring-fp-primary focus:border-fp-primary font-semibold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted"
                   />
                 </td>
                 <td className="py-2 px-3">
@@ -316,7 +316,7 @@ export default function CustomerInvoicesTable({
                     onChange={(e) =>
                       handleFieldChange(idx, "commodityDescription", e.target.value)
                     }
-                    className="w-full h-9 px-2.5 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-600 rounded-lg focus:ring-1 focus:ring-[#2F8E86] focus:border-[#2F8E86] font-semibold text-[#111827] dark:text-white placeholder:text-[#94A3B8]"
+                    className="w-full h-9 px-2.5 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-600 rounded-lg focus:ring-1 focus:ring-fp-primary focus:border-fp-primary font-semibold text-fp-text-primary dark:text-white placeholder:text-fp-text-muted"
                   />
                 </td>
 
@@ -333,8 +333,8 @@ export default function CustomerInvoicesTable({
                   />
 
                   {uploadingRows.has(idx) ? (
-                    <span className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 text-xs text-[#64748B] dark:text-slate-400">
-                      <span className="w-3.5 h-3.5 rounded-full border-2 border-[#2F8E86] border-b-transparent animate-spin" />
+                    <span className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 text-xs text-fp-text-secondary dark:text-slate-400">
+                      <span className="w-3.5 h-3.5 rounded-full border-2 border-fp-primary border-b-transparent animate-spin" />
                       Uploading…
                     </span>
                   ) : inv.documentPath || inv.documentUrl ? (
@@ -342,7 +342,7 @@ export default function CustomerInvoicesTable({
                       <button
                         type="button"
                         onClick={() => openPreview(idx, inv)}
-                        className="group relative inline-flex items-center justify-center gap-1.5 h-9 px-2.5 bg-[#E7F1F2] dark:bg-slate-800 hover:bg-[#D9E2E3] dark:hover:bg-slate-700 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-[#25776F] dark:text-[#2F8E86] text-xs font-bold transition cursor-pointer shadow-2xs"
+                        className="group relative inline-flex items-center justify-center gap-1.5 h-9 px-2.5 bg-fp-primary-soft dark:bg-slate-800 hover:bg-fp-border dark:hover:bg-slate-700 border border-fp-border dark:border-slate-700 rounded-lg text-fp-primary-dark dark:text-fp-primary text-xs font-bold transition cursor-pointer shadow-2xs"
                         title="Click to view bill"
                       >
                         <FileText className="w-3.5 h-3.5" />
@@ -353,7 +353,7 @@ export default function CustomerInvoicesTable({
                         <button
                           type="button"
                           onClick={() => clearDoc(idx)}
-                          className="h-9 w-8 flex items-center justify-center rounded-lg text-[#94A3B8] hover:text-[#D95C5C] hover:bg-red-50 dark:hover:bg-red-950/30 transition cursor-pointer"
+                          className="h-9 w-8 flex items-center justify-center rounded-lg text-fp-text-muted hover:text-fp-error hover:bg-red-50 dark:bg-red-950/30 dark:hover:bg-red-950/30 transition cursor-pointer"
                           title="Remove photo"
                         >
                           <X className="w-3.5 h-3.5" />
@@ -365,9 +365,9 @@ export default function CustomerInvoicesTable({
                       <button
                         type="button"
                         onClick={() => fileInputRefs.current[idx]?.click()}
-                        className="inline-flex items-center justify-center gap-1.5 w-full h-9 px-2.5 bg-white dark:bg-slate-800 hover:bg-[#E7F1F2] dark:hover:bg-slate-700 hover:text-[#25776F] border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-[#64748B] dark:text-slate-300 text-xs font-semibold transition cursor-pointer shadow-2xs"
+                        className="inline-flex items-center justify-center gap-1.5 w-full h-9 px-2.5 bg-white dark:bg-slate-800 hover:bg-fp-primary-soft dark:hover:bg-slate-700 hover:text-fp-primary-dark border border-fp-border dark:border-slate-700 rounded-lg text-fp-text-secondary dark:text-slate-300 text-xs font-semibold transition cursor-pointer shadow-2xs"
                       >
-                        <Camera className="w-3.5 h-3.5 text-[#2F8E86]" />
+                        <Camera className="w-3.5 h-3.5 text-fp-primary" />
                         <span>Upload Photo</span>
                       </button>
                     )
@@ -380,7 +380,7 @@ export default function CustomerInvoicesTable({
                     <button
                       type="button"
                       onClick={() => handleRemoveRow(idx)}
-                      className="h-9 w-9 inline-flex items-center justify-center text-[#94A3B8] hover:text-[#D95C5C] transition-colors rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
+                      className="h-9 w-9 inline-flex items-center justify-center text-fp-text-muted hover:text-fp-error transition-colors rounded-lg hover:bg-red-50 dark:bg-red-950/30 dark:hover:bg-red-950/40 cursor-pointer"
                       title="Remove Bill"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -394,14 +394,14 @@ export default function CustomerInvoicesTable({
       </div>
 
       {invoices.length > 1 && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-[#64748B] dark:text-slate-400 bg-[#F7F8F8] dark:bg-slate-800/40 p-2.5 rounded-lg border border-[#E5EAEB] dark:border-slate-700">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-fp-text-secondary dark:text-slate-400 bg-fp-background dark:bg-slate-800/40 p-2.5 rounded-lg border border-fp-border-light dark:border-slate-700">
           <span className="flex items-center gap-1.5">
-            <Receipt className="w-3.5 h-3.5 text-[#2F8E86]" />
+            <Receipt className="w-3.5 h-3.5 text-fp-primary" />
             <span><strong>{invoices.length} Customer Commercial Bills</strong> recorded for this Bilty.</span>
           </span>
           <span>
             Total Declared Goods Value:{" "}
-            <strong className="font-mono text-[#2F8E86]">
+            <strong className="font-mono text-fp-primary">
               ₹{totalDeclaredValue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
             </strong>
           </span>

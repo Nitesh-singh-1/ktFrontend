@@ -191,18 +191,18 @@ export default function PodUploadModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-[#E5EAEB] w-full max-w-xl overflow-hidden my-6 animate-in fade-in zoom-in duration-200">
+      <div className="bg-fp-surface rounded-2xl shadow-2xl border border-fp-border-light w-full max-w-xl overflow-hidden my-6 animate-in fade-in zoom-in duration-200">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#E5EAEB] flex items-center justify-between bg-[#F7F8F8]">
+        <div className="px-6 py-4 border-b border-fp-border-light flex items-center justify-between bg-fp-background">
           <div>
-            <h2 className="text-base font-bold text-[#111827] flex items-center gap-2">
-              <FileCheck className="w-5 h-5 text-[#2F8E86]" /> Electronic Proof of Delivery (e-POD)
+            <h2 className="text-base font-bold text-fp-text-primary flex items-center gap-2">
+              <FileCheck className="w-5 h-5 text-fp-primary" /> Electronic Proof of Delivery (e-POD)
             </h2>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-fp-text-secondary">
               Record consignee delivery acknowledgement, recipient ID, and digital signature.
             </p>
           </div>
-          <button onClick={onClose} className="text-[#94A3B8] hover:text-[#111827] p-1.5 rounded-lg transition cursor-pointer">
+          <button onClick={onClose} className="text-fp-text-muted hover:text-fp-text-primary p-1.5 rounded-lg transition cursor-pointer">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -210,7 +210,7 @@ export default function PodUploadModal({
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
           {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-[#D95C5C] text-xs font-semibold">
+            <div className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 rounded-lg text-fp-error text-xs font-semibold">
               {error}
             </div>
           )}
@@ -218,7 +218,7 @@ export default function PodUploadModal({
           {/* Consignment Selector & Date */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-[#64748B] mb-1">
+              <label className="block text-xs font-bold text-fp-text-secondary mb-1">
                 Select Consignment (LR / GR) *
               </label>
               <Dropdown
@@ -235,7 +235,7 @@ export default function PodUploadModal({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#64748B] mb-1">
+              <label className="block text-xs font-bold text-fp-text-secondary mb-1">
                 Delivery Date *
               </label>
               <input
@@ -243,7 +243,7 @@ export default function PodUploadModal({
                 required
                 value={deliveryDate}
                 onChange={(e) => setDeliveryDate(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
           </div>
@@ -251,7 +251,7 @@ export default function PodUploadModal({
           {/* Receiver Info */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#64748B] mb-1">
+              <label className="block text-xs font-bold text-fp-text-secondary mb-1">
                 Receiver / Signatory Full Name *
               </label>
               <input
@@ -260,12 +260,12 @@ export default function PodUploadModal({
                 placeholder="e.g. Mukesh Kumar (Godown Mgr)"
                 value={receiverName}
                 onChange={(e) => setReceiverName(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-semibold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-semibold text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#64748B] mb-1">
+              <label className="block text-xs font-bold text-fp-text-secondary mb-1">
                 Receiver Mobile Number
               </label>
               <input
@@ -275,13 +275,13 @@ export default function PodUploadModal({
                 placeholder="9876543210"
                 value={receiverMobile}
                 onChange={(e) => setReceiverMobile(sanitizeMobile(e.target.value))}
-                className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-mono font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-mono font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#64748B] mb-1">
+            <label className="block text-xs font-bold text-fp-text-secondary mb-1">
               Receiver Aadhar / ID Proof No
             </label>
             <input
@@ -289,28 +289,28 @@ export default function PodUploadModal({
               placeholder="e.g. Aadhar ending in 4920 or Company Stamp ID"
               value={receiverAadharOrId}
               onChange={(e) => setReceiverAadharOrId(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-mono font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+              className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-mono font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
             />
           </div>
 
           {/* Digital Signature Pad */}
-          <div className="bg-[#F7F8F8] p-4 rounded-xl border border-[#E5EAEB] space-y-2">
+          <div className="bg-fp-background p-4 rounded-xl border border-fp-border-light space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
-                <PenTool className="w-4 h-4 text-[#2F8E86]" /> Digital Receiver Signature (Draw on screen)
+              <span className="text-xs font-bold text-fp-text-primary flex items-center gap-1.5">
+                <PenTool className="w-4 h-4 text-fp-primary" /> Digital Receiver Signature (Draw on screen)
               </span>
               {hasSignature && (
                 <button
                   type="button"
                   onClick={clearSignature}
-                  className="text-[11px] font-bold text-[#D95C5C] hover:underline cursor-pointer"
+                  className="text-[11px] font-bold text-fp-error hover:underline cursor-pointer"
                 >
                   Clear Signature
                 </button>
               )}
             </div>
 
-            <div className="border border-[#D9E2E3] rounded-xl overflow-hidden bg-white">
+            <div className="border border-fp-border rounded-xl overflow-hidden bg-fp-surface">
               <canvas
                 ref={canvasRef}
                 width={500}
@@ -325,53 +325,53 @@ export default function PodUploadModal({
                 className="w-full touch-none cursor-crosshair"
               />
             </div>
-            <p className="text-[10px] text-[#94A3B8]">Sign with finger or stylus</p>
+            <p className="text-[10px] text-fp-text-muted">Sign with finger or stylus</p>
           </div>
 
           {/* Physical POD document upload */}
           <div>
-            <label className="block text-xs font-bold text-[#64748B] mb-1">
+            <label className="block text-xs font-bold text-fp-text-secondary mb-1">
               Scanned POD / Delivery Receipt (photo or PDF)
             </label>
             {docUploading ? (
-              <div className="flex items-center justify-center gap-2 p-3 border border-dashed border-[#D9E2E3] rounded-lg text-xs font-semibold text-[#64748B]">
-                <span className="w-4 h-4 rounded-full border-2 border-[#2F8E86] border-b-transparent animate-spin" />
+              <div className="flex items-center justify-center gap-2 p-3 border border-dashed border-fp-border rounded-lg text-xs font-semibold text-fp-text-secondary">
+                <span className="w-4 h-4 rounded-full border-2 border-fp-primary border-b-transparent animate-spin" />
                 Uploading…
               </div>
             ) : documentUrl ? (
-              <div className="flex items-center justify-between gap-3 p-3 bg-[#F7F8F8] border border-[#D9E2E3] rounded-lg">
+              <div className="flex items-center justify-between gap-3 p-3 bg-fp-background border border-fp-border rounded-lg">
                 <div className="flex items-center gap-2 min-w-0">
-                  <FileText className="w-4 h-4 text-[#2F8E86] shrink-0" />
-                  <span className="text-xs font-semibold text-[#111827] truncate">{documentName || "POD document attached"}</span>
+                  <FileText className="w-4 h-4 text-fp-primary shrink-0" />
+                  <span className="text-xs font-semibold text-fp-text-primary truncate">{documentName || "POD document attached"}</span>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {docPreview && (
-                    <img src={docPreview} alt="POD" className="h-8 w-8 object-cover rounded border border-[#D9E2E3]" />
+                    <img src={docPreview} alt="POD" className="h-8 w-8 object-cover rounded border border-fp-border" />
                   )}
                   <button
                     type="button"
                     onClick={() => { setDocumentUrl(""); setDocumentPath(""); setDocumentName(""); setDocPreview(null); }}
-                    className="text-[11px] font-bold text-[#D95C5C] hover:underline cursor-pointer"
+                    className="text-[11px] font-bold text-fp-error hover:underline cursor-pointer"
                   >
                     Remove
                   </button>
                 </div>
               </div>
             ) : (
-              <label className="flex items-center justify-center gap-2 p-3 border border-dashed border-[#D9E2E3] rounded-lg text-xs font-semibold text-[#64748B] hover:bg-[#E7F1F2] hover:text-[#25776F] hover:border-[#2F8E86] transition cursor-pointer">
+              <label className="flex items-center justify-center gap-2 p-3 border border-dashed border-fp-border rounded-lg text-xs font-semibold text-fp-text-secondary hover:bg-fp-primary-soft hover:text-fp-primary-dark hover:border-fp-primary transition cursor-pointer">
                 <Upload className="w-4 h-4" />
                 <span>Upload signed delivery receipt (max 4 MB)</span>
                 <input type="file" accept="image/*,application/pdf" onChange={handleDocumentUpload} className="hidden" />
               </label>
             )}
-            <p className="text-[10px] text-[#94A3B8] mt-1">
+            <p className="text-[10px] text-fp-text-muted mt-1">
               The physical POD signed by the receiver — typically photographed and uploaded by the driver.
             </p>
           </div>
 
           {/* Remarks */}
           <div>
-            <label className="block text-xs font-bold text-[#64748B] mb-1">
+            <label className="block text-xs font-bold text-fp-text-secondary mb-1">
               Delivery Notes / Shortage Remarks (if any)
             </label>
             <textarea
@@ -379,23 +379,23 @@ export default function PodUploadModal({
               placeholder="e.g. Delivered 10 pkgs in sound condition with seal intact"
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+              className="w-full px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
             />
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-[#E5EAEB] flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-fp-border-light flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-white border border-[#D9E2E3] hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-lg text-xs transition cursor-pointer"
+              className="px-4 py-2 bg-fp-surface border border-fp-border hover:bg-fp-primary-soft text-fp-primary-dark font-bold rounded-lg text-xs transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-lg text-xs shadow-xs transition flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="px-6 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-lg text-xs shadow-xs transition flex items-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {loading ? "Saving…" : "Save"}
             </button>

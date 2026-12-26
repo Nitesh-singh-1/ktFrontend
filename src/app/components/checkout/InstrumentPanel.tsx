@@ -70,9 +70,9 @@ function EyeIcon({ off }: { off: boolean }) {
 }
 
 const inputBase =
-  "w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#F7F8F8] dark:bg-slate-800/80 border text-[#111827] dark:text-slate-100 placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 outline-none transition focus:ring-2 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86]";
-const inputOk = "border-[#D9E2E3] dark:border-slate-700";
-const inputBad = "border-[#D95C5C] dark:border-red-700";
+  "w-full px-3.5 py-2.5 text-sm rounded-xl bg-fp-background dark:bg-slate-800/80 border text-fp-text-primary dark:text-slate-100 placeholder:text-fp-text-muted dark:placeholder:text-slate-500 outline-none transition focus:ring-2 focus:ring-fp-primary/30 focus:border-fp-primary";
+const inputOk = "border-fp-border dark:border-slate-700";
+const inputBad = "border-fp-error dark:border-red-700";
 
 function Field({
   label,
@@ -91,17 +91,17 @@ function Field({
     <div className="space-y-1.5">
       <label
         htmlFor={htmlFor}
-        className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400"
+        className="block text-[11px] font-bold uppercase tracking-wider text-fp-text-secondary dark:text-slate-400"
       >
         {label}
       </label>
       {children}
       {error ? (
-        <p id={`${htmlFor}-error`} role="alert" className="text-[11px] font-medium text-[#D95C5C]">
+        <p id={`${htmlFor}-error`} role="alert" className="text-[11px] font-medium text-fp-error">
           {error}
         </p>
       ) : hint ? (
-        <p className="text-[11px] text-[#94A3B8] dark:text-slate-500">{hint}</p>
+        <p className="text-[11px] text-fp-text-muted dark:text-slate-500">{hint}</p>
       ) : null}
     </div>
   );
@@ -159,21 +159,21 @@ export default function InstrumentPanel({
               onClick={() => onMethodChange(m)}
               className={`flex flex-col items-start gap-1 px-3 py-2.5 rounded-xl border text-left transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                 active
-                  ? "border-[#2F8E86] bg-[#E7F1F2]/60 dark:bg-slate-800 dark:border-teal-700 ring-1 ring-[#2F8E86]/30"
-                  : "border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-[#F7F8F8] dark:hover:bg-slate-800"
+                  ? "border-fp-primary bg-fp-primary-soft/60 dark:bg-slate-800 dark:border-teal-700 ring-1 ring-fp-primary/30"
+                  : "border-fp-border dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-fp-background dark:hover:bg-slate-800"
               }`}
             >
               <Icon
-                className={`w-4 h-4 ${active ? "text-[#2F8E86] dark:text-teal-400" : "text-[#94A3B8]"}`}
+                className={`w-4 h-4 ${active ? "text-fp-primary dark:text-teal-400" : "text-fp-text-muted"}`}
               />
               <span
                 className={`text-xs font-bold ${
-                  active ? "text-[#25776F] dark:text-teal-300" : "text-[#111827] dark:text-slate-200"
+                  active ? "text-fp-primary-dark dark:text-teal-300" : "text-fp-text-primary dark:text-slate-200"
                 }`}
               >
                 {label}
               </span>
-              <span className="text-[10px] text-[#94A3B8] dark:text-slate-500 truncate w-full">
+              <span className="text-[10px] text-fp-text-muted dark:text-slate-500 truncate w-full">
                 {hint}
               </span>
             </button>
@@ -209,7 +209,7 @@ export default function InstrumentPanel({
                 className={`${inputBase} ${errors.cardNumber ? inputBad : inputOk} pr-20 font-mono tracking-wider tabular-nums`}
               />
               {brand.brand !== "unknown" && (
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase tracking-wider text-[#25776F] dark:text-teal-300">
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase tracking-wider text-fp-primary-dark dark:text-teal-300">
                   {brand.label === "American Express" ? "Amex" : brand.label}
                 </span>
               )}
@@ -293,7 +293,7 @@ export default function InstrumentPanel({
                   aria-pressed={showCvv}
                   // Keep focus in the input so the card preview stays flipped while peeking.
                   onMouseDown={(e) => e.preventDefault()}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-[#94A3B8] hover:text-[#25776F] dark:hover:text-teal-300 hover:bg-[#E7F1F2] dark:hover:bg-slate-700 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-fp-text-muted hover:text-fp-primary-dark dark:hover:text-teal-300 hover:bg-fp-primary-soft dark:hover:bg-slate-700 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <EyeIcon off={showCvv} />
                 </button>
@@ -340,7 +340,7 @@ export default function InstrumentPanel({
                   const handle = value.vpa.split("@")[0];
                   onChange({ vpa: `${handle}${h}` });
                 }}
-                className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-[#D9E2E3] dark:border-slate-700 text-[#64748B] dark:text-slate-400 hover:bg-[#E7F1F2] dark:hover:bg-slate-800 hover:text-[#25776F] transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-fp-border dark:border-slate-700 text-fp-text-secondary dark:text-slate-400 hover:bg-fp-primary-soft dark:hover:bg-slate-800 hover:text-fp-primary-dark transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {h}
               </button>
@@ -367,15 +367,15 @@ export default function InstrumentPanel({
                   }}
                   className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left text-xs font-semibold transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                     active
-                      ? "border-[#2F8E86] bg-[#E7F1F2]/60 dark:bg-slate-800 dark:border-teal-700 text-[#25776F] dark:text-teal-300"
-                      : "border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#111827] dark:text-slate-200 hover:bg-[#F7F8F8] dark:hover:bg-slate-800"
+                      ? "border-fp-primary bg-fp-primary-soft/60 dark:bg-slate-800 dark:border-teal-700 text-fp-primary-dark dark:text-teal-300"
+                      : "border-fp-border dark:border-slate-700 bg-white dark:bg-slate-900 text-fp-text-primary dark:text-slate-200 hover:bg-fp-background dark:hover:bg-slate-800"
                   }`}
                 >
                   <span
                     className={`w-7 h-7 shrink-0 grid place-items-center rounded-lg text-[10px] font-black ${
                       active
-                        ? "bg-[#2F8E86] text-white"
-                        : "bg-[#F1F5F5] dark:bg-slate-800 text-[#64748B] dark:text-slate-400"
+                        ? "bg-fp-primary text-white"
+                        : "bg-fp-primary-wash dark:bg-slate-800 text-fp-text-secondary dark:text-slate-400"
                     }`}
                   >
                     {b.code.slice(0, 2)}
@@ -406,8 +406,8 @@ export default function InstrumentPanel({
                   }}
                   className={`px-3 py-2.5 rounded-xl border text-xs font-semibold transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                     active
-                      ? "border-[#2F8E86] bg-[#E7F1F2]/60 dark:bg-slate-800 dark:border-teal-700 text-[#25776F] dark:text-teal-300"
-                      : "border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#111827] dark:text-slate-200 hover:bg-[#F7F8F8] dark:hover:bg-slate-800"
+                      ? "border-fp-primary bg-fp-primary-soft/60 dark:bg-slate-800 dark:border-teal-700 text-fp-primary-dark dark:text-teal-300"
+                      : "border-fp-border dark:border-slate-700 bg-white dark:bg-slate-900 text-fp-text-primary dark:text-slate-200 hover:bg-fp-background dark:hover:bg-slate-800"
                   }`}
                 >
                   {w.name}

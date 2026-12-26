@@ -440,7 +440,7 @@ export default function SettingsPage() {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 border-3 border-[#2F8E86] border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-10 h-10 border-3 border-fp-primary border-t-transparent rounded-full animate-spin"></div>
           <p className="text-slate-600 dark:text-slate-400 font-medium text-sm">Loading SaaS Configuration & Permission Engine...</p>
         </div>
       </div>
@@ -450,21 +450,21 @@ export default function SettingsPage() {
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-16">
       {/* Header Bar - FleetPulse White & Teal */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#2F8E86] flex items-center justify-center shadow-xs text-white font-bold text-xl shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-fp-primary flex items-center justify-center shadow-xs text-white font-bold text-xl shrink-0">
             <Settings className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#111827] dark:text-white tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-bold text-fp-text-primary dark:text-white tracking-tight">
                 {isPlatformAdmin ? "SaaS Configuration & Permission Engine" : "Organization Settings"}
               </h1>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] rounded-md dark:bg-slate-800 dark:text-teal-300 dark:border-slate-700">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-fp-primary-soft text-fp-primary-dark border border-fp-border rounded-md dark:bg-slate-800 dark:text-teal-300 dark:border-slate-700">
                 {entitlements?.planCode || "Custom"}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-fp-text-secondary dark:text-slate-400">
               Manage client menus, subscription plan tiers, dedicated user pages, document sequences, and tax policies
             </p>
           </div>
@@ -474,14 +474,14 @@ export default function SettingsPage() {
           <button
             onClick={handleResetDefaults}
             disabled={saving}
-            className="px-4 py-2 text-xs font-semibold text-[#64748B] dark:text-slate-300 hover:text-[#111827] bg-[#F7F8F8] hover:bg-[#E7F1F2] dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl transition cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-fp-text-secondary dark:text-slate-300 hover:text-fp-text-primary bg-fp-background hover:bg-fp-primary-soft dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl transition cursor-pointer"
           >
             Reset
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex items-center gap-2 px-6 py-2.5 bg-[#2F8E86] hover:bg-[#25776F] text-white font-semibold text-xs rounded-xl shadow-xs transition cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-2 px-6 py-2.5 bg-fp-primary hover:bg-fp-primary-dark text-white font-semibold text-xs rounded-xl shadow-xs transition cursor-pointer disabled:opacity-50"
           >
             {saving ? (
               <>
@@ -499,8 +499,8 @@ export default function SettingsPage() {
 
       {/* Notifications */}
       {saveSuccess && (
-        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-[#2F9E8F]/30 rounded-xl text-[#2F9E8F] flex items-center gap-3 animate-fade-in">
-          <CheckCircle2 className="w-5 h-5 text-[#2F9E8F] shrink-0" />
+        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-fp-success/30 rounded-xl text-fp-success flex items-center gap-3 animate-fade-in">
+          <CheckCircle2 className="w-5 h-5 text-fp-success shrink-0" />
           <span className="text-xs sm:text-sm font-semibold">
             SaaS Configuration, Menu Entitlements & User Dedicated Pages saved successfully! Navigation updated live.
           </span>
@@ -508,14 +508,14 @@ export default function SettingsPage() {
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-red-50 dark:bg-red-950/40 border border-[#D95C5C]/30 rounded-xl text-[#D95C5C] flex items-center gap-3">
-          <AlertCircle className="w-5 h-5 text-[#D95C5C] shrink-0" />
+        <div className="p-4 bg-red-50 dark:bg-red-950/40 border border-fp-error/30 rounded-xl text-fp-error flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 text-fp-error shrink-0" />
           <span className="text-xs sm:text-sm font-semibold">{errorMessage}</span>
         </div>
       )}
 
       {/* Main Tabs Navigation */}
-      <div className="flex items-center gap-2 overflow-x-auto border-b border-[#E5EAEB] dark:border-slate-800 pb-2 scrollbar-none">
+      <div className="flex items-center gap-2 overflow-x-auto border-b border-fp-border-light dark:border-slate-800 pb-2 scrollbar-none">
         {[
           { id: "menu_entitlements", label: "Menu & Permission Matrix", icon: Shield, platformOnly: true },
           { id: "general", label: "General & Branding", icon: Building2 },
@@ -534,8 +534,8 @@ export default function SettingsPage() {
               onClick={() => setActiveTab(tab.id as TabKey)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer ${
                 activeTab === tab.id
-                  ? "bg-[#2F8E86] text-white shadow-xs"
-                  : "text-[#64748B] dark:text-slate-400 hover:text-[#111827] hover:bg-[#E7F1F2] dark:hover:bg-slate-800"
+                  ? "bg-fp-primary text-white shadow-xs"
+                  : "text-fp-text-secondary dark:text-slate-400 hover:text-fp-text-primary hover:bg-fp-primary-soft dark:hover:bg-slate-800"
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -550,10 +550,10 @@ export default function SettingsPage() {
       {activeTab === "menu_entitlements" && isPlatformAdmin && (
         <div className="space-y-6">
           {/* Tenant selector + guidance */}
-          <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-5">
+          <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 shadow-xs space-y-5">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#2F8E86] dark:text-teal-400 bg-[#E7F1F2] dark:bg-slate-800 px-2 py-0.5 rounded border border-[#D9E2E3] dark:border-slate-700">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-fp-primary dark:text-teal-400 bg-fp-primary-soft dark:bg-slate-800 px-2 py-0.5 rounded border border-fp-border dark:border-slate-700">
                   Entitlement Ceiling (Read-Only)
                 </span>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -571,7 +571,7 @@ export default function SettingsPage() {
                 <select
                   value={selectedTenantId}
                   onChange={(e) => handleTenantSelect(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2 text-slate-900 dark:text-white text-xs font-bold focus:outline-none focus:border-[#2F8E86]"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2 text-slate-900 dark:text-white text-xs font-bold focus:outline-none focus:border-fp-primary"
                 >
                   {tenantsList.length > 0 ? (
                     tenantsList.map((t) => (
@@ -589,7 +589,7 @@ export default function SettingsPage() {
             <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
               <a
                 href="/clients"
-                className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#E7F1F2] text-[#25776F] border border-[#2F8E86]/30 hover:bg-[#D5EFEA] transition cursor-pointer flex items-center gap-1.5"
+                className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-fp-primary-soft text-fp-primary-dark border border-fp-primary/30 hover:bg-fp-primary-soft-active transition cursor-pointer flex items-center gap-1.5"
               >
                 <Crown className="w-3.5 h-3.5" />
                 <span>Manage entitlements on Clients →</span>
@@ -605,22 +605,22 @@ export default function SettingsPage() {
           </div>
 
           {!entitlements ? (
-            <div className="p-4 bg-[#FFF7ED] border border-[#F4A261]/40 rounded-xl text-[#7C2D12] text-xs font-semibold flex items-center gap-2">
+            <div className="p-4 bg-orange-50 dark:bg-orange-950/30 border border-fp-accent/40 rounded-xl text-orange-800 dark:text-orange-300 text-xs font-semibold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>Entitlement data unavailable for this tenant — select a tenant above, or try again later.</span>
             </div>
           ) : (
             <>
               {/* Entitled Modules & Pages (read-only) */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E5EAEB] dark:border-slate-800">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-fp-border-light dark:border-slate-800 shadow-xs space-y-5">
+                <div className="flex items-center justify-between pb-3 border-b border-fp-border-light dark:border-slate-800">
                   <div>
                     <h3 className="text-base font-bold text-slate-900 dark:text-white">
                       Entitled Modules &amp; Pages
                     </h3>
                     <p className="text-xs text-slate-500">Read-only ceiling. A module shows its restricted pages, or &ldquo;All pages&rdquo; when unrestricted.</p>
                   </div>
-                  <span className="text-xs font-bold text-[#2F8E86] bg-[#E7F1F2] dark:bg-slate-800 dark:text-teal-300 px-3 py-1 rounded-lg border border-[#D9E2E3] dark:border-slate-700">
+                  <span className="text-xs font-bold text-fp-primary bg-fp-primary-soft dark:bg-slate-800 dark:text-teal-300 px-3 py-1 rounded-lg border border-fp-border dark:border-slate-700">
                     {entitlements.moduleCodes.length} Modules
                   </span>
                 </div>
@@ -643,22 +643,22 @@ export default function SettingsPage() {
                       return (
                         <div
                           key={code}
-                          className="p-4 rounded-2xl border border-[#E5EAEB] dark:border-slate-700 bg-slate-50/60 dark:bg-slate-850"
+                          className="p-4 rounded-2xl border border-fp-border-light dark:border-slate-700 bg-slate-50/60 dark:bg-slate-850"
                         >
                           <div className="flex items-center justify-between gap-3">
                             <div className="flex items-center gap-3 min-w-0">
-                              {renderCatalogIcon(code, "w-5 h-5 text-[#2F8E86] dark:text-teal-400 shrink-0")}
+                              {renderCatalogIcon(code, "w-5 h-5 text-fp-primary dark:text-teal-400 shrink-0")}
                               <div className="min-w-0">
                                 <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate">{name}</h4>
                                 <span className="text-[10px] font-mono text-slate-400 uppercase">Code: {code}</span>
                               </div>
                             </div>
                             {isRestricted ? (
-                              <span className="px-2 py-0.5 bg-[#FEF6EE] border border-[#FBD38D] text-[#B45309] text-[10px] font-bold rounded-md shrink-0">
+                              <span className="px-2 py-0.5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 text-amber-700 dark:text-amber-400 text-[10px] font-bold rounded-md shrink-0">
                                 Page-restricted
                               </span>
                             ) : (
-                              <span className="px-2 py-0.5 bg-[#E8F6F4] border border-[#C2E9E3] text-[#2F9E8F] text-[10px] font-bold rounded-md shrink-0">
+                              <span className="px-2 py-0.5 bg-fp-primary-soft border border-fp-primary-border text-fp-success text-[10px] font-bold rounded-md shrink-0">
                                 All pages
                               </span>
                             )}
@@ -671,7 +671,7 @@ export default function SettingsPage() {
                                 restrictedKeys!.map((pk) => (
                                   <span
                                     key={pk}
-                                    className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-[#D9E2E3] dark:border-slate-700 text-[10px] text-slate-600 dark:text-slate-300 rounded"
+                                    className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-fp-border dark:border-slate-700 text-[10px] text-slate-600 dark:text-slate-300 rounded"
                                   >
                                     {pageTitle(pk)}
                                   </span>
@@ -687,13 +687,13 @@ export default function SettingsPage() {
               </div>
 
               {/* Entitled Reports (read-only) */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E5EAEB] dark:border-slate-800">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-fp-border-light dark:border-slate-800 shadow-xs space-y-5">
+                <div className="flex items-center justify-between pb-3 border-b border-fp-border-light dark:border-slate-800">
                   <div>
                     <h3 className="text-base font-bold text-slate-900 dark:text-white">Entitled Reports</h3>
                     <p className="text-xs text-slate-500">Read-only. Report entitlements are managed on the Clients page.</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800/40">
                     {entitlements.reports.filter((r) => r.isEnabled).length} / {entitlements.reports.length} Active
                   </span>
                 </div>
@@ -720,8 +720,8 @@ export default function SettingsPage() {
                       <span
                         className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${
                           report.isEnabled
-                            ? "bg-[#E8F6F4] text-[#2F9E8F] border border-[#C2E9E3]"
-                            : "bg-[#F7F8F8] text-[#94A3B8] border border-[#E5EAEB]"
+                            ? "bg-fp-primary-soft text-fp-success border border-fp-primary-border"
+                            : "bg-fp-background text-fp-text-muted border border-fp-border-light"
                         }`}
                       >
                         {report.isEnabled ? "Enabled" : "Off"}
@@ -740,7 +740,7 @@ export default function SettingsPage() {
         <>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-5">
+            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs space-y-5">
               <h2 className="text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
                 Company & Tenant Information
               </h2>
@@ -756,7 +756,7 @@ export default function SettingsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, general: { ...formData.general, companyName: e.target.value } })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                   />
                 </div>
 
@@ -770,7 +770,7 @@ export default function SettingsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, general: { ...formData.general, legalName: e.target.value } })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                   />
                 </div>
 
@@ -784,7 +784,7 @@ export default function SettingsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, general: { ...formData.general, supportEmail: e.target.value } })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                   />
                 </div>
 
@@ -798,7 +798,7 @@ export default function SettingsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, general: { ...formData.general, supportPhone: e.target.value } })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                   />
                 </div>
 
@@ -813,7 +813,7 @@ export default function SettingsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, general: { ...formData.general, logoUrl: e.target.value } })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                   />
                   <p className="text-[11px] text-slate-400 mt-1">This logo will automatically appear on all printed Bilties, GR Consignment notes, and Challans for this organization.</p>
 
@@ -821,11 +821,11 @@ export default function SettingsPage() {
                   <div className="mt-3 flex items-center gap-3 flex-wrap">
                     {formData.general.logoUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={formData.general.logoUrl} alt="Logo preview" className="h-14 w-14 object-contain rounded-lg border border-[#E5EAEB] dark:border-slate-700 bg-white p-1" />
+                      <img src={formData.general.logoUrl} alt="Logo preview" className="h-14 w-14 object-contain rounded-lg border border-fp-border-light dark:border-slate-700 bg-fp-surface p-1" />
                     ) : (
-                      <div className="h-14 w-14 rounded-lg border border-dashed border-[#D9E2E3] dark:border-slate-700 flex items-center justify-center text-[#94A3B8] text-[10px] text-center">No logo</div>
+                      <div className="h-14 w-14 rounded-lg border border-dashed border-fp-border dark:border-slate-700 flex items-center justify-center text-fp-text-muted text-[10px] text-center">No logo</div>
                     )}
-                    <label className={`inline-flex items-center gap-2 px-3 py-2 bg-white dark:bg-slate-800 hover:bg-[#E7F1F2] dark:hover:bg-slate-700 text-[#25776F] dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-xs font-bold transition ${uploadingLogo ? "opacity-60 cursor-wait" : "cursor-pointer"}`}>
+                    <label className={`inline-flex items-center gap-2 px-3 py-2 bg-white dark:bg-slate-800 hover:bg-fp-primary-soft dark:hover:bg-slate-700 text-fp-primary-dark dark:text-teal-300 border border-fp-border dark:border-slate-700 rounded-lg text-xs font-bold transition ${uploadingLogo ? "opacity-60 cursor-wait" : "cursor-pointer"}`}>
                       <input
                         type="file"
                         accept="image/png,image/jpeg,image/svg+xml,image/webp"
@@ -869,7 +869,7 @@ export default function SettingsPage() {
                             setUploadingLogo(false);
                           }
                         }}
-                        className="text-xs text-[#D95C5C] font-semibold hover:underline cursor-pointer disabled:opacity-50"
+                        className="text-xs text-fp-error font-semibold hover:underline cursor-pointer disabled:opacity-50"
                       >
                         Remove
                       </button>
@@ -888,7 +888,7 @@ export default function SettingsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, general: { ...formData.general, address: e.target.value } })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                   />
                 </div>
 
@@ -901,7 +901,7 @@ export default function SettingsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, general: { ...formData.general, biltyPreset: e.target.value } })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15 cursor-pointer"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15 cursor-pointer"
                   >
                     <option value="standard">Standard — spacious full-page copies</option>
                     <option value="dense">Dense — 3 copies per A4 (Rohtas-style)</option>
@@ -920,14 +920,14 @@ export default function SettingsPage() {
                       setFormData({ ...formData, general: { ...formData.general, printDisclaimer: e.target.value } })
                     }
                     placeholder="All disputes subject to local jurisdiction. Goods carried at owner's risk. Not responsible for leakage, breakage or shortage. Freight payable as per terms. Received in good condition unless otherwise stated."
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                   />
                   <p className="text-[11px] text-slate-400 mt-1">Printed at the bottom of every Bilty / GR copy. Leave blank to use the default terms.</p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-5">
+            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs space-y-5">
               <h2 className="text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
                 Locale & Currency Settings
               </h2>
@@ -957,7 +957,7 @@ export default function SettingsPage() {
                         },
                       });
                     }}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86]"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary"
                   >
                     <option value="INR">INR (₹ - Indian Rupee)</option>
                     <option value="USD">USD ($ - US Dollar)</option>
@@ -976,7 +976,7 @@ export default function SettingsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, general: { ...formData.general, timeZone: e.target.value } })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86]"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary"
                   >
                     <option value="Asia/Kolkata">Asia/Kolkata (IST +5:30)</option>
                     <option value="Asia/Dubai">Asia/Dubai (GST +4:00)</option>
@@ -994,7 +994,7 @@ export default function SettingsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, general: { ...formData.general, dateFormat: e.target.value } })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86]"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary"
                   >
                     <option value="DD/MM/YYYY">DD/MM/YYYY (e.g. 24/09/2026)</option>
                     <option value="MM/DD/YYYY">MM/DD/YYYY (e.g. 09/24/2026)</option>
@@ -1007,35 +1007,35 @@ export default function SettingsPage() {
 
           {/* Right Card: Live Preview */}
           <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-4">
-              <h3 className="text-sm font-bold text-[#111827] dark:text-white uppercase tracking-wider">
+            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs space-y-4">
+              <h3 className="text-sm font-bold text-fp-text-primary dark:text-white uppercase tracking-wider">
                 Live Branding Preview
               </h3>
-              <div className="p-4 rounded-xl border border-[#E5EAEB] bg-[#F7F8F8] dark:bg-slate-850 space-y-3">
+              <div className="p-4 rounded-xl border border-fp-border-light bg-fp-background dark:bg-slate-850 space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#2F8E86] text-white font-bold flex items-center justify-center text-sm shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-fp-primary text-white font-bold flex items-center justify-center text-sm shadow-xs">
                     {formData.general.companyName ? formData.general.companyName.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase() : "FP"}
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#111827] dark:text-white">
+                    <h4 className="font-bold text-sm text-fp-text-primary dark:text-white">
                       {formData.general.companyName || "Company Name"}
                     </h4>
-                    <p className="text-[11px] text-[#2F8E86] dark:text-teal-400">
+                    <p className="text-[11px] text-fp-primary dark:text-teal-400">
                       {formData.general.legalName || "Legal Name"}
                     </p>
                   </div>
                 </div>
-                <div className="text-xs text-[#64748B] dark:text-slate-400 space-y-1.5 pt-2 border-t border-[#E5EAEB] dark:border-slate-800">
+                <div className="text-xs text-fp-text-secondary dark:text-slate-400 space-y-1.5 pt-2 border-t border-fp-border-light dark:border-slate-800">
                   <p className="flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-[#2F8E86] shrink-0" />
+                    <Mail className="w-3.5 h-3.5 text-fp-primary shrink-0" />
                     <span>{formData.general.supportEmail || "support@transport.com"}</span>
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-[#2F8E86] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-fp-primary shrink-0" />
                     <span>{formData.general.supportPhone || "+91 98765 43210"}</span>
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#2F8E86] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-fp-primary shrink-0" />
                     <span>{formData.general.address || "Zero Mile, Pahari, Patna-7"}</span>
                   </p>
                 </div>
@@ -1045,16 +1045,16 @@ export default function SettingsPage() {
         </div>
 
         {/* Data export (portability) */}
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs">
           <h2 className="text-base font-bold text-slate-900 dark:text-white mb-1">Data Export</h2>
-          <p className="text-xs text-[#64748B] dark:text-slate-400 mb-4">
+          <p className="text-xs text-fp-text-secondary dark:text-slate-400 mb-4">
             Download a JSON copy of your organization's core data (parties, vehicles, shipments, invoices, trips, challans, and more). Only your organization's data is included.
           </p>
           <button
             type="button"
             onClick={handleExportData}
             disabled={exporting}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-slate-800 hover:bg-[#E7F1F2] dark:hover:bg-slate-700 text-[#25776F] dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-sm font-bold transition disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-slate-800 hover:bg-fp-primary-soft dark:hover:bg-slate-700 text-fp-primary-dark dark:text-teal-300 border border-fp-border dark:border-slate-700 rounded-xl text-sm font-bold transition disabled:opacity-50 cursor-pointer"
           >
             {exporting ? "Preparing export…" : "Export Organization Data"}
           </button>
@@ -1064,7 +1064,7 @@ export default function SettingsPage() {
 
       {/* TAB 2: BILLING, GST & TAX */}
       {activeTab === "billing" && (
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-6">
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs space-y-6">
           <h2 className="text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
             GST Compliance & Tax Rules
           </h2>
@@ -1081,7 +1081,7 @@ export default function SettingsPage() {
                 onChange={(e) =>
                   setFormData({ ...formData, billingAndTax: { ...formData.billingAndTax, gstin: e.target.value } })
                 }
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15 uppercase"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15 uppercase"
               />
             </div>
 
@@ -1096,7 +1096,7 @@ export default function SettingsPage() {
                 onChange={(e) =>
                   setFormData({ ...formData, billingAndTax: { ...formData.billingAndTax, panNumber: e.target.value } })
                 }
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15 uppercase"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15 uppercase"
               />
             </div>
 
@@ -1114,7 +1114,7 @@ export default function SettingsPage() {
                     billingAndTax: { ...formData.billingAndTax, defaultCgstRate: parseFloat(e.target.value) || 0 },
                   })
                 }
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
               />
             </div>
 
@@ -1132,7 +1132,7 @@ export default function SettingsPage() {
                     billingAndTax: { ...formData.billingAndTax, defaultSgstRate: parseFloat(e.target.value) || 0 },
                   })
                 }
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
               />
             </div>
 
@@ -1150,7 +1150,7 @@ export default function SettingsPage() {
                     billingAndTax: { ...formData.billingAndTax, defaultIgstRate: parseFloat(e.target.value) || 0 },
                   })
                 }
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
               />
             </div>
 
@@ -1167,7 +1167,7 @@ export default function SettingsPage() {
                     billingAndTax: { ...formData.billingAndTax, eWayBillThresholdAmount: parseInt(e.target.value) || 50000 },
                   })
                 }
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
               />
             </div>
           </div>
@@ -1176,7 +1176,7 @@ export default function SettingsPage() {
 
       {/* TAB 3: DOCUMENT SEQUENCES */}
       {activeTab === "sequences" && (
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-6">
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs space-y-6">
           <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">Document Numbering & Sequences</h2>
             <p className="text-xs text-slate-500">Configure prefixes, padding, and numbering for Invoices, Bilties (GR), and Challans</p>
@@ -1199,7 +1199,7 @@ export default function SettingsPage() {
                     type="text"
                     value={seq.prefix}
                     onChange={(e) => handleSequenceChange(idx, "prefix", e.target.value)}
-                    className="w-full bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-bold focus:outline-none focus:border-[#2F8E86]"
+                    className="w-full bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-bold focus:outline-none focus:border-fp-primary"
                   />
                 </div>
 
@@ -1209,7 +1209,7 @@ export default function SettingsPage() {
                     type="number"
                     value={seq.nextNumber}
                     onChange={(e) => handleSequenceChange(idx, "nextNumber", parseInt(e.target.value) || 1)}
-                    className="w-full bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-bold focus:outline-none focus:border-[#2F8E86]"
+                    className="w-full bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-bold focus:outline-none focus:border-fp-primary"
                   />
                 </div>
 
@@ -1219,13 +1219,13 @@ export default function SettingsPage() {
                     type="number"
                     value={seq.paddingDigits}
                     onChange={(e) => handleSequenceChange(idx, "paddingDigits", parseInt(e.target.value) || 4)}
-                    className="w-full bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-bold focus:outline-none focus:border-[#2F8E86]"
+                    className="w-full bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-bold focus:outline-none focus:border-fp-primary"
                   />
                 </div>
 
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">Sample Preview</label>
-                  <span className="inline-block font-mono font-bold text-[#2F8E86] bg-[#E7F1F2] px-2.5 py-1 rounded border border-[#D9E2E3] text-xs">
+                  <span className="inline-block font-mono font-bold text-fp-primary bg-fp-primary-soft px-2.5 py-1 rounded border border-fp-border text-xs">
                     {previewSequenceNumber(seq.prefix, seq.suffix, seq.paddingDigits, seq.nextNumber)}
                   </span>
                 </div>
@@ -1237,7 +1237,7 @@ export default function SettingsPage() {
 
       {/* TAB 4: OPERATIONAL RULES */}
       {activeTab === "workflows" && (
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-6">
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs space-y-6">
           <h2 className="text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
             Operational Rules & Dispatch Workflows
           </h2>
@@ -1280,7 +1280,7 @@ export default function SettingsPage() {
                   }
                   className={`p-4 rounded-xl border flex items-center justify-between gap-4 cursor-pointer transition ${
                     isChecked
-                      ? "bg-[#E7F1F2]/40 border-[#2F8E86]/30 dark:bg-slate-850 dark:border-slate-700"
+                      ? "bg-fp-primary-soft/40 border-fp-primary/30 dark:bg-slate-850 dark:border-slate-700"
                       : "bg-white border-slate-200 dark:bg-slate-900"
                   }`}
                 >
@@ -1292,7 +1292,7 @@ export default function SettingsPage() {
                     type="checkbox"
                     checked={isChecked}
                     onChange={() => {}}
-                    className="w-4 h-4 accent-[#2F8E86] rounded cursor-pointer shrink-0"
+                    className="w-4 h-4 accent-fp-primary rounded cursor-pointer shrink-0"
                   />
                 </div>
               );
@@ -1303,26 +1303,26 @@ export default function SettingsPage() {
 
       {/* TAB 5: SUBSCRIPTION & LIMITS — PLATFORM OPERATOR ONLY */}
       {activeTab === "modules" && isPlatformAdmin && (
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-6">
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs space-y-6">
           <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-white">Active Subscription & Resource Quotas</h2>
               <p className="text-xs text-slate-500">Live usage metrics against allocated plan limits</p>
             </div>
-            <span className="text-xs font-bold text-[#2F8E86] bg-[#E7F1F2] px-3 py-1 rounded-lg border border-[#D9E2E3]">
+            <span className="text-xs font-bold text-fp-primary bg-fp-primary-soft px-3 py-1 rounded-lg border border-fp-border">
               Plan: {subscription?.planName || "Enterprise"} ({subscription?.planTier || "Enterprise"})
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-5 rounded-2xl bg-[#F7F8F8] dark:bg-slate-850 border border-[#E5EAEB] dark:border-slate-800 space-y-2">
+            <div className="p-5 rounded-2xl bg-fp-background dark:bg-slate-850 border border-fp-border-light dark:border-slate-800 space-y-2">
               <span className="text-xs font-bold text-slate-500 uppercase">Vehicles Quota</span>
-              <h3 className="text-2xl font-black text-[#2F8E86] dark:text-teal-400">
+              <h3 className="text-2xl font-black text-fp-primary dark:text-teal-400">
                 {subscription?.currentVehicles || 8} / {subscription?.maxVehicles || 25}
               </h3>
               <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                 <div
-                  className="bg-[#2F8E86] h-full rounded-full"
+                  className="bg-fp-primary h-full rounded-full"
                   style={{
                     width: `${Math.min(100, ((subscription?.currentVehicles || 8) / (subscription?.maxVehicles || 25)) * 100)}%`,
                   }}
@@ -1330,14 +1330,14 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#F7F8F8] dark:bg-slate-850 border border-[#E5EAEB] dark:border-slate-800 space-y-2">
+            <div className="p-5 rounded-2xl bg-fp-background dark:bg-slate-850 border border-fp-border-light dark:border-slate-800 space-y-2">
               <span className="text-xs font-bold text-slate-500 uppercase">Active Users</span>
-              <h3 className="text-2xl font-black text-[#2F8E86] dark:text-teal-400">
+              <h3 className="text-2xl font-black text-fp-primary dark:text-teal-400">
                 {subscription?.currentUsers || 3} / {subscription?.maxUsers || 10}
               </h3>
               <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                 <div
-                  className="bg-[#2F8E86] h-full rounded-full"
+                  className="bg-fp-primary h-full rounded-full"
                   style={{
                     width: `${Math.min(100, ((subscription?.currentUsers || 3) / (subscription?.maxUsers || 10)) * 100)}%`,
                   }}
@@ -1345,14 +1345,14 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#F7F8F8] dark:bg-slate-850 border border-[#E5EAEB] dark:border-slate-800 space-y-2">
+            <div className="p-5 rounded-2xl bg-fp-background dark:bg-slate-850 border border-fp-border-light dark:border-slate-800 space-y-2">
               <span className="text-xs font-bold text-slate-500 uppercase">Monthly Shipments</span>
-              <h3 className="text-2xl font-black text-[#2F8E86] dark:text-teal-400">
+              <h3 className="text-2xl font-black text-fp-primary dark:text-teal-400">
                 {subscription?.currentMonthlyShipments || 120} / {subscription?.maxMonthlyShipments || 1000}
               </h3>
               <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                 <div
-                  className="bg-[#2F8E86] h-full rounded-full"
+                  className="bg-fp-primary h-full rounded-full"
                   style={{
                     width: `${Math.min(100, ((subscription?.currentMonthlyShipments || 120) / (subscription?.maxMonthlyShipments || 1000)) * 100)}%`,
                   }}
@@ -1365,7 +1365,7 @@ export default function SettingsPage() {
 
       {/* TAB 6: INTEGRATIONS & API */}
       {activeTab === "integrations" && (
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-6">
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs space-y-6">
           <h2 className="text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
             External Integrations & Webhooks
           </h2>
@@ -1386,7 +1386,7 @@ export default function SettingsPage() {
                     },
                   })
                 }
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#2F8E86]"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-fp-primary"
               >
                 <option value="None">None (Disabled)</option>
                 <option value="WheelsEye">WheelsEye GPS</option>
@@ -1406,7 +1406,7 @@ export default function SettingsPage() {
                 onChange={(e) =>
                   setFormData({ ...formData, integrations: { ...formData.integrations, webhookUrl: e.target.value } })
                 }
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-[#2F8E86]"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-fp-primary"
               />
             </div>
           </div>

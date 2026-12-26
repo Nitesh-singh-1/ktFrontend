@@ -218,14 +218,14 @@ function RolesContent() {
       header: "Role",
       render: (row) => (
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#E7F1F2] dark:bg-slate-800 flex items-center justify-center text-[#2F8E86] dark:text-teal-400 shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-fp-primary-soft dark:bg-slate-800 flex items-center justify-center text-fp-primary dark:text-teal-400 shrink-0">
             {row.isSystem ? <Lock className="w-4 h-4" /> : <Shield className="w-4 h-4" />}
           </div>
           <div className="min-w-0">
-            <div className="font-semibold text-xs text-[#111827] dark:text-slate-200 truncate">
+            <div className="font-semibold text-xs text-fp-text-primary dark:text-slate-200 truncate">
               {row.name}
             </div>
-            <div className="text-[11px] font-mono text-[#94A3B8]">{row.code}</div>
+            <div className="text-[11px] font-mono text-fp-text-muted">{row.code}</div>
           </div>
         </div>
       ),
@@ -235,7 +235,7 @@ function RolesContent() {
       header: "Description",
       width: "max-w-[280px]",
       render: (row) => (
-        <span className="block max-w-[280px] truncate text-xs text-[#64748B] dark:text-slate-400" title={row.description || ""}>
+        <span className="block max-w-[280px] truncate text-xs text-fp-text-secondary dark:text-slate-400" title={row.description || ""}>
           {row.description || "—"}
         </span>
       ),
@@ -249,7 +249,7 @@ function RolesContent() {
             System
           </span>
         ) : (
-          <span className="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#E7F1F2] text-[#25776F] dark:bg-slate-800 dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700">
+          <span className="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-fp-primary-soft text-fp-primary-dark dark:bg-slate-800 dark:text-teal-300 border border-fp-border dark:border-slate-700">
             Custom
           </span>
         ),
@@ -259,8 +259,8 @@ function RolesContent() {
       header: "Permissions",
       align: "center",
       render: (row) => (
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827] dark:text-slate-200">
-          <KeyRound className="w-3.5 h-3.5 text-[#94A3B8]" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-fp-text-primary dark:text-slate-200">
+          <KeyRound className="w-3.5 h-3.5 text-fp-text-muted" />
           {row.permissionCount}
         </span>
       ),
@@ -270,8 +270,8 @@ function RolesContent() {
       header: "Users",
       align: "center",
       render: (row) => (
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827] dark:text-slate-200">
-          <Users className="w-3.5 h-3.5 text-[#94A3B8]" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-fp-text-primary dark:text-slate-200">
+          <Users className="w-3.5 h-3.5 text-fp-text-muted" />
           {row.assignedUserCount}
         </span>
       ),
@@ -281,13 +281,13 @@ function RolesContent() {
       header: "Status",
       render: (row) =>
         row.isActive ? (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#25776F] dark:text-teal-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2F8E86] shrink-0" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-fp-primary-dark dark:text-teal-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-fp-primary shrink-0" />
             <span>Active</span>
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#94A3B8] shrink-0" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-fp-text-muted">
+            <span className="w-1.5 h-1.5 rounded-full bg-fp-text-muted shrink-0" />
             <span>Inactive</span>
           </span>
         ),
@@ -301,7 +301,7 @@ function RolesContent() {
           <button
             type="button"
             onClick={() => openEdit(row)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[#D9E2E3] dark:border-slate-700 text-[#25776F] dark:text-teal-300 hover:bg-[#E7F1F2] dark:hover:bg-slate-800 cursor-pointer transition"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-fp-border dark:border-slate-700 text-fp-primary-dark dark:text-teal-300 hover:bg-fp-primary-soft dark:hover:bg-slate-800 cursor-pointer transition"
             title={row.isSystem ? "View permissions (read-only)" : "Edit role"}
           >
             {row.isSystem ? <Eye className="w-3.5 h-3.5" /> : <Pencil className="w-3.5 h-3.5" />}
@@ -311,7 +311,7 @@ function RolesContent() {
             <button
               type="button"
               onClick={() => handleDeactivate(row)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer transition"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 hover:bg-red-50 dark:bg-red-950/30 dark:hover:bg-red-950/40 cursor-pointer transition"
               title="Deactivate role"
             >
               <Ban className="w-3.5 h-3.5" />
@@ -328,15 +328,15 @@ function RolesContent() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2F8E86] dark:text-teal-400 mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-fp-primary dark:text-teal-400 mb-1">
             <ShieldCheck className="w-4 h-4" />
             <span>Superadmin Control Center</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#111827] dark:text-white tracking-tight flex items-center gap-2">
-            <Shield className="w-7 h-7 text-[#2F8E86]" />
+          <h1 className="text-2xl sm:text-3xl font-bold text-fp-text-primary dark:text-white tracking-tight flex items-center gap-2">
+            <Shield className="w-7 h-7 text-fp-primary" />
             Roles &amp; Permissions
           </h1>
-          <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-fp-text-secondary dark:text-slate-400 mt-1">
             Define custom roles and the exact pages and actions each one may perform — bounded by your subscribed modules.
           </p>
         </div>
@@ -345,14 +345,14 @@ function RolesContent() {
           <button
             onClick={() => load()}
             disabled={loading}
-            className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 text-[#111827] dark:text-slate-200 text-xs font-semibold hover:bg-[#F5FAFA] dark:hover:bg-slate-700/60 shadow-2xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 text-fp-text-primary dark:text-slate-200 text-xs font-semibold hover:bg-fp-primary-wash dark:hover:bg-slate-700/60 shadow-2xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
             <span>Refresh</span>
           </button>
           <button
             onClick={openCreate}
-            className="px-4 py-2.5 rounded-xl bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-semibold shadow-xs transition flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-semibold shadow-xs transition flex items-center gap-2 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Create Role</span>
@@ -375,16 +375,16 @@ function RolesContent() {
       {/* Create / Edit modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-[#E5EAEB] dark:border-slate-800 w-full max-w-3xl flex flex-col max-h-[90vh]">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-fp-border-light dark:border-slate-800 w-full max-w-3xl flex flex-col max-h-[90vh]">
             {/* Modal header */}
-            <div className="p-5 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between">
+            <div className="p-5 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                {readOnly ? <Lock className="w-5 h-5 text-[#2F8E86]" /> : <Shield className="w-5 h-5 text-[#2F8E86]" />}
+                {readOnly ? <Lock className="w-5 h-5 text-fp-primary" /> : <Shield className="w-5 h-5 text-fp-primary" />}
                 <div>
-                  <h2 className="text-base font-bold text-[#111827] dark:text-white">
+                  <h2 className="text-base font-bold text-fp-text-primary dark:text-white">
                     {editingRole ? (readOnly ? "View Role" : "Edit Role") : "Create Role"}
                   </h2>
-                  <p className="text-xs text-[#64748B] dark:text-slate-400">
+                  <p className="text-xs text-fp-text-secondary dark:text-slate-400">
                     {readOnly
                       ? "System roles are managed by the platform and are read-only."
                       : `${selectedKeys.size} of ${totalAssignable} permissions selected`}
@@ -393,7 +393,7 @@ function RolesContent() {
               </div>
               <button
                 onClick={closeModal}
-                className="p-1.5 text-[#94A3B8] hover:text-[#111827] dark:hover:text-slate-200 rounded-lg hover:bg-[#F7F8F8] dark:hover:bg-slate-800 cursor-pointer"
+                className="p-1.5 text-fp-text-muted hover:text-fp-text-primary dark:hover:text-slate-200 rounded-lg hover:bg-fp-background dark:hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -404,7 +404,7 @@ function RolesContent() {
               {/* Identity fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-1.5">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-fp-text-secondary dark:text-slate-400 mb-1.5">
                     Role Name
                   </label>
                   <input
@@ -419,11 +419,11 @@ function RolesContent() {
                       }))
                     }
                     placeholder="e.g. Dispatch Lead"
-                    className="w-full h-10 px-3 rounded-lg bg-[#F7F8F8] dark:bg-slate-800/80 border border-[#D9E2E3] dark:border-slate-700 text-sm text-[#111827] dark:text-slate-100 focus:outline-none focus:border-[#2F8E86] disabled:opacity-60"
+                    className="w-full h-10 px-3 rounded-lg bg-fp-background dark:bg-slate-800/80 border border-fp-border dark:border-slate-700 text-sm text-fp-text-primary dark:text-slate-100 focus:outline-none focus:border-fp-primary disabled:opacity-60"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-1.5">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-fp-text-secondary dark:text-slate-400 mb-1.5">
                     Code
                   </label>
                   <input
@@ -435,15 +435,15 @@ function RolesContent() {
                       setForm((f) => ({ ...f, code: slugify(e.target.value) }));
                     }}
                     placeholder="dispatch_lead"
-                    className="w-full h-10 px-3 rounded-lg bg-[#F7F8F8] dark:bg-slate-800/80 border border-[#D9E2E3] dark:border-slate-700 text-sm font-mono text-[#111827] dark:text-slate-100 focus:outline-none focus:border-[#2F8E86] disabled:opacity-60"
+                    className="w-full h-10 px-3 rounded-lg bg-fp-background dark:bg-slate-800/80 border border-fp-border dark:border-slate-700 text-sm font-mono text-fp-text-primary dark:text-slate-100 focus:outline-none focus:border-fp-primary disabled:opacity-60"
                   />
                   {!!editingRole && !readOnly && (
-                    <p className="text-[10px] text-[#94A3B8] mt-1">Code is fixed after creation.</p>
+                    <p className="text-[10px] text-fp-text-muted mt-1">Code is fixed after creation.</p>
                   )}
                 </div>
               </div>
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-fp-text-secondary dark:text-slate-400 mb-1.5">
                   Description
                 </label>
                 <input
@@ -452,17 +452,17 @@ function RolesContent() {
                   disabled={readOnly}
                   onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                   placeholder="What this role is for"
-                  className="w-full h-10 px-3 rounded-lg bg-[#F7F8F8] dark:bg-slate-800/80 border border-[#D9E2E3] dark:border-slate-700 text-sm text-[#111827] dark:text-slate-100 focus:outline-none focus:border-[#2F8E86] disabled:opacity-60"
+                  className="w-full h-10 px-3 rounded-lg bg-fp-background dark:bg-slate-800/80 border border-fp-border dark:border-slate-700 text-sm text-fp-text-primary dark:text-slate-100 focus:outline-none focus:border-fp-primary disabled:opacity-60"
                 />
               </div>
 
               {/* Permission matrix */}
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-fp-text-secondary dark:text-slate-400 mb-2">
                   Permissions
                 </h3>
                 {(assignable?.modules || []).length === 0 ? (
-                  <p className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-fp-text-muted">
                     No assignable modules — your subscription grants no pages to delegate.
                   </p>
                 ) : (
@@ -470,28 +470,28 @@ function RolesContent() {
                     {assignable!.modules.map((mod) => (
                       <div
                         key={mod.moduleCode}
-                        className="rounded-xl border border-[#E5EAEB] dark:border-slate-800 overflow-hidden"
+                        className="rounded-xl border border-fp-border-light dark:border-slate-800 overflow-hidden"
                       >
-                        <div className="px-3.5 py-2 bg-[#F7F8F8] dark:bg-slate-800/60 border-b border-[#E5EAEB] dark:border-slate-800">
-                          <span className="text-xs font-bold text-[#111827] dark:text-slate-200">
+                        <div className="px-3.5 py-2 bg-fp-background dark:bg-slate-800/60 border-b border-fp-border-light dark:border-slate-800">
+                          <span className="text-xs font-bold text-fp-text-primary dark:text-slate-200">
                             {mod.moduleName}
                           </span>
                         </div>
-                        <div className="divide-y divide-[#F1F3F4] dark:divide-slate-800">
+                        <div className="divide-y divide-fp-surface-muted dark:divide-slate-800">
                           {mod.pages.map((pg) => {
                             const pageKeys = pg.actions.map((a) => a.key);
                             const allOn = pageKeys.length > 0 && pageKeys.every((k) => selectedKeys.has(k));
                             return (
                               <div key={pg.featureKey} className="px-3.5 py-2.5">
                                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                                  <span className="text-[11px] font-mono text-[#64748B] dark:text-slate-400">
+                                  <span className="text-[11px] font-mono text-fp-text-secondary dark:text-slate-400">
                                     {pg.featureKey}
                                   </span>
                                   {!readOnly && (
                                     <button
                                       type="button"
                                       onClick={() => togglePageAll(pageKeys)}
-                                      className="text-[10px] font-bold text-[#2F8E86] hover:text-[#25776F] cursor-pointer"
+                                      className="text-[10px] font-bold text-fp-primary hover:text-fp-primary-dark cursor-pointer"
                                     >
                                       {allOn ? "Clear" : "Select all"}
                                     </button>
@@ -508,8 +508,8 @@ function RolesContent() {
                                         onClick={() => toggleKey(act.key)}
                                         className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer disabled:cursor-default ${
                                           on
-                                            ? "bg-[#E7F1F2] text-[#25776F] border-[#2F8E86]/40 dark:bg-slate-800 dark:text-teal-300 dark:border-slate-600"
-                                            : "bg-white text-[#94A3B8] border-[#E5EAEB] dark:bg-slate-900 dark:border-slate-700"
+                                            ? "bg-fp-primary-soft text-fp-primary-dark border-fp-primary/40 dark:bg-slate-800 dark:text-teal-300 dark:border-slate-600"
+                                            : "bg-white text-fp-text-muted border-fp-border-light dark:bg-slate-900 dark:border-slate-700"
                                         }`}
                                       >
                                         {act.action}
@@ -529,11 +529,11 @@ function RolesContent() {
             </div>
 
             {/* Modal footer */}
-            <div className="p-5 border-t border-[#E5EAEB] dark:border-slate-800 flex items-center justify-end gap-3">
+            <div className="p-5 border-t border-fp-border-light dark:border-slate-800 flex items-center justify-end gap-3">
               <button
                 onClick={closeModal}
                 disabled={saving}
-                className="px-4 py-2 rounded-xl border border-[#D9E2E3] dark:border-slate-700 text-xs font-bold text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8] dark:hover:bg-slate-800 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl border border-fp-border dark:border-slate-700 text-xs font-bold text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background dark:hover:bg-slate-800 cursor-pointer disabled:opacity-50"
               >
                 {readOnly ? "Close" : "Cancel"}
               </button>
@@ -541,7 +541,7 @@ function RolesContent() {
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-bold shadow-xs transition cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-bold shadow-xs transition cursor-pointer disabled:opacity-50"
                 >
                   {saving ? "Saving…" : editingRole ? "Save Changes" : "Create Role"}
                 </button>

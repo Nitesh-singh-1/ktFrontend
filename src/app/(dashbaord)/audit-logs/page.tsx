@@ -89,7 +89,7 @@ function AuditLogContent() {
       header: "Timestamp",
       width: "min-w-[180px]",
       render: (row) => (
-        <span className="font-mono text-xs text-[#111827] dark:text-slate-200">
+        <span className="font-mono text-xs text-fp-text-primary dark:text-slate-200">
           {formatTimestamp(row.createdAt)}
         </span>
       ),
@@ -98,8 +98,8 @@ function AuditLogContent() {
       key: "username",
       header: "User",
       render: (row) => (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111827] dark:text-slate-200">
-          <UserIcon className="w-3.5 h-3.5 text-[#94A3B8]" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-fp-text-primary dark:text-slate-200">
+          <UserIcon className="w-3.5 h-3.5 text-fp-text-muted" />
           {row.username || (row.userId ? `#${row.userId}` : "system")}
         </span>
       ),
@@ -108,7 +108,7 @@ function AuditLogContent() {
       key: "action",
       header: "Action",
       render: (row) => (
-        <span className="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold font-mono bg-[#E7F1F2] text-[#25776F] dark:bg-slate-800 dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700">
+        <span className="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold font-mono bg-fp-primary-soft text-fp-primary-dark dark:bg-slate-800 dark:text-teal-300 border border-fp-border dark:border-slate-700">
           {row.action}
         </span>
       ),
@@ -118,8 +118,8 @@ function AuditLogContent() {
       header: "Status",
       render: (row) =>
         row.success ? (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#25776F] dark:text-teal-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2F8E86] shrink-0" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-fp-primary-dark dark:text-teal-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-fp-primary shrink-0" />
             <span>Success</span>
           </span>
         ) : (
@@ -134,14 +134,14 @@ function AuditLogContent() {
       header: "Entity",
       render: (row) =>
         row.entityType ? (
-          <span className="text-xs text-[#64748B] dark:text-slate-400">
+          <span className="text-xs text-fp-text-secondary dark:text-slate-400">
             {row.entityType}
             {row.entityId ? (
-              <span className="font-mono text-[#111827] dark:text-slate-200"> #{row.entityId}</span>
+              <span className="font-mono text-fp-text-primary dark:text-slate-200"> #{row.entityId}</span>
             ) : null}
           </span>
         ) : (
-          <span className="text-[#94A3B8]">—</span>
+          <span className="text-fp-text-muted">—</span>
         ),
     },
     {
@@ -149,12 +149,12 @@ function AuditLogContent() {
       header: "IP Address",
       render: (row) =>
         row.ipAddress ? (
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#64748B] dark:text-slate-400">
-            <Globe className="w-3.5 h-3.5 text-[#94A3B8]" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-fp-text-secondary dark:text-slate-400">
+            <Globe className="w-3.5 h-3.5 text-fp-text-muted" />
             {row.ipAddress}
           </span>
         ) : (
-          <span className="text-[#94A3B8]">—</span>
+          <span className="text-fp-text-muted">—</span>
         ),
     },
     {
@@ -164,13 +164,13 @@ function AuditLogContent() {
       render: (row) =>
         row.details ? (
           <span
-            className="block max-w-[260px] truncate text-xs text-[#64748B] dark:text-slate-400"
+            className="block max-w-[260px] truncate text-xs text-fp-text-secondary dark:text-slate-400"
             title={row.details}
           >
             {row.details}
           </span>
         ) : (
-          <span className="text-[#94A3B8]">—</span>
+          <span className="text-fp-text-muted">—</span>
         ),
     },
   ];
@@ -180,15 +180,15 @@ function AuditLogContent() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2F8E86] dark:text-teal-400 mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-fp-primary dark:text-teal-400 mb-1">
             <ShieldCheck className="w-4 h-4" />
             <span>Superadmin Control Center</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#111827] dark:text-white tracking-tight flex items-center gap-2">
-            <ScrollText className="w-7 h-7 text-[#2F8E86]" />
+          <h1 className="text-2xl sm:text-3xl font-bold text-fp-text-primary dark:text-white tracking-tight flex items-center gap-2">
+            <ScrollText className="w-7 h-7 text-fp-primary" />
             Audit Log
           </h1>
-          <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-fp-text-secondary dark:text-slate-400 mt-1">
             Immutable, append-only record of security and data events for your organization — most recent first.
           </p>
         </div>
@@ -197,7 +197,7 @@ function AuditLogContent() {
           <button
             onClick={() => load()}
             disabled={loading}
-            className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 text-[#111827] dark:text-slate-200 text-xs font-semibold hover:bg-[#F5FAFA] dark:hover:bg-slate-700/60 shadow-2xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 text-fp-text-primary dark:text-slate-200 text-xs font-semibold hover:bg-fp-primary-wash dark:hover:bg-slate-700/60 shadow-2xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
             <span>Refresh</span>
@@ -207,7 +207,7 @@ function AuditLogContent() {
 
       {/* Filter bar */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#64748B] dark:text-slate-400">
+        <div className="flex items-center gap-2 text-xs font-semibold text-fp-text-secondary dark:text-slate-400">
           <Filter className="w-4 h-4" />
           <span>Filter by action</span>
         </div>

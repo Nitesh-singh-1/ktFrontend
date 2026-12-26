@@ -26,16 +26,16 @@ export default function TrackingTimeline({ currentStatus, statusHistory = [] }: 
   const currentStageIndex = ORDERED_STAGES.indexOf(currentStatus);
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#E5EAEB] dark:border-slate-800 shadow-2xs p-6 space-y-6">
-      <div className="flex items-center justify-between border-b border-[#E5EAEB] dark:border-slate-800 pb-4">
+    <div className="bg-white dark:bg-slate-900 rounded-xl border border-fp-border-light dark:border-slate-800 shadow-2xs p-6 space-y-6">
+      <div className="flex items-center justify-between border-b border-fp-border-light dark:border-slate-800 pb-4">
         <div>
-          <h3 className="text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-            <span className="p-1 bg-[#E7F1F2] text-[#2F8E86] rounded-md">
-              <MapPin className="w-4 h-4 text-[#2F8E86]" />
+          <h3 className="text-base font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+            <span className="p-1 bg-fp-primary-soft text-fp-primary rounded-md">
+              <MapPin className="w-4 h-4 text-fp-primary" />
             </span>
             <span>Consignment Tracking & Lifecycle</span>
           </h3>
-          <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">Real-time status progression and audit timeline</p>
+          <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">Real-time status progression and audit timeline</p>
         </div>
         <ShipmentStatusBadge status={currentStatus} />
       </div>
@@ -45,10 +45,10 @@ export default function TrackingTimeline({ currentStatus, statusHistory = [] }: 
         <div className="py-3 px-2">
           <div className="relative flex items-center justify-between">
             {/* Background Line */}
-            <div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-[#E5EAEB] dark:bg-slate-700 w-full z-0" />
+            <div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-fp-border-light dark:bg-slate-700 w-full z-0" />
             {/* Active Progress Line */}
             <div
-              className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-[#2F8E86] transition-all duration-500 z-0"
+              className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-fp-primary transition-all duration-500 z-0"
               style={{
                 width: `${
                   currentStageIndex >= 0
@@ -69,17 +69,17 @@ export default function TrackingTimeline({ currentStatus, statusHistory = [] }: 
                   <div
                     className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 shadow-2xs ${
                       isCurrent
-                        ? "bg-[#2F8E86] text-white ring-4 ring-[#E7F1F2] dark:ring-slate-800 scale-110"
+                        ? "bg-fp-primary text-white ring-4 ring-fp-primary-soft dark:ring-slate-800 scale-110"
                         : isPast
-                        ? "bg-[#2F8E86] text-white"
-                        : "bg-white dark:bg-slate-800 text-[#94A3B8] border-2 border-[#D9E2E3] dark:border-slate-700"
+                        ? "bg-fp-primary text-white"
+                        : "bg-white dark:bg-slate-800 text-fp-text-muted border-2 border-fp-border dark:border-slate-700"
                     }`}
                   >
                     {isPast ? <Check className="w-4 h-4" /> : <IconComp className="w-4 h-4" />}
                   </div>
                   <span
                     className={`text-[11px] font-bold mt-2 text-center whitespace-nowrap ${
-                      isCurrent ? "text-[#25776F] dark:text-[#2F8E86]" : isPast ? "text-[#111827] dark:text-slate-300" : "text-[#94A3B8]"
+                      isCurrent ? "text-fp-primary-dark dark:text-fp-primary" : isPast ? "text-fp-text-primary dark:text-slate-300" : "text-fp-text-muted"
                     }`}
                   >
                     {meta.label}
@@ -109,12 +109,12 @@ export default function TrackingTimeline({ currentStatus, statusHistory = [] }: 
 
       {/* Vertical Detailed History Audit Trail */}
       <div className="pt-2">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-4">
+        <h4 className="text-xs font-bold uppercase tracking-wider text-fp-text-secondary dark:text-slate-400 mb-4">
           Audit Log & Event History
         </h4>
 
         {statusHistory && statusHistory.length > 0 ? (
-          <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#E5EAEB] dark:before:bg-slate-700">
+          <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-fp-border-light dark:before:bg-slate-700">
             {statusHistory
               .slice()
               .reverse()
@@ -122,15 +122,15 @@ export default function TrackingTimeline({ currentStatus, statusHistory = [] }: 
                 return (
                   <div key={event.id || idx} className="relative">
                     {/* Node Dot */}
-                    <div className="absolute -left-[19px] top-1 w-3 h-3 rounded-full bg-[#2F8E86] ring-4 ring-white dark:ring-slate-900 shadow-2xs" />
+                    <div className="absolute -left-[19px] top-1 w-3 h-3 rounded-full bg-fp-primary ring-4 ring-white dark:ring-slate-900 shadow-2xs" />
 
-                    <div className="bg-[#F7F8F8] dark:bg-slate-800/60 p-3.5 rounded-xl border border-[#E5EAEB] dark:border-slate-700 hover:border-[#D9E2E3] transition">
+                    <div className="bg-fp-background dark:bg-slate-800/60 p-3.5 rounded-xl border border-fp-border-light dark:border-slate-700 hover:border-fp-border transition">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <ShipmentStatusBadge status={event.toStatus} showIcon={false} />
                           {event.location && (
-                            <span className="text-xs font-semibold text-[#111827] dark:text-slate-300 flex items-center gap-1">
-                              <MapPin className="w-3.5 h-3.5 text-[#64748B]" />
+                            <span className="text-xs font-semibold text-fp-text-primary dark:text-slate-300 flex items-center gap-1">
+                              <MapPin className="w-3.5 h-3.5 text-fp-text-secondary" />
                               <span>{event.location}</span>
                             </span>
                           )}

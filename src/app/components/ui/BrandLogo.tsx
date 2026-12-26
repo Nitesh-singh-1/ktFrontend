@@ -30,16 +30,16 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   const textColor = {
     light: "text-white",
-    dark: "text-[#111827]",
-    teal: "text-[#111827]",
-    auto: "text-[#111827] dark:text-white",
+    dark: "text-fp-text-primary",
+    teal: "text-fp-text-primary",
+    auto: "text-fp-text-primary dark:text-white",
   }[variant];
 
   const taglineColor = {
     light: "text-white/80",
-    dark: "text-[#25776F]",
-    teal: "text-[#25776F]",
-    auto: "text-[#25776F] dark:text-teal-300",
+    dark: "text-fp-primary-dark",
+    teal: "text-fp-primary-dark",
+    auto: "text-fp-primary-dark dark:text-teal-300",
   }[variant];
 
   return (
@@ -65,7 +65,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           <span className={`font-bold tracking-tight ${sizeConfig.titleText} ${textColor}`}>
             {name}
           </span>
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] dark:bg-slate-800 dark:text-teal-300 dark:border-slate-700">
+          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-fp-primary-soft text-fp-primary-dark border border-fp-border dark:bg-slate-800 dark:text-teal-300 dark:border-slate-700">
             TMS
           </span>
         </div>

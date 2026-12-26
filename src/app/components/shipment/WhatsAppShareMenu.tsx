@@ -62,9 +62,9 @@ export default function WhatsAppShareMenu({ shipmentId }: Props) {
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 mt-2 w-72 bg-white border border-[#D9E2E3] rounded-xl shadow-lg z-20 p-1.5">
+          <div className="absolute right-0 mt-2 w-72 bg-fp-surface border border-fp-border rounded-xl shadow-lg z-20 p-1.5">
             {loading && (
-              <div className="flex items-center gap-2 px-3 py-3 text-xs text-[#64748B]">
+              <div className="flex items-center gap-2 px-3 py-3 text-xs text-fp-text-secondary">
                 <Loader2 className="w-4 h-4 animate-spin" /> Loading…
               </div>
             )}
@@ -79,7 +79,7 @@ export default function WhatsAppShareMenu({ shipmentId }: Props) {
             )}
 
             {!loading && !error && links.length === 0 && (
-              <div className="px-3 py-3 text-xs text-[#64748B]">No share actions available.</div>
+              <div className="px-3 py-3 text-xs text-fp-text-secondary">No share actions available.</div>
             )}
 
             {!loading &&
@@ -92,12 +92,12 @@ export default function WhatsAppShareMenu({ shipmentId }: Props) {
                     openShareLink(link.url);
                     setOpen(false);
                   }}
-                  className="w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#E7F1F2] transition flex items-start gap-2.5 cursor-pointer"
+                  className="w-full text-left px-3 py-2.5 rounded-lg hover:bg-fp-primary-soft transition flex items-start gap-2.5 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366] mt-0.5 shrink-0" />
                   <span className="flex flex-col">
-                    <span className="text-xs font-semibold text-[#1E293B]">{link.label}</span>
-                    <span className="text-[10px] text-[#64748B]">{shareRecipientHint(link)}</span>
+                    <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">{link.label}</span>
+                    <span className="text-[10px] text-fp-text-secondary">{shareRecipientHint(link)}</span>
                   </span>
                 </button>
               ))}

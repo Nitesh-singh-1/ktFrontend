@@ -155,9 +155,9 @@ function OnboardForm() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col md:flex-row bg-[#F7F8F8] text-[#111827] font-sans">
+    <div className="min-h-screen w-full flex flex-col md:flex-row bg-fp-background text-fp-text-primary font-sans">
       {/* Left Column: Enterprise Value Proposition (desktop only) */}
-      <div className="md:w-5/12 lg:w-1/2 bg-[#111827] text-white relative hidden md:flex flex-col justify-between p-8 md:p-12 lg:p-16 overflow-hidden">
+      <div className="md:w-5/12 lg:w-1/2 bg-fp-text-primary text-white relative hidden md:flex flex-col justify-between p-8 md:p-12 lg:p-16 overflow-hidden">
         {/* Top: Brand Header */}
         <div className="relative z-10">
           <BrandLogo size="lg" variant="light" name="FleetPulse" tagline="Multi-Tenant TMS Platform" />
@@ -166,13 +166,13 @@ function OnboardForm() {
         {/* Middle: Onboarding Highlights */}
         <div className="relative z-10 my-auto py-8">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300 mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#2F8E86]"></span>
+            <span className="w-2 h-2 rounded-full bg-fp-primary"></span>
             Tenant Provisioning Engine
           </div>
 
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight leading-[1.15] text-white">
             Onboard Your Transport &{" "}
-            <span className="text-[#2F8E86]">
+            <span className="text-fp-primary">
               Logistics Fleet
             </span>
           </h1>
@@ -185,14 +185,14 @@ function OnboardForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-8 max-w-lg">
             <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
               <div className="text-sm font-bold text-white flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-[#2F8E86]" />
+                <Building2 className="w-4 h-4 text-fp-primary" />
                 <span>Isolated Workspace</span>
               </div>
               <p className="text-xs text-slate-400 mt-1 font-medium">Dedicated tenant scope & secure data segregation</p>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
               <div className="text-sm font-bold text-white flex items-center gap-2">
-                <Zap className="w-4 h-4 text-[#F4A261]" />
+                <Zap className="w-4 h-4 text-fp-accent" />
                 <span>Instant Activation</span>
               </div>
               <p className="text-xs text-slate-400 mt-1 font-medium">Ready-to-use consignment and dispatch workflows</p>
@@ -208,25 +208,25 @@ function OnboardForm() {
       </div>
 
       {/* Right Column: Onboarding Form */}
-      <div className="md:w-7/12 lg:w-1/2 flex items-center justify-center p-6 md:p-10 lg:p-14 bg-white overflow-y-auto">
+      <div className="md:w-7/12 lg:w-1/2 flex items-center justify-center p-6 md:p-10 lg:p-14 bg-fp-surface overflow-y-auto">
         <div className="w-full max-w-xl">
           {/* Header */}
           <div className="mb-6">
-            <h2 className="text-2xl md:text-3xl font-extrabold text-[#111827] tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-fp-text-primary tracking-tight">
               Register Organization
             </h2>
-            <p className="text-sm text-[#64748B] mt-1.5">
+            <p className="text-sm text-fp-text-secondary mt-1.5">
               Set up your fleet company account and provision your master administrator credentials.
             </p>
 
             {/* Plan carried over from /pricing — confirms what they're about to pay for. */}
             {chosenPlan && (
-              <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 bg-[#E7F1F2] border border-[#2F8E86]/30 rounded-xl">
-                <Tag className="w-3.5 h-3.5 text-[#2F8E86] shrink-0" />
-                <span className="text-xs font-semibold text-[#25776F]">
+              <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 bg-fp-primary-soft border border-fp-primary/30 rounded-xl">
+                <Tag className="w-3.5 h-3.5 text-fp-primary shrink-0" />
+                <span className="text-xs font-semibold text-fp-primary-dark">
                   {chosenPlan} plan selected — you&apos;ll pay after this step
                 </span>
-                <Link href="/pricing" className="text-[11px] font-semibold text-[#64748B] hover:text-[#111827] underline">
+                <Link href="/pricing" className="text-[11px] font-semibold text-fp-text-secondary hover:text-fp-text-primary underline">
                   change
                 </Link>
               </div>
@@ -236,15 +236,15 @@ function OnboardForm() {
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Organization Info Box */}
-            <div className="p-4 bg-[#F7F8F8] rounded-xl border border-[#E5EAEB] space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#64748B] flex items-center gap-1.5">
-                <Building2 className="w-4 h-4 text-[#2F8E86]" />
+            <div className="p-4 bg-fp-background rounded-xl border border-fp-border-light space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-fp-text-secondary flex items-center gap-1.5">
+                <Building2 className="w-4 h-4 text-fp-primary" />
                 Organization Details
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#64748B] mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-secondary mb-1">
                     Organization Name *
                   </label>
                   <input
@@ -254,12 +254,12 @@ function OnboardForm() {
                     placeholder="e.g. Acme Express Cargo"
                     value={formData.organizationName}
                     onChange={handleOrgNameChange}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D9E2E3] rounded-lg text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] font-medium"
+                    className="w-full px-3.5 py-2.5 bg-fp-surface border border-fp-border rounded-lg text-sm text-fp-text-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#64748B] mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-secondary mb-1">
                     Org Code *
                   </label>
                   <input
@@ -270,22 +270,22 @@ function OnboardForm() {
                     placeholder="ACME"
                     value={formData.organizationCode}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D9E2E3] rounded-lg text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] font-mono font-bold tracking-wider"
+                    className="w-full px-3.5 py-2.5 bg-fp-surface border border-fp-border rounded-lg text-sm text-fp-text-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary font-mono font-bold tracking-wider"
                   />
                 </div>
               </div>
             </div>
 
             {/* Admin Info Box */}
-            <div className="p-4 bg-[#F7F8F8] rounded-xl border border-[#E5EAEB] space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#64748B] flex items-center gap-1.5">
-                <User className="w-4 h-4 text-[#2F8E86]" />
+            <div className="p-4 bg-fp-background rounded-xl border border-fp-border-light space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-fp-text-secondary flex items-center gap-1.5">
+                <User className="w-4 h-4 text-fp-primary" />
                 Primary Administrator
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#64748B] mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-secondary mb-1">
                     Full Name *
                   </label>
                   <input
@@ -295,12 +295,12 @@ function OnboardForm() {
                     placeholder="e.g. Ramesh Kumar"
                     value={formData.adminFullName}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D9E2E3] rounded-lg text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] font-medium"
+                    className="w-full px-3.5 py-2.5 bg-fp-surface border border-fp-border rounded-lg text-sm text-fp-text-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#64748B] mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-secondary mb-1">
                     Mobile Number (10 Digits)
                   </label>
                   <input
@@ -311,12 +311,12 @@ function OnboardForm() {
                     inputMode="numeric"
                     value={formData.adminMobile || ""}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D9E2E3] rounded-lg text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] font-medium font-mono"
+                    className="w-full px-3.5 py-2.5 bg-fp-surface border border-fp-border rounded-lg text-sm text-fp-text-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary font-medium font-mono"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#64748B] mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-secondary mb-1">
                     Admin Email
                   </label>
                   <input
@@ -325,26 +325,26 @@ function OnboardForm() {
                     placeholder="admin@yourcompany.com"
                     value={formData.adminEmail || ""}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D9E2E3] rounded-lg text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] font-medium"
+                    className="w-full px-3.5 py-2.5 bg-fp-surface border border-fp-border rounded-lg text-sm text-fp-text-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary font-medium"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-xs font-semibold text-[#64748B]">
+                    <label className="block text-xs font-semibold text-fp-text-secondary">
                       Username *
                     </label>
                     {usernameAvailability.status === "checking" && (
-                      <span className="text-[10px] font-semibold text-[#64748B]">Checking…</span>
+                      <span className="text-[10px] font-semibold text-fp-text-secondary">Checking…</span>
                     )}
                     {usernameAvailability.status === "available" && (
-                      <span className="text-[10px] font-bold text-[#2F9E8F]">Available ✓</span>
+                      <span className="text-[10px] font-bold text-fp-success">Available ✓</span>
                     )}
                     {usernameAvailability.status === "taken" && (
-                      <span className="text-[10px] font-bold text-[#D95C5C]">Already taken</span>
+                      <span className="text-[10px] font-bold text-fp-error">Already taken</span>
                     )}
                     {usernameAvailability.status === "invalid" && (
-                      <span className="text-[10px] font-bold text-[#B76E32]">{usernameAvailability.message || "Invalid"}</span>
+                      <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400">{usernameAvailability.message || "Invalid"}</span>
                     )}
                   </div>
                   <input
@@ -355,18 +355,18 @@ function OnboardForm() {
                     value={formData.adminUsername}
                     onChange={handleChange}
                     aria-invalid={usernameAvailability.status === "taken" || usernameAvailability.status === "invalid"}
-                    className={`w-full px-3.5 py-2.5 bg-white border rounded-lg text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 font-medium transition ${
+                    className={`w-full px-3.5 py-2.5 bg-fp-surface border rounded-lg text-sm text-fp-text-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 font-medium transition ${
                       usernameAvailability.status === "taken" || usernameAvailability.status === "invalid"
-                        ? "border-[#D95C5C] focus:ring-[#D95C5C]/20 focus:border-[#D95C5C]"
+                        ? "border-fp-error focus:ring-fp-error/20 focus:border-fp-error"
                         : usernameAvailability.status === "available"
-                        ? "border-[#2F9E8F] focus:ring-[#2F9E8F]/20 focus:border-[#2F9E8F]"
-                        : "border-[#D9E2E3] focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                        ? "border-fp-success focus:ring-fp-success/20 focus:border-fp-success"
+                        : "border-fp-border focus:ring-fp-primary/20 focus:border-fp-primary"
                     }`}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#64748B] mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-secondary mb-1">
                     Password *
                   </label>
                   <div className="relative">
@@ -377,12 +377,12 @@ function OnboardForm() {
                       placeholder="••••••••••••"
                       value={formData.adminPassword}
                       onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 pr-10 bg-white border border-[#D9E2E3] rounded-lg text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] font-medium"
+                      className="w-full px-3.5 py-2.5 pr-10 bg-fp-surface border border-fp-border rounded-lg text-sm text-fp-text-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary font-medium"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#94A3B8] hover:text-[#64748B] cursor-pointer"
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-fp-text-muted hover:text-fp-text-secondary cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -393,16 +393,16 @@ function OnboardForm() {
 
             {/* Error Message */}
             {error && (
-              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-[#D95C5C] text-xs font-semibold flex items-start gap-2.5">
-                <AlertCircle className="w-4 h-4 text-[#D95C5C] mt-0.5 shrink-0" />
+              <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 text-fp-error text-xs font-semibold flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 text-fp-error mt-0.5 shrink-0" />
                 <div className="leading-snug">{error}</div>
               </div>
             )}
 
             {/* Success Message */}
             {successMsg && (
-              <div className="p-3.5 rounded-xl bg-[#E7F1F2] border border-[#2F9E8F]/40 text-[#2F9E8F] text-xs font-semibold flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#2F9E8F] shrink-0" />
+              <div className="p-3.5 rounded-xl bg-fp-primary-soft border border-fp-success/40 text-fp-success text-xs font-semibold flex items-center gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-fp-success shrink-0" />
                 <div>{successMsg}</div>
               </div>
             )}
@@ -411,7 +411,7 @@ function OnboardForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 px-4 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-sm transition-all duration-150 flex items-center justify-center gap-2 shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full py-3.5 px-4 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-sm transition-all duration-150 flex items-center justify-center gap-2 shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {loading ? (
                 <>
@@ -428,10 +428,10 @@ function OnboardForm() {
           </form>
 
           {/* Login Link */}
-          <div className="mt-6 pt-5 border-t border-[#E5EAEB] text-center">
-            <p className="text-xs text-[#64748B]">
+          <div className="mt-6 pt-5 border-t border-fp-border-light text-center">
+            <p className="text-xs text-fp-text-secondary">
               Already have an organization workspace?{" "}
-              <Link href="/login" className="font-bold text-[#2F8E86] hover:text-[#25776F] hover:underline">
+              <Link href="/login" className="font-bold text-fp-primary hover:text-fp-primary-dark hover:underline">
                 Sign in to existing account
               </Link>
             </p>
@@ -448,8 +448,8 @@ export default function OnboardPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="min-h-screen w-full flex items-center justify-center bg-[#F7F8F8]">
-          <div className="w-10 h-10 border-3 border-[#2F8E86] border-t-transparent rounded-full animate-spin" />
+        <div className="min-h-screen w-full flex items-center justify-center bg-fp-background">
+          <div className="w-10 h-10 border-3 border-fp-primary border-t-transparent rounded-full animate-spin" />
         </div>
       }
     >

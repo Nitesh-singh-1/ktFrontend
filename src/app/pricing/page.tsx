@@ -64,14 +64,14 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8F8] dark:bg-slate-950 text-[#111827] dark:text-white font-sans">
+    <div className="min-h-screen bg-fp-background dark:bg-slate-950 text-fp-text-primary dark:text-white font-sans">
       {/* Header */}
-      <header className="border-b border-[#E5EAEB] dark:border-slate-800 bg-white dark:bg-slate-900">
+      <header className="border-b border-fp-border-light dark:border-slate-800 bg-white dark:bg-slate-900">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
           <BrandLogo size="md" name="FleetPulse" tagline="Multi-Tenant TMS Platform" />
           <Link
             href="/login"
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#25776F] dark:text-teal-300 hover:bg-[#E7F1F2] dark:hover:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl transition"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-fp-primary-dark dark:text-teal-300 hover:bg-fp-primary-soft dark:hover:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl transition"
           >
             <LogIn className="w-3.5 h-3.5" />
             <span>Sign in</span>
@@ -82,7 +82,7 @@ export default function PricingPage() {
       <main className="max-w-6xl mx-auto px-6 py-12 sm:py-16">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Choose your plan</h1>
-          <p className="mt-3 text-sm sm:text-base text-[#64748B] dark:text-slate-400">
+          <p className="mt-3 text-sm sm:text-base text-fp-text-secondary dark:text-slate-400">
             Pick a plan, create your organization, and pay — you&apos;ll be running in minutes.
             There&apos;s no auto-debit: the term you buy simply runs out, and you choose whether to
             renew.
@@ -101,7 +101,7 @@ export default function PricingPage() {
         </div>
 
         {error && (
-          <div className="max-w-xl mx-auto mb-8 p-4 bg-red-50 dark:bg-red-950/40 border border-[#D95C5C]/30 rounded-xl text-[#D95C5C] flex items-center gap-3">
+          <div className="max-w-xl mx-auto mb-8 p-4 bg-red-50 dark:bg-red-950/40 border border-fp-error/30 rounded-xl text-fp-error flex items-center gap-3">
             <AlertCircle className="w-5 h-5 shrink-0" />
             <span className="text-sm font-semibold">{error}</span>
           </div>
@@ -109,10 +109,10 @@ export default function PricingPage() {
 
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-[#2F8E86]" />
+            <Loader2 className="w-8 h-8 animate-spin text-fp-primary" />
           </div>
         ) : plans.length === 0 && !error ? (
-          <p className="text-center text-sm text-[#64748B] dark:text-slate-400 py-20">
+          <p className="text-center text-sm text-fp-text-secondary dark:text-slate-400 py-20">
             No plans are published right now. Please contact support.
           </p>
         ) : (
@@ -124,18 +124,18 @@ export default function PricingPage() {
                   key={plan.id}
                   className={`relative flex flex-col gap-5 p-6 rounded-2xl border shadow-xs bg-white dark:bg-slate-900 transition ${
                     featured
-                      ? "border-[#2F8E86] dark:border-teal-700 md:scale-[1.03] shadow-md"
-                      : "border-[#E5EAEB] dark:border-slate-800"
+                      ? "border-fp-primary dark:border-teal-700 md:scale-[1.03] shadow-md"
+                      : "border-fp-border-light dark:border-slate-800"
                   }`}
                 >
                   {featured && (
-                    <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 bg-[#2F8E86] text-white rounded-md whitespace-nowrap">
+                    <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 bg-fp-primary text-white rounded-md whitespace-nowrap">
                       Most popular
                     </span>
                   )}
 
                   <div>
-                    <div className="text-[10px] uppercase font-bold tracking-wider text-[#2F8E86] dark:text-teal-400">
+                    <div className="text-[10px] uppercase font-bold tracking-wider text-fp-primary dark:text-teal-400">
                       {plan.tier}
                     </div>
                     <h2 className="text-lg font-bold mt-0.5">{plan.name}</h2>
@@ -148,14 +148,14 @@ export default function PricingPage() {
                       <span className="text-3xl font-bold">
                         {formatCurrency(cycleFor(plan, months)?.pricePerMonth ?? plan.monthlyPrice)}
                       </span>
-                      <span className="text-xs text-[#64748B] dark:text-slate-400">/ month</span>
+                      <span className="text-xs text-fp-text-secondary dark:text-slate-400">/ month</span>
                     </div>
                     {months > 1 && (
-                      <p className="mt-1 text-[11px] text-[#64748B] dark:text-slate-400">
+                      <p className="mt-1 text-[11px] text-fp-text-secondary dark:text-slate-400">
                         {formatCurrency(cycleFor(plan, months)?.price ?? plan.monthlyPrice * months)}{" "}
                         billed once for {cycleLabel(months)}
                         {(cycleFor(plan, months)?.savings ?? 0) > 0 && (
-                          <span className="font-bold text-[#25776F] dark:text-teal-300">
+                          <span className="font-bold text-fp-primary-dark dark:text-teal-300">
                             {" "}
                             · save {formatCurrency(cycleFor(plan, months)!.savings)}
                           </span>
@@ -164,7 +164,7 @@ export default function PricingPage() {
                     )}
                   </div>
 
-                  <ul className="space-y-2 text-xs text-[#64748B] dark:text-slate-400">
+                  <ul className="space-y-2 text-xs text-fp-text-secondary dark:text-slate-400">
                     {[
                       "Bookings, Bilty/GR and Challan workflow",
                       "GST-ready invoicing and bill book",
@@ -172,7 +172,7 @@ export default function PricingPage() {
                       "Email support",
                     ].map((f) => (
                       <li key={f} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 mt-px text-[#2F8E86] shrink-0" />
+                        <Check className="w-3.5 h-3.5 mt-px text-fp-primary shrink-0" />
                         <span>{f}</span>
                       </li>
                     ))}
@@ -183,8 +183,8 @@ export default function PricingPage() {
                     onClick={() => choose(plan)}
                     className={`mt-auto inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer ${
                       featured
-                        ? "bg-[#2F8E86] hover:bg-[#25776F] text-white"
-                        : "bg-white dark:bg-slate-800 hover:bg-[#E7F1F2] dark:hover:bg-slate-700 text-[#25776F] dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700"
+                        ? "bg-fp-primary hover:bg-fp-primary-dark text-white"
+                        : "bg-white dark:bg-slate-800 hover:bg-fp-primary-soft dark:hover:bg-slate-700 text-fp-primary-dark dark:text-teal-300 border border-fp-border dark:border-slate-700"
                     }`}
                   >
                     <span>{signedIn ? "Manage subscription" : "Get started"}</span>
@@ -196,9 +196,9 @@ export default function PricingPage() {
           </div>
         )}
 
-        <p className="text-center text-xs text-[#94A3B8] dark:text-slate-500 mt-10">
+        <p className="text-center text-xs text-fp-text-muted dark:text-slate-500 mt-10">
           Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-[#2F8E86] hover:underline">
+          <Link href="/login" className="font-semibold text-fp-primary hover:underline">
             Sign in
           </Link>
           {" · "}
@@ -207,14 +207,14 @@ export default function PricingPage() {
 
         {/* Policy links — a buyer decides here, so the terms that govern the
             purchase are reachable from this page, not only from the footer. */}
-        <div className="mt-4 flex items-center justify-center gap-3 flex-wrap text-xs text-[#94A3B8] dark:text-slate-500">
-          <Link href="/terms" className="hover:text-[#2F8E86] font-medium">Terms of Service</Link>
+        <div className="mt-4 flex items-center justify-center gap-3 flex-wrap text-xs text-fp-text-muted dark:text-slate-500">
+          <Link href="/terms" className="hover:text-fp-primary font-medium">Terms of Service</Link>
           <span>•</span>
-          <Link href="/refund" className="hover:text-[#2F8E86] font-medium">Refund &amp; Cancellation</Link>
+          <Link href="/refund" className="hover:text-fp-primary font-medium">Refund &amp; Cancellation</Link>
           <span>•</span>
-          <Link href="/privacy" className="hover:text-[#2F8E86] font-medium">Privacy Policy</Link>
+          <Link href="/privacy" className="hover:text-fp-primary font-medium">Privacy Policy</Link>
           <span>•</span>
-          <Link href="/contact" className="hover:text-[#2F8E86] font-medium">Contact Us</Link>
+          <Link href="/contact" className="hover:text-fp-primary font-medium">Contact Us</Link>
         </div>
       </main>
     </div>

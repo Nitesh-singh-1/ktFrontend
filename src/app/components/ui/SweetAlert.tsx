@@ -67,10 +67,10 @@ export const sweetAlert = {
 // =============================================================================
 
 const ICON_SPEC: Record<SweetAlertType, { bg: string; fg: string; Icon: React.ElementType }> = {
-  error:   { bg: "bg-rose-100 dark:bg-rose-500/15",       fg: "text-[#D95C5C]",  Icon: AlertCircle },
-  success: { bg: "bg-emerald-100 dark:bg-emerald-500/15", fg: "text-[#2F9E8F]",  Icon: CheckCircle2 },
+  error:   { bg: "bg-rose-100 dark:bg-rose-500/15",       fg: "text-fp-error",  Icon: AlertCircle },
+  success: { bg: "bg-emerald-100 dark:bg-emerald-500/15", fg: "text-fp-success",  Icon: CheckCircle2 },
   warning: { bg: "bg-amber-100 dark:bg-amber-500/15",     fg: "text-amber-600",  Icon: AlertTriangle },
-  confirm: { bg: "bg-slate-100 dark:bg-slate-800",        fg: "text-[#2F8E86]",  Icon: HelpCircle },
+  confirm: { bg: "bg-slate-100 dark:bg-slate-800",        fg: "text-fp-primary",  Icon: HelpCircle },
 };
 
 // =============================================================================
@@ -164,8 +164,8 @@ function SweetAlertDialog({
   const cancelText = payload.cancelText ?? "Cancel";
 
   const confirmClass = payload.danger
-    ? "bg-[#D95C5C] hover:bg-[#B84848] focus-visible:ring-rose-300"
-    : "bg-[#2F8E86] hover:bg-[#25776F] focus-visible:ring-[#2F8E86]/40";
+    ? "bg-fp-error hover:bg-red-600 dark:bg-red-400 focus-visible:ring-rose-300"
+    : "bg-fp-primary hover:bg-fp-primary-dark focus-visible:ring-fp-primary/40";
 
   return (
     <div
@@ -180,7 +180,7 @@ function SweetAlertDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-[#E5EAEB] dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150"
+        className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-fp-border-light dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150"
       >
         <div className="flex items-start gap-3 sm:gap-4">
           <div
@@ -191,12 +191,12 @@ function SweetAlertDialog({
           <div className="min-w-0 flex-1">
             <h2
               id={titleId}
-              className="text-base sm:text-lg font-bold text-[#111827] dark:text-white leading-snug break-words"
+              className="text-base sm:text-lg font-bold text-fp-text-primary dark:text-white leading-snug break-words"
             >
               {payload.title}
             </h2>
             {payload.message && (
-              <p className="mt-1 text-sm text-[#64748B] dark:text-slate-400 leading-relaxed whitespace-pre-line break-words">
+              <p className="mt-1 text-sm text-fp-text-secondary dark:text-slate-400 leading-relaxed whitespace-pre-line break-words">
                 {payload.message}
               </p>
             )}
@@ -209,7 +209,7 @@ function SweetAlertDialog({
               ref={cancelBtnRef}
               type="button"
               onClick={() => onClose(false)}
-              className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-semibold text-center text-[#64748B] dark:text-slate-300 bg-transparent hover:bg-[#F7F8F8] dark:hover:bg-slate-800 border border-[#E5EAEB] dark:border-slate-700 rounded-lg transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F8E86]/30"
+              className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-semibold text-center text-fp-text-secondary dark:text-slate-300 bg-transparent hover:bg-fp-background dark:hover:bg-slate-800 border border-fp-border-light dark:border-slate-700 rounded-lg transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-fp-primary/30"
             >
               {cancelText}
             </button>

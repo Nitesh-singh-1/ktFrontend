@@ -352,10 +352,10 @@ function TripSettlementContent() {
     if (status === TripStatus.Completed || status === 6) {
       return (
         <span
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#25776F] dark:text-teal-400"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-fp-primary-dark dark:text-teal-400"
           title="Status: Settled & Completed"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#2F8E86] shrink-0" />
+          <span className="w-1.5 h-1.5 rounded-full bg-fp-primary shrink-0" />
           <span>Settled & Completed</span>
         </span>
       );
@@ -428,7 +428,7 @@ function TripSettlementContent() {
           <button
             type="button"
             onClick={fetchTrips}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white dark:bg-slate-800 hover:bg-[#E7F1F2] dark:hover:bg-slate-700 text-[#25776F] border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-semibold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white dark:bg-slate-800 hover:bg-fp-primary-soft dark:hover:bg-slate-700 text-fp-primary-dark border border-fp-border dark:border-slate-700 rounded-xl text-xs font-semibold transition cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Refresh</span>
@@ -439,7 +439,7 @@ function TripSettlementContent() {
       {/* 4 Clean KPI Cards (matches delivery-settlement) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Active Trips */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Active Trips
@@ -460,7 +460,7 @@ function TripSettlementContent() {
         </div>
 
         {/* Card 2: Driver Advances Given */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Driver Advances Given
@@ -480,7 +480,7 @@ function TripSettlementContent() {
         </div>
 
         {/* Card 3: On-Road Expenses */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               On-Road Expenses
@@ -500,34 +500,34 @@ function TripSettlementContent() {
         </div>
 
         {/* Card 4: Completed & Settled */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Completed &amp; Settled
             </span>
-            <div className="w-9 h-9 rounded-xl bg-[#2F8E86]/10 text-[#2F8E86] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-fp-primary/10 text-fp-primary flex items-center justify-center">
               <ShieldCheck className="w-4.5 h-4.5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-[#2F8E86] dark:text-teal-400 font-mono">
+            <span className="text-2xl font-bold text-fp-primary dark:text-teal-400 font-mono">
               {metrics.completedCount}
             </span>
             <span className="text-xs text-slate-500">trips closed</span>
           </div>
-          <p className="text-xs text-[#25776F] dark:text-teal-400 mt-1.5 font-medium">
+          <p className="text-xs text-fp-primary-dark dark:text-teal-400 mt-1.5 font-medium">
             Reconciled Driver Ledgers
           </p>
         </div>
       </div>
 
       {/* Filter and Search Bar with CustomSelect */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs space-y-3">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Search Box */}
           <div className="flex-1 flex gap-2">
             <div className="relative flex-1">
-              <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-[#94A3B8]">
+              <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-fp-text-muted">
                 <Search className="w-3.5 h-3.5" />
               </span>
               <input
@@ -535,7 +535,7 @@ function TripSettlementContent() {
                 placeholder="Search by Trip No, Vehicle, Driver, Route..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 bg-[#F7F8F8] dark:bg-slate-800/80 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86]"
+                className="w-full pl-8 pr-3 py-2 bg-fp-background dark:bg-slate-800/80 border border-fp-border dark:border-slate-700 rounded-xl text-xs font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary"
               />
             </div>
           </div>
@@ -613,10 +613,10 @@ function TripSettlementContent() {
             header: "Trip / Challan No",
             render: (t) => (
               <div className="whitespace-nowrap" title={`Trip: ${t.tripNo}`}>
-                <span className="font-mono font-bold text-[#2F8E86] dark:text-teal-400">
+                <span className="font-mono font-bold text-fp-primary dark:text-teal-400">
                   {t.tripNo}
                 </span>
-                <span className="block text-[11px] font-normal text-[#64748B] dark:text-slate-400 font-sans mt-0.5">
+                <span className="block text-[11px] font-normal text-fp-text-secondary dark:text-slate-400 font-sans mt-0.5">
                   {t.shipments?.length || 0} bilties loaded
                 </span>
               </div>
@@ -627,7 +627,7 @@ function TripSettlementContent() {
             header: "Date",
             render: (t) => (
               <span
-                className="whitespace-nowrap text-[#64748B] dark:text-slate-400 font-medium text-xs"
+                className="whitespace-nowrap text-fp-text-secondary dark:text-slate-400 font-medium text-xs"
                 title={`Trip Date: ${formatDate(t.tripDate)}`}
               >
                 {formatDate(t.tripDate)}
@@ -642,11 +642,11 @@ function TripSettlementContent() {
                 className="max-w-[220px]"
                 title={`Vehicle: ${t.vehicleNo || "—"}\nDriver: ${t.driverName || "—"}`}
               >
-                <div className="font-semibold text-[#111827] dark:text-white flex items-center gap-1 truncate">
-                  <Truck className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />
+                <div className="font-semibold text-fp-text-primary dark:text-white flex items-center gap-1 truncate">
+                  <Truck className="w-3.5 h-3.5 text-fp-text-muted shrink-0" />
                   <span>{t.vehicleNo || "—"}</span>
                 </div>
-                <div className="text-[#64748B] dark:text-slate-400 text-[11px] mt-0.5 flex items-center gap-1 truncate">
+                <div className="text-fp-text-secondary dark:text-slate-400 text-[11px] mt-0.5 flex items-center gap-1 truncate">
                   <User className="w-3 h-3 shrink-0" />
                   <span className="truncate">
                     {t.driverName || "Driver"}
@@ -661,11 +661,11 @@ function TripSettlementContent() {
             header: "Route",
             render: (t) => (
               <div
-                className="flex items-center gap-1.5 font-bold text-[#111827] dark:text-slate-200 whitespace-nowrap text-xs"
+                className="flex items-center gap-1.5 font-bold text-fp-text-primary dark:text-slate-200 whitespace-nowrap text-xs"
                 title={`Route: ${t.originLocationName || "Origin"} → ${t.destinationLocationName || "Destination"}`}
               >
                 <span>{t.originLocationName || "Origin"}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#4A90E2] shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-fp-info shrink-0" />
                 <span>{t.destinationLocationName || "Destination"}</span>
               </div>
             ),
@@ -685,7 +685,7 @@ function TripSettlementContent() {
                   >
                     {formatCurrency(totalAdv)}
                   </span>
-                  <span className="block text-[10px] text-[#94A3B8] font-sans mt-0.5">
+                  <span className="block text-[10px] text-fp-text-muted font-sans mt-0.5">
                     Cash: {formatCurrency(t.driverAdvanceCash || 0)} | Fuel:{" "}
                     {formatCurrency(t.driverAdvanceFuel || 0)}
                   </span>
@@ -705,7 +705,7 @@ function TripSettlementContent() {
                 >
                   {formatCurrency(t.totalExpenses || 0)}
                 </span>
-                <span className="block text-[10px] text-[#94A3B8] font-sans mt-0.5">
+                <span className="block text-[10px] text-fp-text-muted font-sans mt-0.5">
                   {t.expenses?.length || 0} vouchers
                 </span>
               </div>
@@ -717,7 +717,7 @@ function TripSettlementContent() {
             align: "right",
             render: (t) => (
               <span
-                className="font-mono font-bold text-[#111827] dark:text-white whitespace-nowrap text-xs"
+                className="font-mono font-bold text-fp-text-primary dark:text-white whitespace-nowrap text-xs"
                 title={`Net Profit Margin: ${formatCurrency(t.netProfitMargin || 0)}`}
               >
                 {formatCurrency(t.netProfitMargin || 0)}
@@ -742,8 +742,8 @@ function TripSettlementContent() {
                   title={isCompleted ? "View Settlement Statement" : "Settle this trip"}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-2xs transition cursor-pointer ml-auto ${
                     isCompleted
-                      ? "bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 text-[#25776F] dark:text-teal-400 hover:bg-[#E7F1F2] dark:hover:bg-slate-700"
-                      : "bg-[#2F8E86] hover:bg-[#25776F] text-white"
+                      ? "bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 text-fp-primary-dark dark:text-teal-400 hover:bg-fp-primary-soft dark:hover:bg-slate-700"
+                      : "bg-fp-primary hover:bg-fp-primary-dark text-white"
                   }`}
                 >
                   {isCompleted ? (
@@ -767,25 +767,25 @@ function TripSettlementContent() {
       {/* Trip Settlement Modal — Driver Reconciliation Ledger retained */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-[#E5EAEB] dark:border-slate-800 animate-in fade-in zoom-in duration-150 max-h-[90vh] overflow-y-auto scrollbar-thin">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-fp-border-light dark:border-slate-800 animate-in fade-in zoom-in duration-150 max-h-[90vh] overflow-y-auto scrollbar-thin">
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#E5EAEB] dark:border-slate-800">
+            <div className="flex items-center justify-between pb-4 border-b border-fp-border-light dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#E7F1F2] dark:bg-teal-950/40 text-[#2F8E86] flex items-center justify-center font-bold shadow-2xs shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-fp-primary-soft dark:bg-teal-950/40 text-fp-primary flex items-center justify-center font-bold shadow-2xs shrink-0">
                   <Calculator className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="text-base font-bold text-[#111827] dark:text-white">
+                    <h3 className="text-base font-bold text-fp-text-primary dark:text-white">
                       Trip Settlement Statement
                     </h3>
                     {activeTripSummary && (
-                      <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-teal-300 border border-[#2F8E86]/30">
+                      <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-teal-300 border border-fp-primary/30">
                         {activeTripSummary.tripNo}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">
                     Vehicle: {activeTripSummary?.vehicleNo || "—"} | Driver:{" "}
                     {activeTripSummary?.driverName || "—"}
                   </p>
@@ -802,23 +802,23 @@ function TripSettlementContent() {
 
             {loadingSummary ? (
               <div className="py-16 text-center text-slate-500">
-                <div className="w-8 h-8 border-4 border-[#2F8E86] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+                <div className="w-8 h-8 border-4 border-fp-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
                 Calculating trip financials...
               </div>
             ) : (
               <form onSubmit={handleSubmitSettlement} className="mt-5 space-y-4">
                 {/* Odometer & Kilometers */}
-                <div className="p-3 bg-[#F7F8F8] dark:bg-slate-800 rounded-xl border border-[#E5EAEB] dark:border-slate-700 grid grid-cols-3 gap-3 text-center">
+                <div className="p-3 bg-fp-background dark:bg-slate-800 rounded-xl border border-fp-border-light dark:border-slate-700 grid grid-cols-3 gap-3 text-center">
                   <div>
-                    <span className="text-[11px] uppercase font-semibold text-[#64748B]">
+                    <span className="text-[11px] uppercase font-semibold text-fp-text-secondary">
                       Start Odometer
                     </span>
-                    <div className="text-base font-bold font-mono text-[#111827] dark:text-slate-200">
+                    <div className="text-base font-bold font-mono text-fp-text-primary dark:text-slate-200">
                       {activeTripSummary?.startOdometer || 0} KM
                     </div>
                   </div>
                   <div>
-                    <span className="text-[11px] uppercase font-semibold text-[#64748B]">
+                    <span className="text-[11px] uppercase font-semibold text-fp-text-secondary">
                       End Odometer *
                     </span>
                     <input
@@ -826,14 +826,14 @@ function TripSettlementContent() {
                       value={endOdometer}
                       onChange={(e) => setEndOdometer(e.target.value)}
                       placeholder="e.g. 52400"
-                      className="w-full mt-0.5 px-2 py-1 text-center font-mono font-bold text-sm bg-white dark:bg-slate-900 border border-[#D9E2E3] dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86]"
+                      className="w-full mt-0.5 px-2 py-1 text-center font-mono font-bold text-sm bg-white dark:bg-slate-900 border border-fp-border dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary"
                     />
                   </div>
                   <div>
-                    <span className="text-[11px] uppercase font-semibold text-[#64748B]">
+                    <span className="text-[11px] uppercase font-semibold text-fp-text-secondary">
                       Total Distance
                     </span>
-                    <div className="text-base font-bold font-mono text-[#2F8E86] dark:text-teal-400">
+                    <div className="text-base font-bold font-mono text-fp-primary dark:text-teal-400">
                       {Number(endOdometer) > (activeTripSummary?.startOdometer || 0)
                         ? Number(endOdometer) - (activeTripSummary?.startOdometer || 0)
                         : 0}{" "}
@@ -940,13 +940,13 @@ function TripSettlementContent() {
                 {/* Additional Expenses Section (Quick Add) */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#111827] dark:text-slate-300">
+                    <span className="text-xs font-bold text-fp-text-primary dark:text-slate-300">
                       Extra On-Road Receipts Handed by Driver
                     </span>
                     <button
                       type="button"
                       onClick={handleAddExtraExpense}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#2F8E86] hover:text-[#25776F] cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-fp-primary hover:text-fp-primary-dark cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" /> Add Voucher
                     </button>
@@ -955,7 +955,7 @@ function TripSettlementContent() {
                   {extraExpenses.map((exp, idx) => (
                     <div
                       key={idx}
-                      className="p-2.5 bg-[#F7F8F8] dark:bg-slate-800 rounded-lg border border-[#E5EAEB] dark:border-slate-700 grid grid-cols-1 sm:grid-cols-4 gap-2 items-center text-xs"
+                      className="p-2.5 bg-fp-background dark:bg-slate-800 rounded-lg border border-fp-border-light dark:border-slate-700 grid grid-cols-1 sm:grid-cols-4 gap-2 items-center text-xs"
                     >
                       <select
                         value={exp.expenseType}
@@ -966,7 +966,7 @@ function TripSettlementContent() {
                             Number(e.target.value)
                           )
                         }
-                        className="bg-white dark:bg-slate-900 border border-[#D9E2E3] dark:border-slate-700 rounded p-1.5 focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86]"
+                        className="bg-white dark:bg-slate-900 border border-fp-border dark:border-slate-700 rounded p-1.5 focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary"
                       >
                         <option value={TripExpenseType.Fuel}>Diesel / Fuel</option>
                         <option value={TripExpenseType.Toll}>Toll Tax</option>
@@ -984,7 +984,7 @@ function TripSettlementContent() {
                         onChange={(e) =>
                           handleUpdateExtraExpense(idx, "amount", e.target.value)
                         }
-                        className="bg-white dark:bg-slate-900 border border-[#D9E2E3] dark:border-slate-700 rounded p-1.5 font-mono focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86]"
+                        className="bg-white dark:bg-slate-900 border border-fp-border dark:border-slate-700 rounded p-1.5 font-mono focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary"
                       />
 
                       <input
@@ -994,7 +994,7 @@ function TripSettlementContent() {
                         onChange={(e) =>
                           handleUpdateExtraExpense(idx, "receiptNo", e.target.value)
                         }
-                        className="bg-white dark:bg-slate-900 border border-[#D9E2E3] dark:border-slate-700 rounded p-1.5 focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86]"
+                        className="bg-white dark:bg-slate-900 border border-fp-border dark:border-slate-700 rounded p-1.5 focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary"
                       />
 
                       <div className="flex items-center gap-2">
@@ -1005,7 +1005,7 @@ function TripSettlementContent() {
                           onChange={(e) =>
                             handleUpdateExtraExpense(idx, "remarks", e.target.value)
                           }
-                          className="w-full bg-white dark:bg-slate-900 border border-[#D9E2E3] dark:border-slate-700 rounded p-1.5 focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86]"
+                          className="w-full bg-white dark:bg-slate-900 border border-fp-border dark:border-slate-700 rounded p-1.5 focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary"
                         />
                         <button
                           type="button"
@@ -1022,7 +1022,7 @@ function TripSettlementContent() {
                 {/* Final Handover & Mode */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+                    <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
                       Settled / Reconciled Amount (₹) *
                     </label>
                     <input
@@ -1031,12 +1031,12 @@ function TripSettlementContent() {
                       required
                       value={settledAmount}
                       onChange={(e) => setSettledAmount(e.target.value)}
-                      className="w-full h-10 px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86] font-mono font-bold text-[#111827] dark:text-white shadow-2xs"
+                      className="w-full h-10 px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary font-mono font-bold text-fp-text-primary dark:text-white shadow-2xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+                    <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
                       Settlement Mode *
                     </label>
                     <CustomSelect
@@ -1054,7 +1054,7 @@ function TripSettlementContent() {
 
                 {/* Settlement Notes */}
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
                     Settlement Remarks / Handover Notes
                   </label>
                   <textarea
@@ -1062,23 +1062,23 @@ function TripSettlementContent() {
                     value={settlementRemarks}
                     onChange={(e) => setSettlementRemarks(e.target.value)}
                     placeholder="e.g. Received ₹1,250 cash from driver Ramesh; trip completed with zero shortage."
-                    className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86] text-[#111827] dark:text-white shadow-2xs"
+                    className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary text-fp-text-primary dark:text-white shadow-2xs"
                   />
                 </div>
 
                 {/* Action Buttons */}
-                <div className="pt-3 border-t border-[#E5EAEB] dark:border-slate-800 flex items-center justify-end gap-3">
+                <div className="pt-3 border-t border-fp-border-light dark:border-slate-800 flex items-center justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="px-4 py-2 text-xs font-semibold text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8] dark:hover:bg-slate-800 rounded-lg transition cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background dark:hover:bg-slate-800 rounded-lg transition cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#2F8E86] hover:bg-[#25776F] disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-fp-primary hover:bg-fp-primary-dark disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
                   >
                     {submitting ? (
                       <>

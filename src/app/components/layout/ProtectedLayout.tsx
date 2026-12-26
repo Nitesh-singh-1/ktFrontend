@@ -60,31 +60,31 @@ export default function ProtectedLayout({
   const isRestrictedForSubUser = isSaaSConfigRoute && !isSuperUser;
 
   return (
-    <div className="flex min-h-screen bg-[#F7F8F8] dark:bg-slate-950 text-[#111827] dark:text-slate-100 font-sans antialiased">
+    <div className="flex min-h-screen bg-fp-background dark:bg-slate-950 text-fp-text-primary dark:text-slate-100 font-sans antialiased">
       <Sidebar isOpen={isOpen} setIsOpen={setIsOpen} />
 
       <div
-        className={`flex-1 flex flex-col min-h-screen bg-[#F7F8F8] dark:bg-slate-950 transition-all duration-300 ease-in-out
+        className={`flex-1 flex flex-col min-h-screen bg-fp-background dark:bg-slate-950 transition-all duration-300 ease-in-out
         ${isOpen ? "ml-64" : "ml-20"}`}
       >
         <Navbar />
 
-        <main className="flex-1 p-6 lg:p-8 bg-[#F7F8F8] dark:bg-slate-950">
+        <main className="flex-1 p-6 lg:p-8 bg-fp-background dark:bg-slate-950">
           {isRestrictedForSubUser ? (
-            <div className="max-w-2xl mx-auto my-16 p-8 rounded-2xl bg-white dark:bg-slate-900 border border-[#D95C5C]/30 shadow-xs text-center space-y-5">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-[#D95C5C]/10 border border-[#D95C5C]/20 flex items-center justify-center text-[#D95C5C]">
+            <div className="max-w-2xl mx-auto my-16 p-8 rounded-2xl bg-white dark:bg-slate-900 border border-fp-error/30 shadow-xs text-center space-y-5">
+              <div className="w-16 h-16 mx-auto rounded-2xl bg-fp-error/10 border border-fp-error/20 flex items-center justify-center text-fp-error">
                 <ShieldAlert className="w-8 h-8" />
               </div>
 
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D95C5C]/10 border border-[#D95C5C]/20 text-[#D95C5C] text-xs font-bold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fp-error/10 border border-fp-error/20 text-fp-error text-xs font-bold uppercase tracking-wider">
                   <Lock className="w-3.5 h-3.5" />
                   <span>Super User Restricted Area</span>
                 </div>
-                <h2 className="text-xl font-bold text-[#111827] dark:text-white">
+                <h2 className="text-xl font-bold text-fp-text-primary dark:text-white">
                   Access Denied
                 </h2>
-                <p className="text-sm text-[#64748B] dark:text-slate-400 max-w-md mx-auto">
+                <p className="text-sm text-fp-text-secondary dark:text-slate-400 max-w-md mx-auto">
                   SaaS Configuration, Subscription Management, and Tenant Settings are strictly restricted to Organization Super Users / Tenant Owners.
                 </p>
               </div>
@@ -92,7 +92,7 @@ export default function ProtectedLayout({
               <div className="pt-2 flex items-center justify-center">
                 <Link
                   href="/dashboard/"
-                  className="px-6 py-2.5 rounded-xl bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-bold transition shadow-xs"
+                  className="px-6 py-2.5 rounded-xl bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-bold transition shadow-xs"
                 >
                   Return to Dashboard
                 </Link>

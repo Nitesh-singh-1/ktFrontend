@@ -5,23 +5,49 @@
 
 :root {
   /* =========================================================================
-     FleetPulse Global Design System Core Tokens
+     FleetPulse design tokens.
+
+     Every token is a CSS custom property so that a palette switch or a change of
+     light/dark mode is a variable swap at runtime, not a rebuild. Components must
+     use the Tailwind utilities generated below (bg-fp-primary, text-fp-text-secondary,
+     …) rather than a literal hex: a literal compiles to a fixed value and silently
+     opts that element out of theming.
+
+     Two independent axes:
+       - palette  -> [data-theme="…"] blocks, below. Changes the brand hue only.
+       - mode     -> .dark block, below. Changes surfaces, text and borders only.
+     Keeping them separate is what allows "Ocean Blue + dark".
      ========================================================================= */
+
+  /* Brand hue — overridden per palette */
   --fp-primary: #2F8E86;
   --fp-primary-dark: #25776F;
   --fp-primary-soft: #E7F1F2;
+  --fp-primary-ring: #2F8E86;
+  --fp-primary-active: #1E625B;
+  --fp-primary-wash: #F6FAFA;
+  --fp-primary-border: #C1DDDB;
+  --fp-primary-soft-active: #D7E0E1;
+  --fp-info: #4A90E2;
+
+  /* Surfaces, text and borders — overridden by mode (.dark) */
   --fp-background: #F7F8F8;
   --fp-surface: #FFFFFF;
+  --fp-surface-muted: #F7F8F8;
   --fp-text-primary: #111827;
   --fp-text-secondary: #64748B;
   --fp-text-muted: #94A3B8;
   --fp-border: #D9E2E3;
   --fp-border-light: #E5EAEB;
-  --fp-info: #4A90E2;
+
+  /* Semantic status colours — constant across palettes, so that "error" never
+     reads as the brand hue of whichever palette happens to be active */
   --fp-accent: #F4A261;
   --fp-success: #2F9E8F;
   --fp-warning: #F4A261;
   --fp-error: #D95C5C;
+  --fp-error-dark: #C54A4A;
+  --fp-error-active: #B23C3C;
 
   --background: var(--fp-background);
   --foreground: var(--fp-text-primary);
@@ -29,40 +55,183 @@
   --accent-color: var(--fp-info);
 }
 
+/* =========================================================================
+   Palettes. Only the brand hue moves; surfaces and status colours do not,
+   so a palette switch cannot damage contrast or make an error look benign.
+   ========================================================================= */
+
+[data-theme="light-blue"] {
+  --fp-primary: #0284C7;
+  --fp-primary-dark: #0369A1;
+  --fp-primary-soft: #E0F2FE;
+  --fp-primary-ring: #0284C7;
+  --fp-info: #38BDF8;
+  --fp-primary-active: #025684;
+  --fp-primary-soft-active: #D0E1EC;
+  --fp-primary-wash: #F4F9FC;
+  --fp-primary-border: #B3DAEE;
+}
+
+[data-theme="ocean-blue"] {
+  --fp-primary: #2563EB;
+  --fp-primary-dark: #1D4ED8;
+  --fp-primary-soft: #DBEAFE;
+  --fp-primary-ring: #2563EB;
+  --fp-info: #60A5FA;
+  --fp-primary-active: #1840B1;
+  --fp-primary-soft-active: #CCDAEC;
+  --fp-primary-wash: #F5F8FE;
+  --fp-primary-border: #BED0F9;
+}
+
+[data-theme="corporate-navy"] {
+  --fp-primary: #1E3A8A;
+  --fp-primary-dark: #172554;
+  --fp-primary-soft: #E0E7FF;
+  --fp-primary-ring: #1E3A8A;
+  --fp-info: #3B82F6;
+  --fp-primary-active: #131E45;
+  --fp-primary-soft-active: #D0D7ED;
+  --fp-primary-wash: #F5F6FA;
+  --fp-primary-border: #BCC4DC;
+}
+
+[data-theme="slate-clean"] {
+  --fp-primary: #334155;
+  --fp-primary-dark: #1E293B;
+  --fp-primary-soft: #F1F5F9;
+  --fp-primary-ring: #334155;
+  --fp-info: #0284C7;
+  --fp-primary-active: #192230;
+  --fp-primary-soft-active: #E0E4E8;
+  --fp-primary-wash: #F6F6F7;
+  --fp-primary-border: #C2C6CC;
+}
+
+[data-theme="emerald"] {
+  --fp-primary: #059669;
+  --fp-primary-dark: #047857;
+  --fp-primary-soft: #D1FAE5;
+  --fp-primary-ring: #059669;
+  --fp-info: #34D399;
+  --fp-primary-active: #036247;
+  --fp-primary-soft-active: #C2E8D5;
+  --fp-primary-wash: #F4FAF8;
+  --fp-primary-border: #B4E0D2;
+}
+
+[data-theme="violet"] {
+  --fp-primary: #7C3AED;
+  --fp-primary-dark: #6D28D9;
+  --fp-primary-soft: #EDE9FE;
+  --fp-primary-ring: #7C3AED;
+  --fp-info: #A78BFA;
+  --fp-primary-active: #5921B2;
+  --fp-primary-soft-active: #DCD9EC;
+  --fp-primary-wash: #F9F6FE;
+  --fp-primary-border: #D8C4FA;
+}
+
+[data-theme="amber"] {
+  --fp-primary: #B45309;
+  --fp-primary-dark: #92400E;
+  --fp-primary-soft: #FEF3C7;
+  --fp-primary-ring: #B45309;
+  --fp-info: #F59E0B;
+  --fp-primary-active: #78340B;
+  --fp-primary-soft-active: #ECE2B9;
+  --fp-primary-wash: #FCF7F4;
+  --fp-primary-border: #E9CBB5;
+}
+
+/* =========================================================================
+   Dark mode. Surfaces only — the palette's hue carries through unchanged, which
+   is why this is a class on <html> and not a palette of its own.
+
+   The values line up with the slate-800/900 that existing components already use
+   in their own dark: variants, so a page that is half migrated still looks whole.
+   ========================================================================= */
+
+.dark {
+  --fp-background: #0C131A;
+  --fp-surface: #0F172A;
+  --fp-surface-muted: #16202E;
+  --fp-text-primary: #F1F5F9;
+  --fp-text-secondary: #94A3B8;
+  --fp-text-muted: #64748B;
+  --fp-border: #1E293B;
+  --fp-border-light: #1E293B;
+}
+
+/* A soft brand tint is a light-mode idea: on a dark canvas the same value reads as a
+   bright block. These are the hue mixed ~22% into the dark surface, written out as
+   literals on purpose — color-mix() with a var() here is flattened by the CSS
+   minifier into the undiluted hue, which is worse than no tint at all. */
+.dark { --fp-primary-soft: #16313E; }
+.dark[data-theme="light-blue"] { --fp-primary-soft: #0C2F4D; }
+.dark[data-theme="ocean-blue"] { --fp-primary-soft: #142854; }
+.dark[data-theme="corporate-navy"] { --fp-primary-soft: #121F3F; }
+.dark[data-theme="slate-clean"] { --fp-primary-soft: #172033; }
+.dark[data-theme="emerald"] { --fp-primary-soft: #0D3338; }
+.dark[data-theme="violet"] { --fp-primary-soft: #271F55; }
+.dark[data-theme="amber"] { --fp-primary-soft: #332423; }
+.dark { --fp-primary-wash: #122333; --fp-primary-border: #193D47; }
+.dark[data-theme="light-blue"] { --fp-primary-wash: #0E223A; --fp-primary-border: #0B3A5C; }
+.dark[data-theme="ocean-blue"] { --fp-primary-wash: #111F3D; --fp-primary-border: #162F68; }
+.dark[data-theme="corporate-navy"] { --fp-primary-wash: #111B34; --fp-primary-border: #142249; }
+.dark[data-theme="slate-clean"] { --fp-primary-wash: #131B2E; --fp-primary-border: #1B2438; }
+.dark[data-theme="emerald"] { --fp-primary-wash: #0E2430; --fp-primary-border: #0C403E; }
+.dark[data-theme="violet"] { --fp-primary-wash: #1A1B3E; --fp-primary-border: #322268; }
+.dark[data-theme="amber"] { --fp-primary-wash: #201D27; --fp-primary-border: #442A1F; }
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  --color-fp-primary: #2F8E86;
-  --color-fp-primary-dark: #25776F;
-  --color-fp-primary-soft: #E7F1F2;
-  --color-fp-background: #F7F8F8;
-  --color-fp-surface: #FFFFFF;
-  --color-fp-text-primary: #111827;
-  --color-fp-text-secondary: #64748B;
-  --color-fp-text-muted: #94A3B8;
-  --color-fp-border: #D9E2E3;
-  --color-fp-border-light: #E5EAEB;
-  --color-fp-info: #4A90E2;
-  --color-fp-accent: #F4A261;
-  --color-fp-success: #2F9E8F;
-  --color-fp-warning: #F4A261;
-  --color-fp-error: #D95C5C;
+
+  /* Pointing each utility at the variable (rather than at a literal) is what makes
+     the generated class theme-aware. @theme inline keeps the var() reference in the
+     utility instead of resolving it once at build time. */
+  --color-fp-primary: var(--fp-primary);
+  --color-fp-primary-dark: var(--fp-primary-dark);
+  --color-fp-primary-soft: var(--fp-primary-soft);
+  --color-fp-primary-ring: var(--fp-primary-ring);
+  --color-fp-primary-active: var(--fp-primary-active);
+  --color-fp-primary-soft-active: var(--fp-primary-soft-active);
+  --color-fp-primary-wash: var(--fp-primary-wash);
+  --color-fp-primary-border: var(--fp-primary-border);
+  --color-fp-background: var(--fp-background);
+  --color-fp-surface: var(--fp-surface);
+  --color-fp-surface-muted: var(--fp-surface-muted);
+  --color-fp-text-primary: var(--fp-text-primary);
+  --color-fp-text-secondary: var(--fp-text-secondary);
+  --color-fp-text-muted: var(--fp-text-muted);
+  --color-fp-border: var(--fp-border);
+  --color-fp-border-light: var(--fp-border-light);
+  --color-fp-info: var(--fp-info);
+  --color-fp-accent: var(--fp-accent);
+  --color-fp-success: var(--fp-success);
+  --color-fp-warning: var(--fp-warning);
+  --color-fp-error: var(--fp-error);
+  --color-fp-error-dark: var(--fp-error-dark);
+  --color-fp-error-active: var(--fp-error-active);
 }
 
 html,
 body {
-  background-color: #F7F8F8;
-  color: #111827;
+  background-color: var(--fp-background);
+  color: var(--fp-text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
 }
 
+/* The tokens above already carry dark mode; this only guards against a flash of
+   light canvas before hydration sets the class. */
 html.dark body {
-  background-color: #0c131a !important;
-  color: #f8fafc;
+  background-color: var(--fp-background);
+  color: var(--fp-text-primary);
 }
 
 /* Hide number input spinner arrows when desired */
@@ -82,7 +251,7 @@ input[type="number"].no-spinners {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F7F8F8;
+  background: var(--fp-background);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -96,7 +265,7 @@ input[type="number"].no-spinners {
 
 /* Sidebar scrollbar */
 aside::-webkit-scrollbar-thumb {
-  background: #D9E2E3;
+  background: var(--fp-border);
 }
 
 aside::-webkit-scrollbar-thumb:hover {
@@ -110,45 +279,45 @@ aside::-webkit-scrollbar-thumb:hover {
 @layer components {
   /* Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 h-10 px-5 text-sm font-semibold text-white bg-[#2F8E86] hover:bg-[#25776F] active:bg-[#1E645C] rounded-xl shadow-xs hover:shadow transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/30 focus:ring-offset-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-w-[120px];
+    @apply inline-flex items-center justify-center gap-2 h-10 px-5 text-sm font-semibold text-white bg-fp-primary hover:bg-fp-primary-dark active:bg-fp-primary-active rounded-xl shadow-xs hover:shadow transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-fp-primary/30 focus:ring-offset-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-w-[120px];
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 h-10 px-5 text-sm font-semibold text-[#25776F] bg-white hover:bg-[#E7F1F2] active:bg-[#D8EAEC] border border-[#D9E2E3] rounded-xl shadow-2xs transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-w-[100px];
+    @apply inline-flex items-center justify-center gap-2 h-10 px-5 text-sm font-semibold text-fp-primary-dark bg-white hover:bg-fp-primary-soft active:bg-fp-primary-soft-active border border-fp-border rounded-xl shadow-2xs transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-fp-primary/20 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-w-[100px];
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 h-10 px-5 text-sm font-semibold text-[#2F8E86] bg-transparent hover:bg-[#E7F1F2] border border-[#2F8E86] rounded-xl transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/30 cursor-pointer min-w-[100px];
+    @apply inline-flex items-center justify-center gap-2 h-10 px-5 text-sm font-semibold text-fp-primary bg-transparent hover:bg-fp-primary-soft border border-fp-primary rounded-xl transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-fp-primary/30 cursor-pointer min-w-[100px];
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 h-10 px-5 text-sm font-semibold text-white bg-[#D95C5C] hover:bg-[#C54A4A] active:bg-[#B23C3C] rounded-xl shadow-xs transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#D95C5C]/30 focus:ring-offset-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-w-[100px];
+    @apply inline-flex items-center justify-center gap-2 h-10 px-5 text-sm font-semibold text-white bg-fp-error hover:bg-fp-error-dark active:bg-fp-error-active rounded-xl shadow-xs transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-fp-error/30 focus:ring-offset-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-w-[100px];
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-1.5 h-10 px-3 text-sm font-semibold text-[#64748B] hover:text-[#111827] hover:bg-[#E7F1F2] rounded-xl transition-all duration-150 cursor-pointer;
+    @apply inline-flex items-center justify-center gap-1.5 h-10 px-3 text-sm font-semibold text-fp-text-secondary hover:text-fp-text-primary hover:bg-fp-primary-soft rounded-xl transition-all duration-150 cursor-pointer;
   }
 
   /* Form Controls */
   .form-input {
-    @apply w-full h-10 px-3.5 py-2 text-sm bg-white dark:bg-slate-900 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-[#111827] dark:text-slate-100 placeholder:text-[#94A3B8] font-medium shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] transition-colors disabled:bg-[#F7F8F8] dark:disabled:bg-slate-800/60 disabled:text-[#94A3B8] disabled:cursor-not-allowed;
+    @apply w-full h-10 px-3.5 py-2 text-sm bg-white dark:bg-slate-900 border border-fp-border dark:border-slate-700 rounded-xl text-fp-text-primary dark:text-slate-100 placeholder:text-fp-text-muted font-medium shadow-2xs focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary transition-colors disabled:bg-fp-background dark:disabled:bg-slate-800/60 disabled:text-fp-text-muted disabled:cursor-not-allowed;
   }
 
   .form-select {
-    @apply w-full h-10 px-3.5 py-2 text-sm bg-white dark:bg-slate-900 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-[#111827] dark:text-slate-100 font-medium shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] transition-colors cursor-pointer disabled:bg-[#F7F8F8] dark:disabled:bg-slate-800/60 disabled:text-[#94A3B8];
+    @apply w-full h-10 px-3.5 py-2 text-sm bg-white dark:bg-slate-900 border border-fp-border dark:border-slate-700 rounded-xl text-fp-text-primary dark:text-slate-100 font-medium shadow-2xs focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary transition-colors cursor-pointer disabled:bg-fp-background dark:disabled:bg-slate-800/60 disabled:text-fp-text-muted;
   }
 
   .form-date {
-    @apply w-full h-10 px-3.5 py-2 text-sm bg-white dark:bg-slate-900 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-[#111827] dark:text-slate-100 font-medium shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] transition-colors cursor-pointer disabled:bg-[#F7F8F8] dark:disabled:bg-slate-800/60;
+    @apply w-full h-10 px-3.5 py-2 text-sm bg-white dark:bg-slate-900 border border-fp-border dark:border-slate-700 rounded-xl text-fp-text-primary dark:text-slate-100 font-medium shadow-2xs focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary transition-colors cursor-pointer disabled:bg-fp-background dark:disabled:bg-slate-800/60;
   }
 
   .form-label {
-    @apply block text-xs font-semibold text-[#111827] dark:text-slate-300 mb-1.5 tracking-wide;
+    @apply block text-xs font-semibold text-fp-text-primary dark:text-slate-300 mb-1.5 tracking-wide;
   }
 
   /* Container Cards */
   .form-card {
-    @apply bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-xl shadow-xs p-6 transition-shadow;
+    @apply bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-xl shadow-xs p-6 transition-shadow;
   }
 
   /* Modals */
@@ -157,15 +326,15 @@ aside::-webkit-scrollbar-thumb:hover {
   }
 
   .modal-container {
-    @apply relative bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xl overflow-hidden flex flex-col w-full my-auto transition-all;
+    @apply relative bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xl overflow-hidden flex flex-col w-full my-auto transition-all;
   }
 
   .modal-header {
-    @apply px-6 py-4 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between bg-[#F7F8F8] dark:bg-slate-800/60;
+    @apply px-6 py-4 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between bg-fp-background dark:bg-slate-800/60;
   }
 
   .modal-footer {
-    @apply px-6 py-4 bg-[#F7F8F8] dark:bg-slate-800/50 border-t border-[#E5EAEB] dark:border-slate-800 flex items-center justify-end gap-3;
+    @apply px-6 py-4 bg-fp-background dark:bg-slate-800/50 border-t border-fp-border-light dark:border-slate-800 flex items-center justify-end gap-3;
   }
 }
 

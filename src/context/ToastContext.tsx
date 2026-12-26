@@ -64,9 +64,9 @@ const ToastContext = createContext<ToastContextValue>({
 export const useToast = () => useContext(ToastContext);
 
 const STYLES: Record<ToastType, { border: string; icon: React.ReactNode }> = {
-  success: { border: "border-l-[#2F9E8F]", icon: <CheckCircle2 className="w-5 h-5 text-[#2F9E8F]" /> },
-  error: { border: "border-l-[#D95C5C]", icon: <AlertCircle className="w-5 h-5 text-[#D95C5C]" /> },
-  info: { border: "border-l-[#2F8E86]", icon: <Info className="w-5 h-5 text-[#2F8E86]" /> },
+  success: { border: "border-l-fp-success", icon: <CheckCircle2 className="w-5 h-5 text-fp-success" /> },
+  error: { border: "border-l-fp-error", icon: <AlertCircle className="w-5 h-5 text-fp-error" /> },
+  info: { border: "border-l-fp-primary", icon: <Info className="w-5 h-5 text-fp-primary" /> },
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
@@ -101,15 +101,15 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto flex flex-col gap-1.5 bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 border-l-4 ${STYLES[t.type].border} rounded-xl shadow-lg p-3.5 animate-in slide-in-from-right-4 fade-in duration-200`}
+            className={`pointer-events-auto flex flex-col gap-1.5 bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 border-l-4 ${STYLES[t.type].border} rounded-xl shadow-lg p-3.5 animate-in slide-in-from-right-4 fade-in duration-200`}
           >
             <div className="flex items-start gap-3">
               <span className="shrink-0 mt-0.5">{STYLES[t.type].icon}</span>
-              <p className="flex-1 text-sm font-medium text-[#111827] dark:text-slate-200 leading-snug break-words">{t.message}</p>
+              <p className="flex-1 text-sm font-medium text-fp-text-primary dark:text-slate-200 leading-snug break-words">{t.message}</p>
               <button
                 onClick={() => remove(t.id)}
                 aria-label="Dismiss"
-                className="shrink-0 text-[#94A3B8] hover:text-[#64748B] cursor-pointer"
+                className="shrink-0 text-fp-text-muted hover:text-fp-text-secondary cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -121,7 +121,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                   try { navigator.clipboard?.writeText(t.traceId!); } catch { /* clipboard blocked — ignore */ }
                 }}
                 title="Copy reference ID for support"
-                className="self-start ml-8 inline-flex items-center gap-1 text-[10px] font-mono text-[#94A3B8] hover:text-[#64748B] bg-[#F7F8F8] dark:bg-slate-800 border border-[#E5EAEB] dark:border-slate-700 rounded px-1.5 py-0.5 cursor-pointer transition"
+                className="self-start ml-8 inline-flex items-center gap-1 text-[10px] font-mono text-fp-text-muted hover:text-fp-text-secondary bg-fp-background dark:bg-slate-800 border border-fp-border-light dark:border-slate-700 rounded px-1.5 py-0.5 cursor-pointer transition"
               >
                 <Copy className="w-2.5 h-2.5" />
                 <span>Ref: {t.traceId}</span>

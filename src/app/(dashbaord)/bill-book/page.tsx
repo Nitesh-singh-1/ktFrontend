@@ -551,21 +551,21 @@ function BillBookContent() {
     <>
       <div className={`space-y-6 w-full max-w-7xl mx-auto pb-12 ${isPrintModalOpen ? "print:hidden" : ""}`}>
         {/* Page Header Banner */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-[#E5EAEB] dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-fp-border-light dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#E7F1F2] dark:bg-slate-800 flex items-center justify-center text-[#2F8E86] font-bold text-lg shadow-xs shrink-0">
-              <BookOpen className="w-5 h-5 text-[#2F8E86]" />
+            <div className="w-10 h-10 rounded-xl bg-fp-primary-soft dark:bg-slate-800 flex items-center justify-center text-fp-primary font-bold text-lg shadow-xs shrink-0">
+              <BookOpen className="w-5 h-5 text-fp-primary" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-xl font-bold text-[#111827] dark:text-white tracking-tight">
+                <h1 className="text-xl font-bold text-fp-text-primary dark:text-white tracking-tight">
                   Bill Book
                 </h1>
-                <span className="text-[11px] font-extrabold px-2.5 py-0.5 bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700 rounded-full">
+                <span className="text-[11px] font-extrabold px-2.5 py-0.5 bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-teal-300 border border-fp-border dark:border-slate-700 rounded-full">
                   Monthly Consolidated Billing
                 </span>
               </div>
-              <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">
                 Party-wise monthly consolidated billing & customer statements
               </p>
             </div>
@@ -573,14 +573,14 @@ function BillBookContent() {
 
           {/* Tab Switcher & Actions */}
           <div className="flex items-center gap-2 w-full md:w-auto">
-            <div className="grid grid-cols-2 p-1 bg-[#F1F5F5] dark:bg-slate-800/80 rounded-xl border border-[#E5EAEB] dark:border-slate-800 flex-1 sm:flex-initial">
+            <div className="grid grid-cols-2 p-1 bg-fp-primary-wash dark:bg-slate-800/80 rounded-xl border border-fp-border-light dark:border-slate-800 flex-1 sm:flex-initial">
               <button
                 type="button"
                 onClick={() => setActiveTab("generate")}
                 className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                   activeTab === "generate"
-                    ? "bg-[#2F8E86] text-white shadow-xs"
-                    : "text-[#64748B] hover:text-[#111827] dark:text-slate-400 dark:hover:text-white"
+                    ? "bg-fp-primary text-white shadow-xs"
+                    : "text-fp-text-secondary hover:text-fp-text-primary dark:text-slate-400 dark:hover:text-white"
                 }`}
               >
                 <Plus className="w-3.5 h-3.5 shrink-0" />
@@ -600,14 +600,14 @@ function BillBookContent() {
                 }}
                 className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                   activeTab === "history"
-                    ? "bg-[#2F8E86] text-white shadow-xs"
-                    : "text-[#64748B] hover:text-[#111827] dark:text-slate-400 dark:hover:text-white"
+                    ? "bg-fp-primary text-white shadow-xs"
+                    : "text-fp-text-secondary hover:text-fp-text-primary dark:text-slate-400 dark:hover:text-white"
                 }`}
               >
                 <FileText className="w-3.5 h-3.5 shrink-0" />
                 <span>History</span>
                 {historyInvoices.length > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200 dark:bg-slate-700 text-[#111827] dark:text-white font-mono">
+                  <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200 dark:bg-slate-700 text-fp-text-primary dark:text-white font-mono">
                     {historyInvoices.length}
                   </span>
                 )}
@@ -617,7 +617,7 @@ function BillBookContent() {
             <button
               onClick={() => (activeTab === "generate" ? loadUnbilledParties() : loadHistoryInvoices())}
               title="Refresh Records"
-              className="p-2 border border-[#E5EAEB] dark:border-slate-800 rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#111827] dark:text-slate-300 dark:hover:text-white hover:bg-[#F7F8F8] dark:hover:bg-slate-800 transition shadow-xs flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+              className="p-2 border border-fp-border-light dark:border-slate-800 rounded-xl text-xs font-semibold text-fp-text-secondary hover:text-fp-text-primary dark:text-slate-300 dark:hover:text-white hover:bg-fp-background dark:hover:bg-slate-800 transition shadow-xs flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Refresh</span>
@@ -627,50 +627,50 @@ function BillBookContent() {
 
         {/* 4 Financial KPI Overview Cards (FleetPulse Standard) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-            <div className="flex items-center justify-between text-[#64748B] dark:text-slate-400 mb-1">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+            <div className="flex items-center justify-between text-fp-text-secondary dark:text-slate-400 mb-1">
               <span className="text-xs font-semibold truncate">Unbilled Parties</span>
-              <Building2 className="w-4 h-4 text-[#2F8E86] shrink-0" />
+              <Building2 className="w-4 h-4 text-fp-primary shrink-0" />
             </div>
             <div className="flex items-baseline gap-2">
-              <p className="text-xl sm:text-2xl font-extrabold text-[#111827] dark:text-white">
+              <p className="text-xl sm:text-2xl font-extrabold text-fp-text-primary dark:text-white">
                 {totalUnbilledParties}
               </p>
             </div>
-            <p className="text-[10px] text-[#94A3B8] mt-1 truncate">Customers pending</p>
+            <p className="text-[10px] text-fp-text-muted mt-1 truncate">Customers pending</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-            <div className="flex items-center justify-between text-[#64748B] dark:text-slate-400 mb-1">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+            <div className="flex items-center justify-between text-fp-text-secondary dark:text-slate-400 mb-1">
               <span className="text-xs font-semibold truncate">Pending Bilties</span>
-              <Truck className="w-4 h-4 text-[#4A90E2] shrink-0" />
+              <Truck className="w-4 h-4 text-fp-info shrink-0" />
             </div>
-            <p className="text-xl sm:text-2xl font-extrabold text-[#111827] dark:text-white">
+            <p className="text-xl sm:text-2xl font-extrabold text-fp-text-primary dark:text-white">
               {totalPendingBilties}
             </p>
-            <p className="text-[10px] text-[#94A3B8] mt-1 truncate">Awaiting billing</p>
+            <p className="text-[10px] text-fp-text-muted mt-1 truncate">Awaiting billing</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-            <div className="flex items-center justify-between text-[#64748B] dark:text-slate-400 mb-1">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+            <div className="flex items-center justify-between text-fp-text-secondary dark:text-slate-400 mb-1">
               <span className="text-xs font-semibold truncate">Unbilled Freight</span>
-              <IndianRupee className="w-4 h-4 text-[#2F8E86] shrink-0" />
+              <IndianRupee className="w-4 h-4 text-fp-primary shrink-0" />
             </div>
-            <p className="text-base sm:text-xl font-bold text-[#2F8E86] font-mono truncate">
+            <p className="text-base sm:text-xl font-bold text-fp-primary font-mono truncate">
               {formatCurrency(totalPendingFreight)}
             </p>
-            <p className="text-[10px] text-[#2F8E86]/80 mt-1 truncate">Ledger pending</p>
+            <p className="text-[10px] text-fp-primary/80 mt-1 truncate">Ledger pending</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
-            <div className="flex items-center justify-between text-[#64748B] dark:text-slate-400 mb-1">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
+            <div className="flex items-center justify-between text-fp-text-secondary dark:text-slate-400 mb-1">
               <span className="text-xs font-semibold truncate">Generated Bills</span>
-              <FileText className="w-4 h-4 text-[#F4A261] shrink-0" />
+              <FileText className="w-4 h-4 text-fp-accent shrink-0" />
             </div>
-            <p className="text-xl sm:text-2xl font-extrabold text-[#111827] dark:text-white">
+            <p className="text-xl sm:text-2xl font-extrabold text-fp-text-primary dark:text-white">
               {totalGeneratedBills}
             </p>
-            <p className="text-[10px] text-[#94A3B8] mt-1 truncate">Ready to share</p>
+            <p className="text-[10px] text-fp-text-muted mt-1 truncate">Ready to share</p>
           </div>
         </div>
 
@@ -680,26 +680,26 @@ function BillBookContent() {
             {/* Left Column: Party Selection & Bilties DataTable (7 cols) */}
             <div className="lg:col-span-7 space-y-5">
               {/* Step 1: Party Selector & Monthly Overview Card */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-2.5 border-b border-[#E5EAEB] dark:border-slate-800 gap-2">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-fp-border-light dark:border-slate-800 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-2.5 border-b border-fp-border-light dark:border-slate-800 gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Building2 className="w-4 h-4 text-[#2F8E86] shrink-0" />
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-slate-200 truncate">
+                    <Building2 className="w-4 h-4 text-fp-primary shrink-0" />
+                    <h2 className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-slate-200 truncate">
                       1. Select Party
                     </h2>
                   </div>
-                  <span className="text-xs text-[#25776F] dark:text-teal-300 font-bold bg-[#E7F1F2] dark:bg-slate-800 px-2 py-0.5 rounded-full border border-[#D9E2E3] dark:border-slate-700 shrink-0 whitespace-nowrap">
+                  <span className="text-xs text-fp-primary-dark dark:text-teal-300 font-bold bg-fp-primary-soft dark:bg-slate-800 px-2 py-0.5 rounded-full border border-fp-border dark:border-slate-700 shrink-0 whitespace-nowrap">
                     {parties.length} Pending
                   </span>
                 </div>
 
                 {loadingParties ? (
-                  <div className="py-8 text-center text-xs text-[#64748B] dark:text-slate-400">
-                    <div className="w-6 h-6 border-2 border-[#2F8E86] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                  <div className="py-8 text-center text-xs text-fp-text-secondary dark:text-slate-400">
+                    <div className="w-6 h-6 border-2 border-fp-primary border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                     Loading unbilled customers...
                   </div>
                 ) : parties.length === 0 ? (
-                  <div className="py-8 text-center text-xs font-medium text-[#64748B] dark:text-slate-400 bg-[#F7F8F8] dark:bg-slate-800/40 rounded-xl border border-dashed border-[#D9E2E3] dark:border-slate-700">
+                  <div className="py-8 text-center text-xs font-medium text-fp-text-secondary dark:text-slate-400 bg-fp-background dark:bg-slate-800/40 rounded-xl border border-dashed border-fp-border dark:border-slate-700">
                     No unbilled consignments pending. All booked bilties have been settled or billed.
                   </div>
                 ) : (
@@ -710,7 +710,7 @@ function BillBookContent() {
                         <select
                           value={selectedParty}
                           onChange={(e) => handleSelectParty(e.target.value)}
-                          className="w-full pl-3.5 pr-10 py-2.5 text-xs font-semibold bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-[#111827] dark:text-white focus:ring-1 focus:ring-[#2F8E86] focus:border-[#2F8E86] transition-all cursor-pointer shadow-2xs"
+                          className="w-full pl-3.5 pr-10 py-2.5 text-xs font-semibold bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl text-fp-text-primary dark:text-white focus:ring-1 focus:ring-fp-primary focus:border-fp-primary transition-all cursor-pointer shadow-2xs"
                         >
                           {filteredParties.map((p, idx) => (
                             <option key={idx} value={p.partyName}>
@@ -723,7 +723,7 @@ function BillBookContent() {
                       {/* Quick Party Chips for top 3 parties */}
                       {parties.length > 1 && (
                         <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                          <span className="text-[11px] text-[#64748B] font-medium mr-1 dark:text-slate-400">Quick Select:</span>
+                          <span className="text-[11px] text-fp-text-secondary font-medium mr-1 dark:text-slate-400">Quick Select:</span>
                           {parties.slice(0, 3).map((p, idx) => (
                             <button
                               key={idx}
@@ -731,8 +731,8 @@ function BillBookContent() {
                               onClick={() => handleSelectParty(p.partyName)}
                               className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition cursor-pointer ${
                                 selectedParty === p.partyName
-                                  ? "bg-[#2F8E86] text-white border-[#2F8E86] shadow-2xs"
-                                  : "bg-[#F7F8F8] dark:bg-slate-800 text-[#111827] dark:text-slate-300 border-[#D9E2E3] dark:border-slate-700 hover:border-[#2F8E86]"
+                                  ? "bg-fp-primary text-white border-fp-primary shadow-2xs"
+                                  : "bg-fp-background dark:bg-slate-800 text-fp-text-primary dark:text-slate-300 border-fp-border dark:border-slate-700 hover:border-fp-primary"
                               }`}
                             >
                               {p.partyName} ({p.unbilledCount})
@@ -744,38 +744,38 @@ function BillBookContent() {
 
                     {/* Selected Party Business Snapshot Card */}
                     {currentPartyInfo && (
-                      <div className="p-3.5 sm:p-4 bg-[#E7F1F2]/50 dark:bg-slate-800/80 rounded-xl border border-[#D9E2E3] dark:border-slate-700 space-y-3">
+                      <div className="p-3.5 sm:p-4 bg-fp-primary-soft/50 dark:bg-slate-800/80 rounded-xl border border-fp-border dark:border-slate-700 space-y-3">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-extrabold text-sm text-[#111827] dark:text-white">
+                              <span className="font-extrabold text-sm text-fp-text-primary dark:text-white">
                                 {currentPartyInfo.partyName}
                               </span>
                               {currentPartyInfo.partyGstNo && (
-                                <span className="font-mono text-[11px] font-bold text-[#25776F] dark:text-[#2F8E86] bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-[#D9E2E3] dark:border-slate-700">
+                                <span className="font-mono text-[11px] font-bold text-fp-primary-dark dark:text-fp-primary bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-fp-border dark:border-slate-700">
                                   GST: {currentPartyInfo.partyGstNo}
                                 </span>
                               )}
                             </div>
                             {currentPartyInfo.partyAddress && (
-                              <div className="text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5 truncate max-w-lg">
+                              <div className="text-[11px] text-fp-text-secondary dark:text-slate-400 mt-0.5 truncate max-w-lg">
                                 📍 {currentPartyInfo.partyAddress}
                               </div>
                             )}
                           </div>
 
                           <div className="text-left sm:text-right shrink-0">
-                            <span className="font-bold text-[11px] sm:text-xs text-[#2F8E86] bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-[#D9E2E3] dark:border-slate-700 shadow-2xs">
+                            <span className="font-bold text-[11px] sm:text-xs text-fp-primary bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-fp-border dark:border-slate-700 shadow-2xs">
                               {unbilledShipments.length} Available
                             </span>
                           </div>
                         </div>
 
                         {/* Month Filter Selector & Monthly Work Indicator */}
-                        <div className="pt-2.5 border-t border-[#D9E2E3]/80 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div className="pt-2.5 border-t border-fp-border/80 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[11px] font-bold text-[#111827] dark:text-slate-300 mr-1 flex items-center gap-1">
-                              <Calendar className="w-3.5 h-3.5 text-[#2F8E86]" />
+                            <span className="text-[11px] font-bold text-fp-text-primary dark:text-slate-300 mr-1 flex items-center gap-1">
+                              <Calendar className="w-3.5 h-3.5 text-fp-primary" />
                               Month:
                             </span>
                             <button
@@ -783,8 +783,8 @@ function BillBookContent() {
                               onClick={() => handleSelectMonthFilter("ALL")}
                               className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition cursor-pointer ${
                                 selectedMonthFilter === "ALL"
-                                  ? "bg-[#2F8E86] text-white shadow-2xs"
-                                  : "bg-white dark:bg-slate-900 text-[#64748B] border border-[#D9E2E3] dark:border-slate-700 hover:text-[#111827]"
+                                  ? "bg-fp-primary text-white shadow-2xs"
+                                  : "bg-white dark:bg-slate-900 text-fp-text-secondary border border-fp-border dark:border-slate-700 hover:text-fp-text-primary"
                               }`}
                             >
                               All Unbilled
@@ -796,8 +796,8 @@ function BillBookContent() {
                                 onClick={() => handleSelectMonthFilter(m)}
                                 className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition cursor-pointer ${
                                   selectedMonthFilter === m
-                                    ? "bg-[#2F8E86] text-white shadow-2xs"
-                                    : "bg-white dark:bg-slate-900 text-[#64748B] border border-[#D9E2E3] dark:border-slate-700 hover:text-[#111827]"
+                                    ? "bg-fp-primary text-white shadow-2xs"
+                                    : "bg-white dark:bg-slate-900 text-fp-text-secondary border border-fp-border dark:border-slate-700 hover:text-fp-text-primary"
                                 }`}
                               >
                                 {m}
@@ -806,9 +806,9 @@ function BillBookContent() {
                           </div>
 
                           {/* Live Monthly Work Total Banner */}
-                          <div className="text-xs font-mono font-bold text-[#111827] dark:text-white bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-[#D9E2E3] dark:border-slate-700 w-full sm:w-auto flex items-center justify-between sm:justify-start gap-2">
-                            <span>Month Work: <span className="text-[#2F8E86]">{formatCurrency(partyMonthlyWorkSummary.amount)}</span></span>
-                            <span className="text-[10px] text-[#64748B] font-sans font-medium dark:text-slate-400">
+                          <div className="text-xs font-mono font-bold text-fp-text-primary dark:text-white bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-fp-border dark:border-slate-700 w-full sm:w-auto flex items-center justify-between sm:justify-start gap-2">
+                            <span>Month Work: <span className="text-fp-primary">{formatCurrency(partyMonthlyWorkSummary.amount)}</span></span>
+                            <span className="text-[10px] text-fp-text-secondary font-sans font-medium dark:text-slate-400">
                               ({partyMonthlyWorkSummary.count} GR • {partyMonthlyWorkSummary.weight}kg)
                             </span>
                           </div>
@@ -820,18 +820,18 @@ function BillBookContent() {
               </div>
 
               {/* Step 2: Bilties DataTable Checklist */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs overflow-hidden">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs overflow-hidden">
                 {/* DataTable Action Bar */}
-                <div className="p-3 sm:p-4 bg-[#F7F8F8] dark:bg-slate-800/60 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between flex-wrap gap-2.5">
+                <div className="p-3 sm:p-4 bg-fp-background dark:bg-slate-800/60 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between flex-wrap gap-2.5">
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={handleSelectAll}
-                      className="flex items-center gap-1.5 text-xs font-bold text-[#2F8E86] hover:text-[#25776F] cursor-pointer whitespace-nowrap"
+                      className="flex items-center gap-1.5 text-xs font-bold text-fp-primary hover:text-fp-primary-dark cursor-pointer whitespace-nowrap"
                     >
                       {filteredShipments.length > 0 &&
                       filteredShipments.every((s) => selectedShipmentIds.includes(s.id)) ? (
-                        <CheckSquare className="w-4 h-4 text-[#2F8E86]" />
+                        <CheckSquare className="w-4 h-4 text-fp-primary" />
                       ) : (
                         <Square className="w-4 h-4 text-slate-400" />
                       )}
@@ -842,7 +842,7 @@ function BillBookContent() {
                           : "Select All"}
                       </span>
                     </button>
-                    <span className="text-xs text-[#64748B] dark:text-slate-400 font-medium">
+                    <span className="text-xs text-fp-text-secondary dark:text-slate-400 font-medium">
                       ({selectedShipmentIds.length}/{filteredShipments.length})
                     </span>
                   </div>
@@ -855,24 +855,24 @@ function BillBookContent() {
                       value={biltySearchFilter}
                       onChange={(e) => setBiltySearchFilter(e.target.value)}
                       placeholder="Filter GR No / City..."
-                      className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-[#111827] dark:text-white focus:ring-1 focus:ring-[#2F8E86]"
+                      className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-fp-text-primary dark:text-white focus:ring-1 focus:ring-fp-primary"
                     />
                   </div>
                 </div>
 
                 {loadingShipments ? (
-                  <div className="py-16 text-center text-xs text-[#64748B] dark:text-slate-400">
-                    <div className="w-6 h-6 border-2 border-[#2F8E86] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                  <div className="py-16 text-center text-xs text-fp-text-secondary dark:text-slate-400">
+                    <div className="w-6 h-6 border-2 border-fp-primary border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                     Loading consignments for {selectedParty}...
                   </div>
                 ) : filteredShipments.length === 0 ? (
-                  <div className="py-12 text-center text-xs font-medium text-[#64748B] dark:text-slate-400">
+                  <div className="py-12 text-center text-xs font-medium text-fp-text-secondary dark:text-slate-400">
                     No unbilled bilties found matching the current filters.
                   </div>
                 ) : (
                   <div className="overflow-x-auto max-h-[460px] overflow-y-auto">
                     <table className="w-full text-left text-xs min-w-[660px]">
-                      <thead className="bg-[#F7F8F8] dark:bg-slate-800/80 text-[#64748B] dark:text-slate-400 font-semibold border-b border-[#E5EAEB] dark:border-slate-800 uppercase text-[11px] sticky top-0 z-10 whitespace-nowrap">
+                      <thead className="bg-fp-background dark:bg-slate-800/80 text-fp-text-secondary dark:text-slate-400 font-semibold border-b border-fp-border-light dark:border-slate-800 uppercase text-[11px] sticky top-0 z-10 whitespace-nowrap">
                         <tr>
                           <th className="py-2.5 px-3 w-10 text-center">Sel</th>
                           <th className="py-2.5 px-3">GR No & Date</th>
@@ -882,7 +882,7 @@ function BillBookContent() {
                           <th className="py-2.5 px-3 text-center">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E5EAEB] dark:divide-slate-800 whitespace-nowrap">
+                      <tbody className="divide-y divide-fp-border-light dark:divide-slate-800 whitespace-nowrap">
                         {filteredShipments.map((s) => {
                           const isChecked = selectedShipmentIds.includes(s.id);
                           const biltyAmount =
@@ -894,8 +894,8 @@ function BillBookContent() {
                               onClick={() => handleToggleShipment(s.id)}
                               className={`cursor-pointer transition-colors ${
                                 isChecked
-                                  ? "bg-[#E7F1F2]/40 dark:bg-slate-800/60"
-                                  : "hover:bg-[#F9FAFB] dark:hover:bg-slate-800/40"
+                                  ? "bg-fp-primary-soft/40 dark:bg-slate-800/60"
+                                  : "hover:bg-fp-surface-muted dark:hover:bg-slate-800/40"
                               }`}
                             >
                               <td className="py-2.5 px-3 text-center">
@@ -905,10 +905,10 @@ function BillBookContent() {
                                     e.stopPropagation();
                                     handleToggleShipment(s.id);
                                   }}
-                                  className="text-[#2F8E86]"
+                                  className="text-fp-primary"
                                 >
                                   {isChecked ? (
-                                    <CheckSquare className="w-4 h-4 text-[#2F8E86]" />
+                                    <CheckSquare className="w-4 h-4 text-fp-primary" />
                                   ) : (
                                     <Square className="w-4 h-4 text-slate-300 dark:text-slate-600" />
                                   )}
@@ -916,18 +916,18 @@ function BillBookContent() {
                               </td>
 
                               <td className="py-2.5 px-3">
-                                <div className="font-mono font-bold text-[#2F8E86]">
+                                <div className="font-mono font-bold text-fp-primary">
                                   GR #{s.shipmentNo}
                                 </div>
-                                <div className="text-[10px] text-[#64748B] dark:text-slate-400">
+                                <div className="text-[10px] text-fp-text-secondary dark:text-slate-400">
                                   {formatDate(s.shipmentDate)}
                                 </div>
                               </td>
 
                               <td className="py-2.5 px-3">
-                                <div className="flex items-center gap-1.5 font-medium text-[#111827] dark:text-slate-200">
+                                <div className="flex items-center gap-1.5 font-medium text-fp-text-primary dark:text-slate-200">
                                   <span>{s.fromLocation || "Origin"}</span>
-                                  <ArrowRight className="w-3 h-3 text-[#4A90E2] shrink-0" />
+                                  <ArrowRight className="w-3 h-3 text-fp-info shrink-0" />
                                   <span>{s.toLocation || "Destination"}</span>
                                 </div>
                                 {s.customerInvoiceNo && (
@@ -938,7 +938,7 @@ function BillBookContent() {
                               </td>
 
                               <td className="py-2.5 px-3 text-center font-mono">
-                                <span className="font-bold text-[#111827] dark:text-white">
+                                <span className="font-bold text-fp-text-primary dark:text-white">
                                   {s.totalPackages} Pkg
                                 </span>
                                 <span className="text-slate-400 text-[11px] ml-1">
@@ -946,7 +946,7 @@ function BillBookContent() {
                                 </span>
                               </td>
 
-                              <td className="py-2.5 px-3 text-right font-mono font-bold text-[#111827] dark:text-white">
+                              <td className="py-2.5 px-3 text-right font-mono font-bold text-fp-text-primary dark:text-white">
                                 {formatCurrency(biltyAmount)}
                               </td>
 
@@ -970,18 +970,18 @@ function BillBookContent() {
                 )}
 
                 {/* Subtotal Sticky Bar (Clean 2-row on mobile, 1-row on desktop) */}
-                <div className="p-3 bg-[#F7F8F8] dark:bg-slate-800/60 border-t border-[#E5EAEB] dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs font-mono">
-                  <div className="text-[#64748B] dark:text-slate-400 font-sans flex items-center gap-1.5 flex-wrap">
+                <div className="p-3 bg-fp-background dark:bg-slate-800/60 border-t border-fp-border-light dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs font-mono">
+                  <div className="text-fp-text-secondary dark:text-slate-400 font-sans flex items-center gap-1.5 flex-wrap">
                     <span>Selected:</span>
-                    <span className="text-[#111827] dark:text-white font-bold">{selectedShipmentIds.length} Bilties</span>
+                    <span className="text-fp-text-primary dark:text-white font-bold">{selectedShipmentIds.length} Bilties</span>
                     <span className="text-slate-400">•</span>
                     <span>{calculations.totalPackages} Pkg</span>
                     <span className="text-slate-400">•</span>
                     <span>{calculations.totalWeight} Kg</span>
                   </div>
-                  <div className="flex items-center justify-between sm:justify-end gap-2 pt-1.5 sm:pt-0 border-t sm:border-0 border-[#E5EAEB] dark:border-slate-800 font-bold">
-                    <span className="text-[11px] text-[#64748B] font-sans font-medium dark:text-slate-400">Freight Subtotal:</span>
-                    <span className="text-[#2F8E86] text-sm sm:text-base font-bold">{formatCurrency(calculations.subTotal)}</span>
+                  <div className="flex items-center justify-between sm:justify-end gap-2 pt-1.5 sm:pt-0 border-t sm:border-0 border-fp-border-light dark:border-slate-800 font-bold">
+                    <span className="text-[11px] text-fp-text-secondary font-sans font-medium dark:text-slate-400">Freight Subtotal:</span>
+                    <span className="text-fp-primary text-sm sm:text-base font-bold">{formatCurrency(calculations.subTotal)}</span>
                   </div>
                 </div>
               </div>
@@ -991,23 +991,23 @@ function BillBookContent() {
             <div className="lg:col-span-5 space-y-5">
               <form
                 onSubmit={handleGenerateFreightBill}
-                className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-4"
+                className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-fp-border-light dark:border-slate-800 shadow-xs space-y-4"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-[#E5EAEB] dark:border-slate-800 gap-2">
+                <div className="flex items-center justify-between pb-3 border-b border-fp-border-light dark:border-slate-800 gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <FileText className="w-4 h-4 text-[#2F8E86] shrink-0" />
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#111827] dark:text-white truncate">
+                    <FileText className="w-4 h-4 text-fp-primary shrink-0" />
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-fp-text-primary dark:text-white truncate">
                       2. Bill Details
                     </h3>
                   </div>
-                  <span className="text-xs font-bold text-[#25776F] bg-[#E7F1F2] dark:bg-slate-800 px-2 py-0.5 rounded-full border border-[#D9E2E3] dark:border-slate-700 shrink-0 whitespace-nowrap dark:text-teal-300">
+                  <span className="text-xs font-bold text-fp-primary-dark bg-fp-primary-soft dark:bg-slate-800 px-2 py-0.5 rounded-full border border-fp-border dark:border-slate-700 shrink-0 whitespace-nowrap dark:text-teal-300">
                     {selectedShipmentIds.length} Bilties
                   </span>
                 </div>
 
                 {/* Bill Date */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[#111827] dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-bold text-fp-text-primary dark:text-slate-300 uppercase tracking-wider mb-1">
                     Bill Date *
                   </label>
                   <input
@@ -1015,14 +1015,14 @@ function BillBookContent() {
                     required
                     value={invoiceDate}
                     onChange={(e) => setInvoiceDate(e.target.value)}
-                    className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#2F8E86] font-mono text-[#111827] dark:text-white"
+                    className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-fp-primary font-mono text-fp-text-primary dark:text-white"
                   />
                 </div>
 
                 {/* Billing Month & Payment Term Due Date */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#111827] dark:text-slate-300 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-bold text-fp-text-primary dark:text-slate-300 uppercase tracking-wider mb-1">
                       Billing Month *
                     </label>
                     <input
@@ -1031,13 +1031,13 @@ function BillBookContent() {
                       value={billingMonth}
                       onChange={(e) => setBillingMonth(e.target.value)}
                       placeholder="e.g. October 2026"
-                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#2F8E86] text-[#111827] dark:text-white font-medium"
+                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-fp-primary text-fp-text-primary dark:text-white font-medium"
                     />
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block text-[11px] font-bold text-[#111827] dark:text-slate-300 uppercase tracking-wider">
+                      <label className="block text-[11px] font-bold text-fp-text-primary dark:text-slate-300 uppercase tracking-wider">
                         Due Date
                       </label>
                       <button
@@ -1047,7 +1047,7 @@ function BillBookContent() {
                           d.setDate(d.getDate() + 10);
                           setDueDate(d.toISOString().split("T")[0]);
                         }}
-                        className="text-[10px] text-[#2F8E86] font-bold hover:underline cursor-pointer"
+                        className="text-[10px] text-fp-primary font-bold hover:underline cursor-pointer"
                       >
                         +10 Days
                       </button>
@@ -1056,7 +1056,7 @@ function BillBookContent() {
                       type="date"
                       value={dueDate}
                       onChange={(e) => setDueDate(e.target.value)}
-                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#2F8E86] font-mono text-[#111827] dark:text-white"
+                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-fp-primary font-mono text-fp-text-primary dark:text-white"
                     />
                   </div>
                 </div>
@@ -1064,7 +1064,7 @@ function BillBookContent() {
                 {/* GST Rate (%) with Preset Chips */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-[11px] font-bold text-[#111827] dark:text-slate-300 uppercase tracking-wider">
+                    <label className="block text-[11px] font-bold text-fp-text-primary dark:text-slate-300 uppercase tracking-wider">
                       GST Rate (%)
                     </label>
                     <div className="flex items-center gap-1">
@@ -1080,7 +1080,7 @@ function BillBookContent() {
                           onClick={() => setTaxRate(chip.val)}
                           className={`px-1.5 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer ${
                             Number(taxRate) === chip.val
-                              ? "bg-[#2F8E86] text-white border-[#2F8E86]"
+                              ? "bg-fp-primary text-white border-fp-primary"
                               : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700"
                           }`}
                         >
@@ -1095,14 +1095,14 @@ function BillBookContent() {
                     value={taxRate}
                     onChange={(e) => setTaxRate(e.target.value)}
                     placeholder="0"
-                    className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl font-mono text-[#111827] dark:text-white focus:ring-1 focus:ring-[#2F8E86]"
+                    className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl font-mono text-fp-text-primary dark:text-white focus:ring-1 focus:ring-fp-primary"
                   />
                 </div>
 
                 {/* Other Charges & Discount */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#111827] dark:text-slate-300 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-bold text-fp-text-primary dark:text-slate-300 uppercase tracking-wider mb-1">
                       Other Charges (₹)
                     </label>
                     <input
@@ -1111,12 +1111,12 @@ function BillBookContent() {
                       value={otherCharges}
                       onChange={(e) => setOtherCharges(e.target.value)}
                       placeholder="0.00"
-                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl font-mono text-[#111827] dark:text-white focus:ring-1 focus:ring-[#2F8E86]"
+                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl font-mono text-fp-text-primary dark:text-white focus:ring-1 focus:ring-fp-primary"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-[#111827] dark:text-slate-300 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-bold text-fp-text-primary dark:text-slate-300 uppercase tracking-wider mb-1">
                       Discount (₹)
                     </label>
                     <input
@@ -1125,7 +1125,7 @@ function BillBookContent() {
                       value={discount}
                       onChange={(e) => setDiscount(e.target.value)}
                       placeholder="0.00"
-                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl font-mono text-[#111827] dark:text-white focus:ring-1 focus:ring-[#2F8E86]"
+                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl font-mono text-fp-text-primary dark:text-white focus:ring-1 focus:ring-fp-primary"
                     />
                   </div>
                 </div>
@@ -1133,33 +1133,33 @@ function BillBookContent() {
                 {/* Prepared By & Checked By */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#111827] dark:text-slate-300 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-bold text-fp-text-primary dark:text-slate-300 uppercase tracking-wider mb-1">
                       Prepared By
                     </label>
                     <input
                       type="text"
                       value={preparedBy}
                       onChange={(e) => setPreparedBy(e.target.value)}
-                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-[#111827] dark:text-white focus:ring-1 focus:ring-[#2F8E86]"
+                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl text-fp-text-primary dark:text-white focus:ring-1 focus:ring-fp-primary"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-[#111827] dark:text-slate-300 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-bold text-fp-text-primary dark:text-slate-300 uppercase tracking-wider mb-1">
                       Checked By
                     </label>
                     <input
                       type="text"
                       value={checkedBy}
                       onChange={(e) => setCheckedBy(e.target.value)}
-                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-[#111827] dark:text-white focus:ring-1 focus:ring-[#2F8E86]"
+                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl text-fp-text-primary dark:text-white focus:ring-1 focus:ring-fp-primary"
                     />
                   </div>
                 </div>
 
                 {/* Remarks */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[#111827] dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-bold text-fp-text-primary dark:text-slate-300 uppercase tracking-wider mb-1">
                     Bill Remarks / Instructions
                   </label>
                   <textarea
@@ -1167,51 +1167,51 @@ function BillBookContent() {
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
                     placeholder="Notes for party, bank transfer details, payment terms..."
-                    className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-[#111827] dark:text-white focus:ring-1 focus:ring-[#2F8E86]"
+                    className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl text-fp-text-primary dark:text-white focus:ring-1 focus:ring-fp-primary"
                   />
                 </div>
 
                 {/* Financial Totals Breakdown Card */}
-                <div className="p-4 bg-[#F7F8F8] dark:bg-slate-800/80 rounded-xl border border-[#E5EAEB] dark:border-slate-700 space-y-2 font-mono text-xs">
-                  <div className="flex justify-between text-[#64748B] dark:text-slate-400">
+                <div className="p-4 bg-fp-background dark:bg-slate-800/80 rounded-xl border border-fp-border-light dark:border-slate-700 space-y-2 font-mono text-xs">
+                  <div className="flex justify-between text-fp-text-secondary dark:text-slate-400">
                     <span>Selected Bilties:</span>
-                    <span className="text-[#111827] dark:text-white font-bold">{selectedShipmentIds.length}</span>
+                    <span className="text-fp-text-primary dark:text-white font-bold">{selectedShipmentIds.length}</span>
                   </div>
-                  <div className="flex justify-between text-[#64748B] dark:text-slate-400">
+                  <div className="flex justify-between text-fp-text-secondary dark:text-slate-400">
                     <span>Total Packages:</span>
-                    <span className="text-[#111827] dark:text-white">{calculations.totalPackages}</span>
+                    <span className="text-fp-text-primary dark:text-white">{calculations.totalPackages}</span>
                   </div>
-                  <div className="flex justify-between text-[#64748B] dark:text-slate-400">
+                  <div className="flex justify-between text-fp-text-secondary dark:text-slate-400">
                     <span>Total Weight:</span>
-                    <span className="text-[#111827] dark:text-white">{calculations.totalWeight} Kg</span>
+                    <span className="text-fp-text-primary dark:text-white">{calculations.totalWeight} Kg</span>
                   </div>
-                  <div className="flex justify-between text-[#111827] dark:text-slate-200 pt-1.5 border-t border-[#E5EAEB] dark:border-slate-700 font-bold">
+                  <div className="flex justify-between text-fp-text-primary dark:text-slate-200 pt-1.5 border-t border-fp-border-light dark:border-slate-700 font-bold">
                     <span>Freight SubTotal:</span>
                     <span>{formatCurrency(calculations.subTotal)}</span>
                   </div>
                   {Number(taxRate) > 0 && (
-                    <div className="flex justify-between text-[#64748B] dark:text-slate-400">
+                    <div className="flex justify-between text-fp-text-secondary dark:text-slate-400">
                       <span>GST ({taxRate}%):</span>
                       <span>+ {formatCurrency(calculations.taxAmount)}</span>
                     </div>
                   )}
                   {Number(otherCharges) > 0 && (
-                    <div className="flex justify-between text-[#64748B] dark:text-slate-400">
+                    <div className="flex justify-between text-fp-text-secondary dark:text-slate-400">
                       <span>Other Charges:</span>
                       <span>+ {formatCurrency(Number(otherCharges))}</span>
                     </div>
                   )}
                   {Number(discount) > 0 && (
-                    <div className="flex justify-between text-[#D95C5C]">
+                    <div className="flex justify-between text-fp-error">
                       <span>Discount:</span>
                       <span>- {formatCurrency(Number(discount))}</span>
                     </div>
                   )}
-                  <div className="flex justify-between text-base font-extrabold text-[#2F8E86] pt-2 border-t border-[#E5EAEB] dark:border-slate-700">
+                  <div className="flex justify-between text-base font-extrabold text-fp-primary pt-2 border-t border-fp-border-light dark:border-slate-700">
                     <span>Net Grand Total:</span>
                     <span>{formatCurrency(calculations.grandTotal)}</span>
                   </div>
-                  <div className="text-[11px] font-sans italic text-[#64748B] dark:text-slate-400 pt-1">
+                  <div className="text-[11px] font-sans italic text-fp-text-secondary dark:text-slate-400 pt-1">
                     {numberToWords(Math.round(calculations.grandTotal))}
                   </div>
                 </div>
@@ -1221,7 +1221,7 @@ function BillBookContent() {
                   <button
                     type="submit"
                     disabled={generating || selectedShipmentIds.length === 0}
-                    className="w-full py-3.5 bg-[#2F8E86] hover:bg-[#25776F] active:bg-[#20635c] disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    className="w-full py-3.5 bg-fp-primary hover:bg-fp-primary-dark active:bg-fp-primary-active disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     {generating ? (
                       <>
@@ -1245,7 +1245,7 @@ function BillBookContent() {
         {activeTab === "history" && (
           <div className="space-y-4">
             {/* History Search & Filters */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-[#E5EAEB] dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-fp-border-light dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="relative flex-1 w-full">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
@@ -1256,7 +1256,7 @@ function BillBookContent() {
                     loadHistoryInvoices(e.target.value, historyStatusFilter);
                   }}
                   placeholder="Search generated bills by Bill No, Party Name..."
-                  className="w-full pl-10 pr-4 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-[#2F8E86] text-[#111827] dark:text-white"
+                  className="w-full pl-10 pr-4 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-fp-primary text-fp-text-primary dark:text-white"
                 />
               </div>
 
@@ -1267,7 +1267,7 @@ function BillBookContent() {
                     setHistoryStatusFilter(e.target.value);
                     loadHistoryInvoices(historySearch, e.target.value);
                   }}
-                  className="px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-[#111827] dark:text-white cursor-pointer"
+                  className="px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl text-fp-text-primary dark:text-white cursor-pointer"
                 >
                   <option value="">All Payment Statuses</option>
                   <option value="0">Unpaid</option>
@@ -1278,26 +1278,26 @@ function BillBookContent() {
             </div>
 
             {/* History Invoices Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs overflow-hidden">
               {loadingHistory ? (
-                <div className="py-16 text-center text-xs text-[#64748B] dark:text-slate-400">
-                  <div className="w-6 h-6 border-2 border-[#2F8E86] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                <div className="py-16 text-center text-xs text-fp-text-secondary dark:text-slate-400">
+                  <div className="w-6 h-6 border-2 border-fp-primary border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                   Loading bill book registry...
                 </div>
               ) : historyInvoices.length === 0 ? (
                 <div className="py-16 text-center space-y-2">
                   <FileText className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
-                  <p className="text-sm font-semibold text-[#111827] dark:text-slate-200">
+                  <p className="text-sm font-semibold text-fp-text-primary dark:text-slate-200">
                     No generated freight bills found.
                   </p>
-                  <p className="text-xs text-[#64748B] dark:text-slate-400">
+                  <p className="text-xs text-fp-text-secondary dark:text-slate-400">
                     Create your first consolidated freight bill from the &quot;New Consolidated Bill&quot; tab.
                   </p>
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs min-w-[760px]">
-                    <thead className="bg-[#F7F8F8] dark:bg-slate-800/60 text-[#64748B] dark:text-slate-400 font-semibold border-b border-[#E5EAEB] dark:border-slate-800 uppercase text-[11px] whitespace-nowrap">
+                    <thead className="bg-fp-background dark:bg-slate-800/60 text-fp-text-secondary dark:text-slate-400 font-semibold border-b border-fp-border-light dark:border-slate-800 uppercase text-[11px] whitespace-nowrap">
                       <tr>
                         <th className="py-3.5 px-4">Bill No</th>
                         <th className="py-3.5 px-4">Bill Date</th>
@@ -1309,7 +1309,7 @@ function BillBookContent() {
                         <th className="py-3.5 px-4 text-center">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E5EAEB] dark:divide-slate-800 whitespace-nowrap">
+                    <tbody className="divide-y divide-fp-border-light dark:divide-slate-800 whitespace-nowrap">
                       {historyInvoices.map((inv) => {
                         const biltyCount =
                           inv.items?.length || inv.linkedShipmentNos?.length || 1;
@@ -1319,30 +1319,30 @@ function BillBookContent() {
                         return (
                           <tr
                             key={inv.id}
-                            className="hover:bg-[#F9FAFB] dark:hover:bg-slate-800/50 transition-colors"
+                            className="hover:bg-fp-surface-muted dark:hover:bg-slate-800/50 transition-colors"
                           >
-                            <td className="py-3 px-4 font-mono font-bold text-[#2F8E86]">
+                            <td className="py-3 px-4 font-mono font-bold text-fp-primary">
                               {inv.invoiceNo}
                             </td>
-                            <td className="py-3 px-4 text-[#64748B] dark:text-slate-400">
+                            <td className="py-3 px-4 text-fp-text-secondary dark:text-slate-400">
                               {formatDate(inv.invoiceDate)}
                             </td>
                             <td className="py-3 px-4">
-                              <div className="font-semibold text-[#111827] dark:text-white">
+                              <div className="font-semibold text-fp-text-primary dark:text-white">
                                 {inv.partyName || "Direct Party"}
                               </div>
                               {inv.partyGstNo && (
-                                <div className="text-[10px] font-mono text-[#64748B] dark:text-slate-400">
+                                <div className="text-[10px] font-mono text-fp-text-secondary dark:text-slate-400">
                                   GST: {inv.partyGstNo}
                                 </div>
                               )}
                             </td>
                             <td className="py-3 px-4 text-center">
-                              <span className="px-2 py-0.5 bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-[#2F8E86] rounded-full font-mono text-xs font-semibold">
+                              <span className="px-2 py-0.5 bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-fp-primary rounded-full font-mono text-xs font-semibold">
                                 {biltyCount}
                               </span>
                             </td>
-                            <td className="py-3 px-4 text-right font-mono font-bold text-[#111827] dark:text-white">
+                            <td className="py-3 px-4 text-right font-mono font-bold text-fp-text-primary dark:text-white">
                               {formatCurrency(inv.grandTotal)}
                             </td>
                             <td className="py-3 px-4 text-right font-mono">
@@ -1370,7 +1370,7 @@ function BillBookContent() {
                               <button
                                 type="button"
                                 onClick={() => handleViewHistoryInvoice(inv.id)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#E7F1F2] hover:bg-[#D9E2E3] text-[#25776F] dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-[#2F8E86] rounded-lg font-bold text-xs transition-colors cursor-pointer shadow-2xs"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-fp-primary-soft hover:bg-fp-border text-fp-primary-dark dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-fp-primary rounded-lg font-bold text-xs transition-colors cursor-pointer shadow-2xs"
                               >
                                 <Printer className="w-3.5 h-3.5" />
                                 <span>Print / View</span>
@@ -1393,7 +1393,7 @@ function BillBookContent() {
       {/* ========================================================================= */}
       {isPrintModalOpen && generatedInvoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm print:static print:block print:p-0 print:m-0 print:w-full print:bg-white print:backdrop-blur-none print:overflow-visible">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-5xl w-full p-6 shadow-2xl border border-[#E5EAEB] dark:border-slate-800 max-h-[92vh] overflow-y-auto print:max-h-none print:overflow-visible print:border-none print:shadow-none print:p-0 print:m-0 print:w-full print:rounded-none">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-5xl w-full p-6 shadow-2xl border border-fp-border-light dark:border-slate-800 max-h-[92vh] overflow-y-auto print:max-h-none print:overflow-visible print:border-none print:shadow-none print:p-0 print:m-0 print:w-full print:rounded-none">
             {/* Global Print Styles for Perfect Top-of-Page A4 Landscape Rendering */}
             <style jsx global>{`
               @media print {
@@ -1425,15 +1425,15 @@ function BillBookContent() {
             `}</style>
 
             {/* Modal Controls (Hidden in Print) */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-[#E5EAEB] dark:border-slate-800 gap-3 print:hidden">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-fp-border-light dark:border-slate-800 gap-3 print:hidden">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <Printer className="w-5 h-5 text-[#2F8E86] shrink-0" />
+                  <Printer className="w-5 h-5 text-fp-primary shrink-0" />
                   <div className="min-w-0">
-                    <h2 className="text-sm sm:text-base font-bold text-[#111827] dark:text-white truncate">
+                    <h2 className="text-sm sm:text-base font-bold text-fp-text-primary dark:text-white truncate">
                       Bill Preview #{generatedInvoice.invoiceNo}
                     </h2>
-                    <p className="text-[11px] text-[#64748B] dark:text-slate-400 truncate">
+                    <p className="text-[11px] text-fp-text-secondary dark:text-slate-400 truncate">
                       A4 Landscape format & WhatsApp sharing
                     </p>
                   </div>
@@ -1457,7 +1457,7 @@ function BillBookContent() {
                 </button>
                 <button
                   onClick={handlePrint}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] active:bg-[#20635c] text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer whitespace-nowrap"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark active:bg-fp-primary-active text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print (A4)</span>

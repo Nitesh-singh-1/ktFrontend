@@ -258,7 +258,7 @@ export const PERMISSION_PRESETS = [
     name: "Operator (Entry & Print)",
     description: "Can create & view Bilty/Trips, but NO edit or delete (Protects from data manipulation)",
     badge: "Anti-Tamper",
-    badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300",
+    badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:border-emerald-800/40 dark:bg-emerald-950/60 dark:text-emerald-300",
     getKeys: () => [
       "dashboard.view", "analytics.view",
       "consignments.view", "consignments.create.view", "consignments.all.view", "consignments.create.create", "consignments.create.print", "consignments.all.print",
@@ -274,7 +274,7 @@ export const PERMISSION_PRESETS = [
     name: "Accounts & Billing",
     description: "Invoicing, money receipts, delivery & trip settlements, ledgers & tax reports",
     badge: "Financial",
-    badgeColor: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300",
+    badgeColor: "bg-teal-50 text-teal-700 border-teal-200 dark:border-teal-800/40 dark:bg-teal-950/60 dark:text-teal-300",
     getKeys: () => [
       "dashboard.view", "analytics.view",
       "consignments.view", "consignments.create.view", "consignments.all.view",
@@ -294,14 +294,14 @@ export const PERMISSION_PRESETS = [
     name: "Read-Only / Auditor",
     description: "View and verify all operational and financial records without modification rights",
     badge: "Read-Only",
-    badgeColor: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300",
+    badgeColor: "bg-sky-50 text-sky-700 border-sky-200 dark:border-sky-800/40 dark:bg-sky-950/60 dark:text-sky-300",
     getKeys: () => RBAC_MODULES.flatMap(m => m.actions.filter(a => a.id === "view").flatMap(a => a.keys)),
   },
   {
     name: "Full Control (Manager)",
     description: "All view, create, edit, delete, print, and export actions across all modules",
     badge: "Full Access",
-    badgeColor: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300",
+    badgeColor: "bg-amber-50 text-amber-700 border-amber-200 dark:border-amber-800/40 dark:bg-amber-950/60 dark:text-amber-300",
     getKeys: () => RBAC_MODULES.flatMap(m => m.actions.flatMap(a => a.keys)),
   },
 ];
@@ -690,28 +690,28 @@ export default function UsersManagementPage() {
     const r = role.toLowerCase();
     if (r === "admin" || r === "superadmin" || r === "tenantadmin") {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#E7F1F2] text-[#25776F] dark:bg-slate-800 dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700">
-          <Shield className="w-3 h-3 text-[#2F8E86]" />
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-fp-primary-soft text-fp-primary-dark dark:bg-slate-800 dark:text-teal-300 border border-fp-border dark:border-slate-700">
+          <Shield className="w-3 h-3 text-fp-primary" />
           Admin
         </span>
       );
     }
     if (r === "operator" || r === "dispatch") {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-50 text-[#4A90E2] dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-50 text-fp-info dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60">
           Operator
         </span>
       );
     }
     if (r === "accounts" || r === "billing") {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-[#2F9E8F] dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-fp-success dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
           Accounts
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F7F8F8] text-[#64748B] dark:bg-slate-800 dark:text-slate-300 border border-[#D9E2E3] dark:border-slate-700">
+      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-fp-background text-fp-text-secondary dark:bg-slate-800 dark:text-slate-300 border border-fp-border dark:border-slate-700">
         Standard User
       </span>
     );
@@ -747,14 +747,14 @@ export default function UsersManagementPage() {
         {/* Page Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2F8E86] dark:text-teal-400 mb-1">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-fp-primary dark:text-teal-400 mb-1">
               <ShieldCheck className="w-4 h-4" />
               <span>Superadmin Control Center</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#111827] dark:text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-fp-text-primary dark:text-white tracking-tight">
               User Accounts & Role Permissions
             </h1>
-            <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400 mt-1">
+            <p className="text-xs sm:text-sm text-fp-text-secondary dark:text-slate-400 mt-1">
               Create sub-users with default standard rights, reset user passwords, and manage granular feature access.
             </p>
           </div>
@@ -763,7 +763,7 @@ export default function UsersManagementPage() {
             <button
               onClick={loadUsers}
               disabled={loading}
-              className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 text-[#111827] dark:text-slate-200 text-xs font-semibold hover:bg-[#F5FAFA] dark:hover:bg-slate-700/60 shadow-2xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 text-fp-text-primary dark:text-slate-200 text-xs font-semibold hover:bg-fp-primary-wash dark:hover:bg-slate-700/60 shadow-2xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
               <span>Refresh</span>
@@ -771,7 +771,7 @@ export default function UsersManagementPage() {
 
             <button
               onClick={() => setShowInviteModal(true)}
-              className="px-4 py-2.5 rounded-xl bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-semibold shadow-xs transition flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-semibold shadow-xs transition flex items-center gap-2 cursor-pointer"
             >
               <Mail className="w-4 h-4" />
               <span>Invite by Email</span>
@@ -779,7 +779,7 @@ export default function UsersManagementPage() {
 
             <button
               onClick={() => setShowAddModal(true)}
-              className="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 text-[#111827] dark:text-slate-200 text-xs font-semibold hover:bg-[#F5FAFA] shadow-2xs transition flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 text-fp-text-primary dark:text-slate-200 text-xs font-semibold hover:bg-fp-primary-wash shadow-2xs transition flex items-center gap-2 cursor-pointer"
             >
               <UserPlus className="w-4 h-4" />
               <span>Add Directly</span>
@@ -789,28 +789,28 @@ export default function UsersManagementPage() {
 
         {/* Pending Invitations */}
         {invites.filter((i) => i.status === "Pending").length > 0 && (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 p-4 shadow-xs">
-            <div className="flex items-center gap-2 mb-3 text-sm font-bold text-[#111827] dark:text-white">
-              <Send className="w-4 h-4 text-[#2F8E86]" /> Pending Invitations
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 p-4 shadow-xs">
+            <div className="flex items-center gap-2 mb-3 text-sm font-bold text-fp-text-primary dark:text-white">
+              <Send className="w-4 h-4 text-fp-primary" /> Pending Invitations
             </div>
             <div className="space-y-2">
               {invites.filter((i) => i.status === "Pending").map((inv) => (
-                <div key={inv.id} className="flex items-center justify-between gap-3 p-2.5 rounded-lg border border-[#E5EAEB] dark:border-slate-800 text-xs">
+                <div key={inv.id} className="flex items-center justify-between gap-3 p-2.5 rounded-lg border border-fp-border-light dark:border-slate-800 text-xs">
                   <div className="min-w-0">
-                    <span className="font-semibold text-[#111827] dark:text-slate-200">{inv.email}</span>
-                    <span className="ml-2 text-[#64748B]">· {inv.role === "admin" ? "Administrator" : "Standard User"}</span>
+                    <span className="font-semibold text-fp-text-primary dark:text-slate-200">{inv.email}</span>
+                    <span className="ml-2 text-fp-text-secondary">· {inv.role === "admin" ? "Administrator" : "Standard User"}</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {inv.acceptUrl && (
                       <button
                         onClick={() => { navigator.clipboard?.writeText(inv.acceptUrl!); setNotification({ type: "success", message: "Invite link copied." }); }}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#E7F1F2] text-[#25776F] font-semibold hover:bg-[#d9ecec] cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-fp-primary-soft text-fp-primary-dark font-semibold hover:bg-fp-primary-border cursor-pointer"
                         title="Copy invite link (email delivery is off)"
                       >
                         <Copy className="w-3 h-3" /> Copy link
                       </button>
                     )}
-                    <button onClick={() => handleRevokeInvite(inv.id)} className="text-[#D95C5C] font-semibold hover:underline cursor-pointer">Revoke</button>
+                    <button onClick={() => handleRevokeInvite(inv.id)} className="text-fp-error font-semibold hover:underline cursor-pointer">Revoke</button>
                   </div>
                 </div>
               ))}
@@ -820,19 +820,19 @@ export default function UsersManagementPage() {
 
         {/* Stats Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 shadow-xs">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400 uppercase tracking-wider">
                 Total Users
               </span>
-              <div className="w-8 h-8 rounded-lg bg-[#E7F1F2] dark:bg-slate-800 text-[#2F8E86] dark:text-teal-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-fp-primary-soft dark:bg-slate-800 text-fp-primary dark:text-teal-400 flex items-center justify-center">
                 <Users className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold text-[#111827] dark:text-white mt-2">
+            <div className="text-2xl font-bold text-fp-text-primary dark:text-white mt-2">
               {users.length}
             </div>
-            <div className="text-[11px] text-[#94A3B8] mt-1">Across this organization</div>
+            <div className="text-[11px] text-fp-text-muted mt-1">Across this organization</div>
           </div>
 
           <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
@@ -855,42 +855,42 @@ export default function UsersManagementPage() {
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Standard Users
               </span>
-              <div className="w-8 h-8 rounded-lg bg-[#E7F1F2] dark:bg-slate-800 text-[#2F8E86] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-fp-primary-soft dark:bg-slate-800 text-fp-primary flex items-center justify-center">
                 <User className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-black text-[#111827] dark:text-white mt-2">
+            <div className="text-2xl font-black text-fp-text-primary dark:text-white mt-2">
               {users.filter((u) => u.role.toLowerCase() === "sub_user" || u.role.toLowerCase() === "user").length}
             </div>
-            <div className="text-[11px] text-[#64748B] mt-1">Default restricted rights</div>
+            <div className="text-[11px] text-fp-text-secondary mt-1">Default restricted rights</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 shadow-xs">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-fp-text-secondary dark:text-slate-400 uppercase tracking-wider">
                 Admins & Managers
               </span>
-              <div className="w-8 h-8 rounded-lg bg-[#E7F1F2] dark:bg-slate-800 text-[#2F8E86] dark:text-teal-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-fp-primary-soft dark:bg-slate-800 text-fp-primary dark:text-teal-400 flex items-center justify-center">
                 <Shield className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold text-[#111827] dark:text-white mt-2">
+            <div className="text-2xl font-bold text-fp-text-primary dark:text-white mt-2">
               {users.filter((u) => u.role.toLowerCase() !== "sub_user" && u.role.toLowerCase() !== "user").length}
             </div>
-            <div className="text-[11px] text-[#94A3B8] mt-1">Administrative operators</div>
+            <div className="text-[11px] text-fp-text-muted mt-1">Administrative operators</div>
           </div>
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center gap-3">
+        <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
-            <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-fp-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               placeholder="Search by name, username, mobile, or role..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] transition"
+              className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl text-xs font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary transition"
             />
           </div>
 
@@ -937,7 +937,7 @@ export default function UsersManagementPage() {
                   <tr>
                     <td colSpan={6} className="py-12 text-center text-slate-400 font-medium">
                       <div className="flex flex-col items-center justify-center gap-2">
-                        <div className="animate-spin h-6 w-6 border-2 border-[#2F8E86] border-t-transparent rounded-full" />
+                        <div className="animate-spin h-6 w-6 border-2 border-fp-primary border-t-transparent rounded-full" />
                         <span>Loading user directory...</span>
                       </div>
                     </td>
@@ -960,7 +960,7 @@ export default function UsersManagementPage() {
                       {/* User Info */}
                       <td className="py-3.5 px-4 sm:px-6">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-[#2F8E86] text-white font-bold text-xs flex items-center justify-center shadow-xs">
+                          <div className="w-9 h-9 rounded-xl bg-fp-primary text-white font-bold text-xs flex items-center justify-center shadow-xs">
                             {u.fullName ? u.fullName.charAt(0).toUpperCase() : u.username.charAt(0).toUpperCase()}
                           </div>
                           <div>
@@ -1020,7 +1020,7 @@ export default function UsersManagementPage() {
                             setPermCategoryFilter("all");
                             setShowPermModal(true);
                           }}
-                          className="text-xs font-semibold text-[#2F8E86] hover:text-[#25776F] dark:text-teal-400 hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-semibold text-fp-primary hover:text-fp-primary-dark dark:text-teal-400 hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <ShieldCheck className="w-3.5 h-3.5" />
                           <span>
@@ -1040,7 +1040,7 @@ export default function UsersManagementPage() {
                               setConfirmResetPassword("");
                               setShowResetModal(true);
                             }}
-                            className="p-1.5 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 rounded-lg transition border border-transparent hover:border-amber-200 dark:hover:border-amber-800/60 cursor-pointer"
+                            className="p-1.5 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:bg-amber-950/30 dark:hover:bg-amber-950/40 rounded-lg transition border border-transparent hover:border-amber-200 dark:border-amber-800/40 dark:hover:border-amber-800/60 cursor-pointer"
                             title="Directly Reset Password (Superadmin)"
                           >
                             <KeyRound className="w-4 h-4" />
@@ -1078,31 +1078,31 @@ export default function UsersManagementPage() {
         {/* Invite by Email Modal */}
         {showInviteModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-2xl w-full max-w-md">
-              <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5EAEB] dark:border-slate-800">
-                <div className="flex items-center gap-2 text-base font-bold text-[#111827] dark:text-white">
-                  <Mail className="w-4 h-4 text-[#2F8E86]" /> Invite a Teammate
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-2xl w-full max-w-md">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-fp-border-light dark:border-slate-800">
+                <div className="flex items-center gap-2 text-base font-bold text-fp-text-primary dark:text-white">
+                  <Mail className="w-4 h-4 text-fp-primary" /> Invite a Teammate
                 </div>
-                <button onClick={() => setShowInviteModal(false)} className="p-1.5 rounded-lg hover:bg-[#F7F8F8] dark:hover:bg-slate-800 text-[#64748B] cursor-pointer">
+                <button onClick={() => setShowInviteModal(false)} className="p-1.5 rounded-lg hover:bg-fp-background dark:hover:bg-slate-800 text-fp-text-secondary cursor-pointer">
                   <X className="w-5 h-5" />
                 </button>
               </div>
               <div className="p-6 space-y-4">
-                <p className="text-xs text-[#64748B] dark:text-slate-400">
+                <p className="text-xs text-fp-text-secondary dark:text-slate-400">
                   They'll get an email with a secure link to set their own username and password. You can fine-tune their module access after they join.
                 </p>
                 <div>
-                  <label className="block text-xs font-semibold text-[#64748B] mb-1">Email Address *</label>
+                  <label className="block text-xs font-semibold text-fp-text-secondary mb-1">Email Address *</label>
                   <input
                     type="email"
                     value={inviteForm.email}
                     onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })}
                     placeholder="teammate@company.com"
-                    className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-sm text-[#111827] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+                    className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-sm text-fp-text-primary dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#64748B] mb-1">Role</label>
+                  <label className="block text-xs font-semibold text-fp-text-secondary mb-1">Role</label>
                   <CustomSelect
                     value={inviteForm.role}
                     onChange={(v) => setInviteForm({ ...inviteForm, role: String(v) })}
@@ -1112,12 +1112,12 @@ export default function UsersManagementPage() {
                   />
                 </div>
               </div>
-              <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[#E5EAEB] dark:border-slate-800">
-                <button onClick={() => setShowInviteModal(false)} className="px-4 py-2 rounded-lg text-xs font-semibold text-[#64748B] hover:bg-[#F7F8F8] dark:hover:bg-slate-800 cursor-pointer">Cancel</button>
+              <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-fp-border-light dark:border-slate-800">
+                <button onClick={() => setShowInviteModal(false)} className="px-4 py-2 rounded-lg text-xs font-semibold text-fp-text-secondary hover:bg-fp-background dark:hover:bg-slate-800 cursor-pointer">Cancel</button>
                 <button
                   onClick={handleSendInvite}
                   disabled={submittingInvite}
-                  className="px-4 py-2 rounded-lg bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-bold flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-bold flex items-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" /> {submittingInvite ? "Sending…" : "Send Invitation"}
                 </button>
@@ -1132,7 +1132,7 @@ export default function UsersManagementPage() {
               {/* Modal Header */}
               <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#E7F1F2] dark:bg-slate-800 text-[#2F8E86] dark:text-teal-400 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-fp-primary-soft dark:bg-slate-800 text-fp-primary dark:text-teal-400 flex items-center justify-center">
                     <UserPlus className="w-4 h-4" />
                   </div>
                   <div>
@@ -1164,13 +1164,13 @@ export default function UsersManagementPage() {
                         <span className="text-[10px] font-semibold text-slate-500">Checking…</span>
                       )}
                       {addUsernameAvailability.status === "available" && (
-                        <span className="text-[10px] font-bold text-[#2F9E8F]">Available ✓</span>
+                        <span className="text-[10px] font-bold text-fp-success">Available ✓</span>
                       )}
                       {addUsernameAvailability.status === "taken" && (
-                        <span className="text-[10px] font-bold text-[#D95C5C]">Already taken</span>
+                        <span className="text-[10px] font-bold text-fp-error">Already taken</span>
                       )}
                       {addUsernameAvailability.status === "invalid" && (
-                        <span className="text-[10px] font-bold text-[#B76E32]">{addUsernameAvailability.message || "Invalid"}</span>
+                        <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400">{addUsernameAvailability.message || "Invalid"}</span>
                       )}
                     </div>
                     <input
@@ -1182,10 +1182,10 @@ export default function UsersManagementPage() {
                       aria-invalid={addUsernameAvailability.status === "taken" || addUsernameAvailability.status === "invalid"}
                       className={`w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:ring-2 transition ${
                         addUsernameAvailability.status === "taken" || addUsernameAvailability.status === "invalid"
-                          ? "border-[#D95C5C] focus:ring-[#D95C5C]/20 focus:border-[#D95C5C]"
+                          ? "border-fp-error focus:ring-fp-error/20 focus:border-fp-error"
                           : addUsernameAvailability.status === "available"
-                          ? "border-[#2F9E8F] focus:ring-[#2F9E8F]/20 focus:border-[#2F9E8F]"
-                          : "border-[#D9E2E3] dark:border-slate-700 focus:ring-[#2F8E86]/15 focus:border-[#2F8E86]"
+                          ? "border-fp-success focus:ring-fp-success/20 focus:border-fp-success"
+                          : "border-fp-border dark:border-slate-700 focus:ring-fp-primary/15 focus:border-fp-primary"
                       }`}
                     />
                   </div>
@@ -1200,7 +1200,7 @@ export default function UsersManagementPage() {
                       placeholder="e.g. Rajesh Kumar"
                       value={addForm.fullName}
                       onChange={(e) => setAddForm({ ...addForm, fullName: e.target.value })}
-                      className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                      className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                     />
                   </div>
                 </div>
@@ -1216,7 +1216,7 @@ export default function UsersManagementPage() {
                       placeholder="At least 6 characters"
                       value={addForm.password}
                       onChange={(e) => setAddForm({ ...addForm, password: e.target.value })}
-                      className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                      className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                     />
                   </div>
 
@@ -1231,7 +1231,7 @@ export default function UsersManagementPage() {
                       placeholder="e.g. 9876543210"
                       value={addForm.mobile}
                       onChange={(e) => setAddForm({ ...addForm, mobile: sanitizeMobile(e.target.value) })}
-                      className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-mono font-medium text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                      className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl text-xs font-mono font-medium text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                     />
                   </div>
                 </div>
@@ -1258,13 +1258,13 @@ export default function UsersManagementPage() {
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
                     Permitted Features & Workspaces
                   </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto p-2 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-[#D9E2E3] dark:border-slate-700">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto p-2 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-fp-border dark:border-slate-700">
                     {SYSTEM_MODULES.map((mod) => {
                       const isChecked = addForm.assignedFeatures.includes(mod.key);
                       return (
                         <label
                           key={mod.key}
-                          className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer select-none"
+                          className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-fp-surface dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer select-none"
                         >
                           <input
                             type="checkbox"
@@ -1284,7 +1284,7 @@ export default function UsersManagementPage() {
                                 });
                               }
                             }}
-                            className="w-3.5 h-3.5 rounded text-[#2F8E86] focus:ring-[#2F8E86] border-slate-300"
+                            className="w-3.5 h-3.5 rounded text-fp-primary focus:ring-fp-primary border-slate-300"
                           />
                           <span>{mod.label}</span>
                         </label>
@@ -1305,7 +1305,7 @@ export default function UsersManagementPage() {
                   <button
                     type="submit"
                     disabled={submittingAdd}
-                    className="px-5 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                    className="px-5 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
                   >
                     {submittingAdd ? (
                       <>
@@ -1417,7 +1417,7 @@ export default function UsersManagementPage() {
                   <button
                     type="submit"
                     disabled={submittingReset}
-                    className="px-5 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                    className="px-5 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
                   >
                     {submittingReset ? (
                       <>
@@ -1444,7 +1444,7 @@ export default function UsersManagementPage() {
               {/* Header */}
               <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#E7F1F2] dark:bg-slate-800 text-[#2F8E86] dark:text-teal-400 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-fp-primary-soft dark:bg-slate-800 text-fp-primary dark:text-teal-400 flex items-center justify-center">
                     <Edit3 className="w-4 h-4" />
                   </div>
                   <div>
@@ -1474,7 +1474,7 @@ export default function UsersManagementPage() {
                     type="text"
                     value={editForm.fullName || ""}
                     onChange={(e) => setEditForm({ ...editForm, fullName: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                   />
                 </div>
 
@@ -1488,7 +1488,7 @@ export default function UsersManagementPage() {
                     inputMode="numeric"
                     value={editForm.mobile || ""}
                     onChange={(e) => setEditForm({ ...editForm, mobile: sanitizeMobile(e.target.value) })}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-mono font-medium text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:border-[#2F8E86] focus:ring-2 focus:ring-[#2F8E86]/15"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-xl text-xs font-mono font-medium text-slate-900 dark:text-white focus:bg-white focus:outline-none focus:border-fp-primary focus:ring-2 focus:ring-fp-primary/15"
                   />
                 </div>
 
@@ -1505,7 +1505,7 @@ export default function UsersManagementPage() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-[#D9E2E3] dark:border-slate-700">
+                <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-fp-border dark:border-slate-700">
                   <div>
                     <div className="text-xs font-bold text-slate-900 dark:text-white">Active Status</div>
                     <div className="text-[11px] text-slate-400">Allow user to sign in to console</div>
@@ -1514,7 +1514,7 @@ export default function UsersManagementPage() {
                     type="checkbox"
                     checked={editForm.isActive ?? true}
                     onChange={(e) => setEditForm({ ...editForm, isActive: e.target.checked })}
-                    className="w-4 h-4 rounded text-[#2F8E86] focus:ring-[#2F8E86] border-slate-300 cursor-pointer"
+                    className="w-4 h-4 rounded text-fp-primary focus:ring-fp-primary border-slate-300 cursor-pointer"
                   />
                 </div>
 
@@ -1544,7 +1544,7 @@ export default function UsersManagementPage() {
                   <button
                     type="submit"
                     disabled={submittingEdit}
-                    className="px-5 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                    className="px-5 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
                   >
                     {submittingEdit ? (
                       <>
@@ -1571,7 +1571,7 @@ export default function UsersManagementPage() {
               {/* Header */}
               <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#E7F1F2] dark:bg-slate-800 text-[#2F8E86] dark:text-teal-400 flex items-center justify-center shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-fp-primary-soft dark:bg-slate-800 text-fp-primary dark:text-teal-400 flex items-center justify-center shadow-xs">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
@@ -1579,7 +1579,7 @@ export default function UsersManagementPage() {
                       <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                         Granular Action & Module Permissions
                       </h2>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E7F1F2] text-[#25776F] dark:bg-slate-800 dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-fp-primary-soft text-fp-primary-dark dark:bg-slate-800 dark:text-teal-300 border border-fp-border dark:border-slate-700">
                         @{selectedUser.username}
                       </span>
                     </div>
@@ -1609,7 +1609,7 @@ export default function UsersManagementPage() {
               <div className="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-850/60 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#2F8E86]" />
+                    <Sparkles className="w-3.5 h-3.5 text-fp-primary" />
                     <span>Quick Permission Presets:</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -1619,7 +1619,7 @@ export default function UsersManagementPage() {
                         const allKeys = RBAC_MODULES.flatMap((m) => m.actions.flatMap((a) => a.keys));
                         setSelectedPerms(allKeys);
                       }}
-                      className="text-[11px] font-semibold text-[#2F8E86] hover:underline cursor-pointer"
+                      className="text-[11px] font-semibold text-fp-primary hover:underline cursor-pointer"
                     >
                       Select All
                     </button>
@@ -1640,11 +1640,11 @@ export default function UsersManagementPage() {
                       key={preset.name}
                       type="button"
                       onClick={() => setSelectedPerms(preset.getKeys())}
-                      className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-[#2F8E86] dark:hover:border-teal-500 text-left transition shadow-2xs group cursor-pointer flex flex-col justify-between"
+                      className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-fp-primary dark:hover:border-teal-500 text-left transition shadow-2xs group cursor-pointer flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-1 mb-1">
-                          <span className="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-[#2F8E86] dark:group-hover:text-teal-400">
+                          <span className="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-fp-primary dark:group-hover:text-teal-400">
                             {preset.name}
                           </span>
                           <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold border ${preset.badgeColor}`}>
@@ -1668,7 +1668,7 @@ export default function UsersManagementPage() {
                       placeholder="Search modules or actions (e.g. Bilty, Delete, Rate, Print)..."
                       value={permSearchQuery}
                       onChange={(e) => setPermSearchQuery(e.target.value)}
-                      className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#2F8E86]"
+                      className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:border-fp-primary"
                     />
                   </div>
                   <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
@@ -1679,8 +1679,8 @@ export default function UsersManagementPage() {
                         onClick={() => setPermCategoryFilter(cat)}
                         className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap cursor-pointer ${
                           permCategoryFilter === cat
-                            ? "bg-[#2F8E86] text-white"
-                            : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-[#D9E2E3] dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
+                            ? "bg-fp-primary text-white"
+                            : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-fp-border dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
                         }`}
                       >
                         {cat === "all" ? "All Categories" : cat}
@@ -1740,16 +1740,16 @@ export default function UsersManagementPage() {
                           }}
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer self-start sm:self-auto ${
                             isAllChecked
-                              ? "bg-teal-50 text-[#25776F] border border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800"
+                              ? "bg-teal-50 text-fp-primary-dark border border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800"
                               : isSomeChecked
                               ? "bg-slate-100 text-slate-700 border border-slate-300 dark:bg-slate-700 dark:text-slate-200 dark:border-slate-600"
                               : "bg-slate-50 text-slate-500 border border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 hover:bg-slate-100"
                           }`}
                         >
                           {isAllChecked ? (
-                            <CheckSquare className="w-3.5 h-3.5 text-[#2F8E86]" />
+                            <CheckSquare className="w-3.5 h-3.5 text-fp-primary" />
                           ) : isSomeChecked ? (
-                            <div className="w-3.5 h-3.5 rounded bg-[#2F8E86] flex items-center justify-center text-white text-[9px] font-black">
+                            <div className="w-3.5 h-3.5 rounded bg-fp-primary flex items-center justify-center text-white text-[9px] font-black">
                               -
                             </div>
                           ) : (
@@ -1770,7 +1770,7 @@ export default function UsersManagementPage() {
                                 isActChecked
                                   ? act.danger
                                     ? "bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800 font-bold"
-                                    : "bg-[#E7F1F2] text-[#25776F] border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800 font-bold"
+                                    : "bg-fp-primary-soft text-fp-primary-dark border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800 font-bold"
                                   : "bg-slate-50 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
                               }`}
                             >
@@ -1788,7 +1788,7 @@ export default function UsersManagementPage() {
                                 className={`w-3.5 h-3.5 rounded ${
                                   act.danger
                                     ? "text-rose-600 focus:ring-rose-500 border-rose-300"
-                                    : "text-[#2F8E86] focus:ring-[#2F8E86] border-slate-300"
+                                    : "text-fp-primary focus:ring-fp-primary border-slate-300"
                                 }`}
                               />
                               <span>{act.label}</span>
@@ -1822,7 +1822,7 @@ export default function UsersManagementPage() {
                     <button
                       type="submit"
                       disabled={submittingPerms}
-                      className="px-5 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                      className="px-5 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
                     >
                       {submittingPerms ? (
                         <>

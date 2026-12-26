@@ -57,10 +57,10 @@ export default function PlanUsageBanner() {
   };
 
   return (
-    <div className="mb-4 rounded-xl border border-[#F4A261]/40 bg-[#FFF7ED] dark:bg-amber-950/30 dark:border-[#F4A261]/50 px-4 py-3 flex items-start gap-3">
-      <AlertTriangle className="w-5 h-5 text-[#B76E32] shrink-0 mt-0.5" />
-      <div className="flex-1 text-xs text-[#7C2D12] dark:text-amber-100 font-semibold">
-        <div className="uppercase tracking-wider text-[10px] text-[#B76E32] mb-1">Plan usage warning</div>
+    <div className="mb-4 rounded-xl border border-fp-accent/40 bg-orange-50 dark:bg-amber-950/30 dark:border-fp-accent/50 px-4 py-3 flex items-start gap-3">
+      <AlertTriangle className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
+      <div className="flex-1 text-xs text-orange-800 dark:text-amber-100 font-semibold">
+        <div className="uppercase tracking-wider text-[10px] text-amber-700 dark:text-amber-400 mb-1">Plan usage warning</div>
         <ul className="list-disc pl-4 space-y-0.5 font-medium">
           {warnings.map((w, i) => (
             <li key={i}>{w}</li>
@@ -70,7 +70,7 @@ export default function PlanUsageBanner() {
       <button
         type="button"
         onClick={handleDismiss}
-        className="text-[#B76E32] hover:text-[#7C2D12] p-1 rounded-md hover:bg-[#F4A261]/20 transition cursor-pointer"
+        className="text-amber-700 dark:text-amber-400 hover:text-orange-800 dark:text-orange-300 p-1 rounded-md hover:bg-fp-accent/20 transition cursor-pointer"
         aria-label="Dismiss plan usage warnings"
       >
         <X className="w-4 h-4" />

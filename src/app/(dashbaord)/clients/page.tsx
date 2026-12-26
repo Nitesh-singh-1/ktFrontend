@@ -642,8 +642,8 @@ export default function ClientsManagementPage() {
           <div
             className={`fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 border transition-all duration-300 ${
               notification.type === "success"
-                ? "bg-[#E8F6F4] text-[#2F9E8F] border-[#C2E9E3]"
-                : "bg-[#FDF2F2] text-[#D95C5C] border-[#F8B4B4]"
+                ? "bg-fp-primary-soft text-fp-success border-fp-primary-border"
+                : "bg-red-50 dark:bg-red-950/30 text-fp-error border-red-200 dark:border-red-800/40"
             }`}
           >
             <span className="text-xs font-bold">{notification.message}</span>
@@ -651,16 +651,16 @@ export default function ClientsManagementPage() {
         )}
 
         {/* Page Header */}
-        <div className="bg-white rounded-2xl p-6 border border-[#E5EAEB] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-fp-surface rounded-2xl p-6 border border-fp-border-light shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#E7F1F2] flex items-center justify-center text-[#2F8E86] font-bold text-lg shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-fp-primary-soft flex items-center justify-center text-fp-primary font-bold text-lg shadow-xs">
               <PackageIcon className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-[#111827] tracking-tight">
+              <h1 className="text-xl font-bold text-fp-text-primary tracking-tight">
                 SaaS Client Management & Provisioning
               </h1>
-              <p className="text-[#64748B] text-xs mt-0.5">
+              <p className="text-fp-text-secondary text-xs mt-0.5">
                 Onboard transport companies, monetize subscription tiers, and control feature access per client
               </p>
             </div>
@@ -682,7 +682,7 @@ export default function ClientsManagementPage() {
               });
               setShowOnboardModal(true);
             }}
-            className="flex items-center gap-2 px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
           >
             <PlusIcon className="w-4 h-4" />
             <span>Add Client</span>
@@ -691,7 +691,7 @@ export default function ClientsManagementPage() {
 
         {/* Non-blocking load banner */}
         {loadBanner && (
-          <div className="p-3 rounded-xl bg-[#FFF7ED] border border-[#F4A261]/40 text-[#7C2D12] text-xs font-semibold flex items-center gap-2">
+          <div className="p-3 rounded-xl bg-orange-50 dark:bg-orange-950/30 border border-fp-accent/40 text-orange-800 dark:text-orange-300 text-xs font-semibold flex items-center gap-2">
             <Info className="w-4 h-4 shrink-0" />
             <span>{loadBanner}</span>
           </div>
@@ -710,8 +710,8 @@ export default function ClientsManagementPage() {
                 onClick={() => setTopView(v.id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   topView === v.id
-                    ? "bg-[#2F8E86] text-white shadow-xs"
-                    : "bg-white text-[#64748B] border border-[#E5EAEB] hover:bg-[#E7F1F2] hover:text-[#25776F]"
+                    ? "bg-fp-primary text-white shadow-xs"
+                    : "bg-fp-surface text-fp-text-secondary border border-fp-border-light hover:bg-fp-primary-soft hover:text-fp-primary-dark"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -725,36 +725,36 @@ export default function ClientsManagementPage() {
           <>
             {/* Stats Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 bg-white border border-[#E5EAEB] rounded-xl shadow-xs">
-                <span className="text-[#64748B] text-xs font-semibold uppercase tracking-wider">
+              <div className="p-4 bg-fp-surface border border-fp-border-light rounded-xl shadow-xs">
+                <span className="text-fp-text-secondary text-xs font-semibold uppercase tracking-wider">
                   Total Clients
                 </span>
-                <div className="text-2xl font-bold text-[#111827] mt-1">
+                <div className="text-2xl font-bold text-fp-text-primary mt-1">
                   {clients.length}
                 </div>
-                <span className="text-[#2F9E8F] text-xs mt-1 block font-medium">
+                <span className="text-fp-success text-xs mt-1 block font-medium">
                   {clients.filter((c) => c.isActive).length} active organizations
                 </span>
               </div>
 
-              <div className="p-4 bg-white border border-[#E5EAEB] rounded-xl shadow-xs">
-                <span className="text-[#64748B] text-xs font-semibold uppercase tracking-wider">
+              <div className="p-4 bg-fp-surface border border-fp-border-light rounded-xl shadow-xs">
+                <span className="text-fp-text-secondary text-xs font-semibold uppercase tracking-wider">
                   Active Subscriptions MRR
                 </span>
-                <div className="text-2xl font-bold text-[#2F8E86] font-mono mt-1">
+                <div className="text-2xl font-bold text-fp-primary font-mono mt-1">
                   ₹{totalMRR.toLocaleString("en-IN")}
-                  <span className="text-xs text-[#64748B] font-normal"> / mo</span>
+                  <span className="text-xs text-fp-text-secondary font-normal"> / mo</span>
                 </div>
-                <span className="text-[#64748B] text-xs mt-1 block">
+                <span className="text-fp-text-secondary text-xs mt-1 block">
                   Recurring platform revenue
                 </span>
               </div>
 
-              <div className="p-4 bg-white border border-[#E5EAEB] rounded-xl shadow-xs">
-                <span className="text-[#64748B] text-xs font-semibold uppercase tracking-wider">
+              <div className="p-4 bg-fp-surface border border-fp-border-light rounded-xl shadow-xs">
+                <span className="text-fp-text-secondary text-xs font-semibold uppercase tracking-wider">
                   Starter Pack (Billing Only)
                 </span>
-                <div className="text-2xl font-bold text-[#F4A261] mt-1">
+                <div className="text-2xl font-bold text-fp-accent mt-1">
                   {
                     clients.filter(
                       (c) =>
@@ -763,43 +763,43 @@ export default function ClientsManagementPage() {
                     ).length
                   }
                 </div>
-                <span className="text-[#64748B] text-xs mt-1 block">
+                <span className="text-fp-text-secondary text-xs mt-1 block">
                   Client A model (GR & Challans)
                 </span>
               </div>
 
-              <div className="p-4 bg-white border border-[#E5EAEB] rounded-xl shadow-xs">
-                <span className="text-[#64748B] text-xs font-semibold uppercase tracking-wider">
+              <div className="p-4 bg-fp-surface border border-fp-border-light rounded-xl shadow-xs">
+                <span className="text-fp-text-secondary text-xs font-semibold uppercase tracking-wider">
                   Advanced / Reporting Enabled
                 </span>
-                <div className="text-2xl font-bold text-[#4A90E2] mt-1">
+                <div className="text-2xl font-bold text-fp-info mt-1">
                   {clients.filter((c) => c.enabledReportsCount > 0).length}
                 </div>
-                <span className="text-[#64748B] text-xs mt-1 block">
+                <span className="text-fp-text-secondary text-xs mt-1 block">
                   Client B & C models (Reports & Tax)
                 </span>
               </div>
             </div>
 
             {/* Filters and Search */}
-            <div className="bg-white rounded-xl border border-[#E5EAEB] p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-fp-surface rounded-xl border border-fp-border-light p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="relative w-full sm:w-80">
-                <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
+                <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-fp-text-muted" />
                 <input
                   type="text"
                   placeholder="Search by company, code, or user..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] placeholder:text-[#94A3B8] focus:border-[#2F8E86] focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+                  className="w-full pl-9 pr-4 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary placeholder:text-fp-text-muted focus:border-fp-primary focus:outline-none focus:ring-1 focus:ring-fp-primary"
                 />
               </div>
 
               <div className="flex items-center gap-2 w-full sm:w-auto">
-                <span className="text-xs text-[#64748B]">Filter Tier:</span>
+                <span className="text-xs text-fp-text-secondary">Filter Tier:</span>
                 <select
                   value={tierFilter}
                   onChange={(e) => setTierFilter(e.target.value)}
-                  className="px-3 py-1.5 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] focus:outline-none focus:border-[#2F8E86]"
+                  className="px-3 py-1.5 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary focus:outline-none focus:border-fp-primary"
                 >
                   <option value="all">All Tiers</option>
                   <option value="starter">Starter</option>
@@ -810,11 +810,11 @@ export default function ClientsManagementPage() {
             </div>
 
             {/* Clients Directory Table */}
-            <div className="bg-white border border-[#E5EAEB] rounded-xl overflow-hidden shadow-xs">
+            <div className="bg-fp-surface border border-fp-border-light rounded-xl overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#F7F8F8] border-b border-[#E5EAEB] text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
+                    <tr className="bg-fp-background border-b border-fp-border-light text-[11px] font-bold text-fp-text-secondary uppercase tracking-wider">
                       <th className="py-3 px-4">Organization & Code</th>
                       <th className="py-3 px-4">Primary Admin</th>
                       <th className="py-3 px-4">Subscription Plan</th>
@@ -823,16 +823,16 @@ export default function ClientsManagementPage() {
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5EAEB]">
+                  <tbody className="divide-y divide-fp-border-light">
                     {loading ? (
                       <tr>
-                        <td colSpan={6} className="py-12 text-center text-[#64748B]">
+                        <td colSpan={6} className="py-12 text-center text-fp-text-secondary">
                           Loading clients directory...
                         </td>
                       </tr>
                     ) : filteredClients.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="py-12 text-center text-[#64748B]">
+                        <td colSpan={6} className="py-12 text-center text-fp-text-secondary">
                           No clients found matching your query.
                         </td>
                       </tr>
@@ -843,22 +843,22 @@ export default function ClientsManagementPage() {
                         return (
                           <tr
                             key={client.id}
-                            className="hover:bg-[#F5FAFA] transition-colors"
+                            className="hover:bg-fp-primary-wash transition-colors"
                           >
                             <td className="py-3.5 px-4">
-                              <div className="font-bold text-[#111827]">
+                              <div className="font-bold text-fp-text-primary">
                                 {client.name}
                               </div>
-                              <div className="text-[10px] text-[#2F8E86] font-mono">
+                              <div className="text-[10px] text-fp-primary font-mono">
                                 {client.code}
                               </div>
                             </td>
 
                             <td className="py-3.5 px-4">
-                              <div className="font-medium text-[#111827]">
+                              <div className="font-medium text-fp-text-primary">
                                 {client.adminFullName || client.adminUsername || "—"}
                               </div>
-                              <div className="text-[10px] text-[#64748B] font-mono">
+                              <div className="text-[10px] text-fp-text-secondary font-mono">
                                 @{client.adminUsername || "unassigned"}
                               </div>
                             </td>
@@ -868,11 +868,11 @@ export default function ClientsManagementPage() {
                                 className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                                   client.subscriptionPlanTier.toLowerCase() ===
                                   "enterprise"
-                                    ? "bg-[#EFF6FF] text-[#4A90E2] border-[#BFDBFE]"
+                                    ? "bg-blue-50 dark:bg-blue-950/30 text-fp-info border-blue-200 dark:border-blue-800/40"
                                     : client.subscriptionPlanTier.toLowerCase() ===
                                       "professional"
-                                    ? "bg-[#E7F1F2] text-[#25776F] border-[#D9E2E3]"
-                                    : "bg-[#FEF6EE] text-[#F4A261] border-[#FBD38D]"
+                                    ? "bg-fp-primary-soft text-fp-primary-dark border-fp-border"
+                                    : "bg-amber-50 dark:bg-amber-950/30 text-fp-accent border-amber-200 dark:border-amber-800/40"
                                 }`}
                               >
                                 {client.subscriptionPlanTier} (₹
@@ -882,16 +882,16 @@ export default function ClientsManagementPage() {
 
                             <td className="py-3.5 px-4">
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="px-2 py-0.5 bg-[#E8F6F4] border border-[#C2E9E3] text-[#2F9E8F] text-[10px] font-semibold rounded-md">
+                                <span className="px-2 py-0.5 bg-fp-primary-soft border border-fp-primary-border text-fp-success text-[10px] font-semibold rounded-md">
                                   GR & Challan
                                 </span>
                                 {hasReports ? (
-                                  <span className="px-2 py-0.5 bg-[#EFF6FF] border border-[#BFDBFE] text-[#4A90E2] text-[10px] font-semibold rounded-md flex items-center gap-1">
+                                  <span className="px-2 py-0.5 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/40 text-fp-info text-[10px] font-semibold rounded-md flex items-center gap-1">
                                     <BarChartIcon className="w-3 h-3" />
                                     Reports ({client.enabledReportsCount})
                                   </span>
                                 ) : (
-                                  <span className="px-2 py-0.5 bg-[#F7F8F8] border border-[#E5EAEB] text-[#94A3B8] text-[10px] rounded-md flex items-center gap-1">
+                                  <span className="px-2 py-0.5 bg-fp-background border border-fp-border-light text-fp-text-muted text-[10px] rounded-md flex items-center gap-1">
                                     <LockIcon className="w-3 h-3" />
                                     No Reports
                                   </span>
@@ -906,13 +906,13 @@ export default function ClientsManagementPage() {
                                 }
                                 className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold cursor-pointer transition-colors border ${
                                   client.isActive
-                                    ? "bg-[#E8F6F4] text-[#2F9E8F] border-[#C2E9E3] hover:bg-[#D5EFEA]"
-                                    : "bg-[#FDF2F2] text-[#D95C5C] border-[#F8B4B4] hover:bg-[#FCE8E8]"
+                                    ? "bg-fp-primary-soft text-fp-success border-fp-primary-border hover:bg-fp-primary-soft-active"
+                                    : "bg-red-50 dark:bg-red-950/30 text-fp-error border-red-200 dark:border-red-800/40 hover:bg-red-50 dark:bg-red-950/30"
                                 }`}
                               >
                                 <span
                                   className={`w-1.5 h-1.5 rounded-full ${
-                                    client.isActive ? "bg-[#2F9E8F]" : "bg-[#D95C5C]"
+                                    client.isActive ? "bg-fp-success" : "bg-fp-error"
                                   }`}
                                 />
                                 {client.isActive ? "Active" : "Suspended"}
@@ -923,19 +923,19 @@ export default function ClientsManagementPage() {
                               <div className="inline-flex items-center gap-2">
                                 <button
                                   onClick={() => setPlanClient(client)}
-                                  className="px-2.5 py-1 bg-white hover:bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] font-bold rounded-lg text-xs transition cursor-pointer"
+                                  className="px-2.5 py-1 bg-fp-surface hover:bg-fp-primary-soft text-fp-primary-dark border border-fp-border font-bold rounded-lg text-xs transition cursor-pointer"
                                 >
                                   Manage Plan
                                 </button>
                                 <button
                                   onClick={() => handleOpenUsers(client)}
-                                  className="px-2.5 py-1 bg-white hover:bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] font-bold rounded-lg text-xs transition cursor-pointer"
+                                  className="px-2.5 py-1 bg-fp-surface hover:bg-fp-primary-soft text-fp-primary-dark border border-fp-border font-bold rounded-lg text-xs transition cursor-pointer"
                                 >
                                   Manage Users
                                 </button>
                                 <button
                                   onClick={() => handleOpenEntitlements(client)}
-                                  className="px-2.5 py-1 bg-white hover:bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] font-bold rounded-lg text-xs transition cursor-pointer"
+                                  className="px-2.5 py-1 bg-fp-surface hover:bg-fp-primary-soft text-fp-primary-dark border border-fp-border font-bold rounded-lg text-xs transition cursor-pointer"
                                 >
                                   Provision Modules
                                 </button>
@@ -954,17 +954,17 @@ export default function ClientsManagementPage() {
 
         {/* ── TENANT CONSOLE ───────────────────────────────────────────────── */}
         {topView === "console" && (
-          <div className="bg-white border border-[#E5EAEB] rounded-xl overflow-hidden shadow-xs">
-            <div className="p-5 border-b border-[#E5EAEB] flex items-center justify-between">
+          <div className="bg-fp-surface border border-fp-border-light rounded-xl overflow-hidden shadow-xs">
+            <div className="p-5 border-b border-fp-border-light flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-[#111827]">Tenant Console</h2>
-                <p className="text-xs text-[#64748B] mt-0.5">
+                <h2 className="text-base font-bold text-fp-text-primary">Tenant Console</h2>
+                <p className="text-xs text-fp-text-secondary mt-0.5">
                   Trace every tenant: provisioned modules, pages, roles, and users. Click a row to drill in.
                 </p>
               </div>
               <button
                 onClick={loadTenantSummaries}
-                className="px-3 py-1.5 bg-white hover:bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] font-bold rounded-lg text-xs transition cursor-pointer"
+                className="px-3 py-1.5 bg-fp-surface hover:bg-fp-primary-soft text-fp-primary-dark border border-fp-border font-bold rounded-lg text-xs transition cursor-pointer"
               >
                 Refresh
               </button>
@@ -972,7 +972,7 @@ export default function ClientsManagementPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F7F8F8] border-b border-[#E5EAEB] text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
+                  <tr className="bg-fp-background border-b border-fp-border-light text-[11px] font-bold text-fp-text-secondary uppercase tracking-wider">
                     <th className="py-3 px-4">Organization & Code</th>
                     <th className="py-3 px-4">Plan</th>
                     <th className="py-3 px-4 text-center">Modules</th>
@@ -981,16 +981,16 @@ export default function ClientsManagementPage() {
                     <th className="py-3 px-4 text-right">Trace</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5EAEB]">
+                <tbody className="divide-y divide-fp-border-light">
                   {loadingTenants ? (
                     <tr>
-                      <td colSpan={6} className="py-12 text-center text-[#64748B]">
+                      <td colSpan={6} className="py-12 text-center text-fp-text-secondary">
                         Loading tenants...
                       </td>
                     </tr>
                   ) : tenantSummaries.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-12 text-center text-[#64748B]">
+                      <td colSpan={6} className="py-12 text-center text-fp-text-secondary">
                         No tenants found.
                       </td>
                     </tr>
@@ -999,33 +999,33 @@ export default function ClientsManagementPage() {
                       <tr
                         key={t.id}
                         onClick={() => openTenantDetail(t.id)}
-                        className="hover:bg-[#F5FAFA] transition-colors cursor-pointer"
+                        className="hover:bg-fp-primary-wash transition-colors cursor-pointer"
                       >
                         <td className="py-3.5 px-4">
-                          <div className="font-bold text-[#111827]">{t.name}</div>
-                          <div className="text-[10px] text-[#2F8E86] font-mono">{t.code}</div>
+                          <div className="font-bold text-fp-text-primary">{t.name}</div>
+                          <div className="text-[10px] text-fp-primary font-mono">{t.code}</div>
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border bg-[#E7F1F2] text-[#25776F] border-[#D9E2E3]">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border bg-fp-primary-soft text-fp-primary-dark border-fp-border">
                             {t.planCode || "Custom"}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-center font-mono text-[#111827]">{t.moduleCount}</td>
-                        <td className="py-3.5 px-4 text-center font-mono text-[#111827]">{t.userCount}</td>
+                        <td className="py-3.5 px-4 text-center font-mono text-fp-text-primary">{t.moduleCount}</td>
+                        <td className="py-3.5 px-4 text-center font-mono text-fp-text-primary">{t.userCount}</td>
                         <td className="py-3.5 px-4">
                           <span
                             className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
                               t.isActive
-                                ? "bg-[#E8F6F4] text-[#2F9E8F] border-[#C2E9E3]"
-                                : "bg-[#FDF2F2] text-[#D95C5C] border-[#F8B4B4]"
+                                ? "bg-fp-primary-soft text-fp-success border-fp-primary-border"
+                                : "bg-red-50 dark:bg-red-950/30 text-fp-error border-red-200 dark:border-red-800/40"
                             }`}
                           >
-                            <span className={`w-1.5 h-1.5 rounded-full ${t.isActive ? "bg-[#2F9E8F]" : "bg-[#D95C5C]"}`} />
+                            <span className={`w-1.5 h-1.5 rounded-full ${t.isActive ? "bg-fp-success" : "bg-fp-error"}`} />
                             {t.isActive ? "Active" : "Suspended"}
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-right">
-                          <ChevronRight className="w-4 h-4 text-[#94A3B8] inline" />
+                          <ChevronRight className="w-4 h-4 text-fp-text-muted inline" />
                         </td>
                       </tr>
                     ))
@@ -1039,23 +1039,23 @@ export default function ClientsManagementPage() {
         {/* ── TENANT DETAIL DRAWER ─────────────────────────────────────────── */}
         {(detailTenant || loadingDetail) && (
           <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white border border-[#E5EAEB] w-full max-w-3xl rounded-2xl shadow-xl flex flex-col max-h-[90vh]">
-              <div className="p-5 border-b border-[#E5EAEB] flex items-center justify-between">
+            <div className="bg-fp-surface border border-fp-border-light w-full max-w-3xl rounded-2xl shadow-xl flex flex-col max-h-[90vh]">
+              <div className="p-5 border-b border-fp-border-light flex items-center justify-between">
                 <div>
-                  <h2 className="text-lg font-bold text-[#111827]">
+                  <h2 className="text-lg font-bold text-fp-text-primary">
                     {detailTenant ? `${detailTenant.name} — Tenant Trace` : "Loading…"}
                   </h2>
                   {detailTenant && (
-                    <p className="text-xs text-[#64748B] mt-1">
-                      <span className="font-mono text-[#2F8E86]">{detailTenant.code}</span>
-                      {" · "}Plan: <strong className="text-[#111827]">{detailTenant.planCode || "Custom"}</strong>
+                    <p className="text-xs text-fp-text-secondary mt-1">
+                      <span className="font-mono text-fp-primary">{detailTenant.code}</span>
+                      {" · "}Plan: <strong className="text-fp-text-primary">{detailTenant.planCode || "Custom"}</strong>
                       {" · "}{detailTenant.isActive ? "Active" : "Suspended"}
                     </p>
                   )}
                 </div>
                 <button
                   onClick={() => setDetailTenant(null)}
-                  className="text-[#94A3B8] hover:text-[#111827] p-1.5 rounded-lg hover:bg-[#F7F8F8] cursor-pointer"
+                  className="text-fp-text-muted hover:text-fp-text-primary p-1.5 rounded-lg hover:bg-fp-background cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1063,68 +1063,68 @@ export default function ClientsManagementPage() {
 
               <div className="p-6 overflow-y-auto space-y-6 flex-1 text-xs">
                 {loadingDetail || !detailTenant ? (
-                  <div className="py-12 text-center text-[#64748B]">Loading tenant detail…</div>
+                  <div className="py-12 text-center text-fp-text-secondary">Loading tenant detail…</div>
                 ) : (
                   <>
                     {/* Modules */}
                     <section>
-                      <h3 className="text-sm font-semibold text-[#111827] mb-3 flex items-center gap-2">
-                        <Layers className="w-4 h-4 text-[#2F8E86]" /> Provisioned Modules ({detailTenant.modules.length})
+                      <h3 className="text-sm font-semibold text-fp-text-primary mb-3 flex items-center gap-2">
+                        <Layers className="w-4 h-4 text-fp-primary" /> Provisioned Modules ({detailTenant.modules.length})
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {detailTenant.modules.map((m) => (
                           <div
                             key={m.code}
-                            className="p-3 rounded-xl border border-[#E5EAEB] bg-[#F7F8F8] flex items-center justify-between"
+                            className="p-3 rounded-xl border border-fp-border-light bg-fp-background flex items-center justify-between"
                           >
                             <div>
-                              <div className="font-semibold text-[#111827]">{m.name}</div>
-                              <div className="text-[11px] text-[#64748B] font-mono">{m.code}</div>
+                              <div className="font-semibold text-fp-text-primary">{m.name}</div>
+                              <div className="text-[11px] text-fp-text-secondary font-mono">{m.code}</div>
                             </div>
                             {m.pageRestricted && (
-                              <span className="px-2 py-0.5 bg-[#FEF6EE] border border-[#FBD38D] text-[#B45309] text-[10px] font-bold rounded-md">
+                              <span className="px-2 py-0.5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 text-amber-700 dark:text-amber-400 text-[10px] font-bold rounded-md">
                                 Page-restricted
                               </span>
                             )}
                           </div>
                         ))}
                         {detailTenant.modules.length === 0 && (
-                          <div className="text-[#94A3B8]">No modules provisioned.</div>
+                          <div className="text-fp-text-muted">No modules provisioned.</div>
                         )}
                       </div>
                     </section>
 
                     {/* Roles */}
                     <section>
-                      <h3 className="text-sm font-semibold text-[#111827] mb-3 flex items-center gap-2">
-                        <Shield className="w-4 h-4 text-[#2F8E86]" /> Roles ({detailTenant.roles.length})
+                      <h3 className="text-sm font-semibold text-fp-text-primary mb-3 flex items-center gap-2">
+                        <Shield className="w-4 h-4 text-fp-primary" /> Roles ({detailTenant.roles.length})
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {detailTenant.roles.map((r) => (
                           <span
                             key={r.code}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#D9E2E3] bg-white text-[#25776F] font-semibold"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-fp-border bg-fp-surface text-fp-primary-dark font-semibold"
                           >
                             {r.name}
                             {r.isSystem && (
-                              <span className="text-[9px] uppercase text-[#64748B] bg-[#F1F5F9] px-1 py-0.5 rounded">sys</span>
+                              <span className="text-[9px] uppercase text-fp-text-secondary bg-fp-surface-muted px-1 py-0.5 rounded">sys</span>
                             )}
-                            <span className="text-[10px] text-[#64748B]">· {r.userCount} user{r.userCount === 1 ? "" : "s"}</span>
+                            <span className="text-[10px] text-fp-text-secondary">· {r.userCount} user{r.userCount === 1 ? "" : "s"}</span>
                           </span>
                         ))}
                         {detailTenant.roles.length === 0 && (
-                          <div className="text-[#94A3B8]">No roles defined.</div>
+                          <div className="text-fp-text-muted">No roles defined.</div>
                         )}
                       </div>
-                      <p className="mt-2 text-[11px] text-[#64748B]">
-                        Role & permission editing lives on <strong className="text-[#25776F]">/roles</strong>.
+                      <p className="mt-2 text-[11px] text-fp-text-secondary">
+                        Role & permission editing lives on <strong className="text-fp-primary-dark">/roles</strong>.
                       </p>
                     </section>
 
                     {/* Users */}
                     <section>
-                      <h3 className="text-sm font-semibold text-[#111827] mb-3 flex items-center gap-2">
-                        <Users className="w-4 h-4 text-[#2F8E86]" /> Users ({detailTenant.users.length})
+                      <h3 className="text-sm font-semibold text-fp-text-primary mb-3 flex items-center gap-2">
+                        <Users className="w-4 h-4 text-fp-primary" /> Users ({detailTenant.users.length})
                       </h3>
                       <div className="space-y-2">
                         {detailTenant.users.map((u) => {
@@ -1136,24 +1136,24 @@ export default function ClientsManagementPage() {
                           return (
                             <div
                               key={u.id}
-                              className="p-3 rounded-xl border border-[#E5EAEB] bg-white"
+                              className="p-3 rounded-xl border border-fp-border-light bg-fp-surface"
                             >
                               <div className="flex items-center justify-between gap-3">
                                 <div className="min-w-0">
-                                  <div className="font-bold text-[#111827] truncate">
+                                  <div className="font-bold text-fp-text-primary truncate">
                                     {u.fullName || u.username}
                                     {!u.isActive && (
-                                      <span className="ml-2 px-1.5 py-0.5 bg-[#FDF2F2] text-[#D95C5C] border border-[#F8B4B4] text-[9px] font-bold rounded">Inactive</span>
+                                      <span className="ml-2 px-1.5 py-0.5 bg-red-50 dark:bg-red-950/30 text-fp-error border border-red-200 dark:border-red-800/40 text-[9px] font-bold rounded">Inactive</span>
                                     )}
                                   </div>
-                                  <div className="text-[11px] text-[#64748B] font-mono truncate">
+                                  <div className="text-[11px] text-fp-text-secondary font-mono truncate">
                                     @{u.username}{u.email ? ` · ${u.email}` : ""}
                                   </div>
                                 </div>
                                 <button
                                   disabled={!dirty || savingRolesUserId === u.id}
                                   onClick={() => saveUserRoles(u.id)}
-                                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#2F8E86] hover:bg-[#25776F] text-white transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+                                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-fp-primary hover:bg-fp-primary-dark text-white transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
                                 >
                                   {savingRolesUserId === u.id ? "Saving…" : "Save Roles"}
                                 </button>
@@ -1168,8 +1168,8 @@ export default function ClientsManagementPage() {
                                       onClick={() => toggleUserRole(u.id, r.code)}
                                       className={`px-2 py-0.5 rounded-md text-[10px] font-bold border transition cursor-pointer ${
                                         on
-                                          ? "bg-[#E7F1F2] text-[#25776F] border-[#2F8E86]/40"
-                                          : "bg-[#F7F8F8] text-[#94A3B8] border-[#E5EAEB]"
+                                          ? "bg-fp-primary-soft text-fp-primary-dark border-fp-primary/40"
+                                          : "bg-fp-background text-fp-text-muted border-fp-border-light"
                                       }`}
                                     >
                                       {r.name}
@@ -1181,7 +1181,7 @@ export default function ClientsManagementPage() {
                           );
                         })}
                         {detailTenant.users.length === 0 && (
-                          <div className="text-[#94A3B8]">No users found for this tenant.</div>
+                          <div className="text-fp-text-muted">No users found for this tenant.</div>
                         )}
                       </div>
                     </section>
@@ -1195,28 +1195,28 @@ export default function ClientsManagementPage() {
         {/* Module Entitlements Drawer / Modal */}
         {selectedClient && (
           <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white border border-[#E5EAEB] w-full max-w-2xl rounded-2xl shadow-xl flex flex-col max-h-[90vh]">
+            <div className="bg-fp-surface border border-fp-border-light w-full max-w-2xl rounded-2xl shadow-xl flex flex-col max-h-[90vh]">
               {/* Modal Header */}
-              <div className="p-5 border-b border-[#E5EAEB] flex items-center justify-between">
+              <div className="p-5 border-b border-fp-border-light flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs px-2 py-0.5 rounded bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] font-mono font-bold">
+                    <span className="text-xs px-2 py-0.5 rounded bg-fp-primary-soft text-fp-primary-dark border border-fp-border font-mono font-bold">
                       {selectedClient.code}
                     </span>
-                    <h2 className="text-lg font-bold text-[#111827]">
+                    <h2 className="text-lg font-bold text-fp-text-primary">
                       {selectedClient.name} — Module Entitlements
                     </h2>
                   </div>
-                  <p className="text-xs text-[#64748B] mt-1">
+                  <p className="text-xs text-fp-text-secondary mt-1">
                     Control exact modules, pages and sub-reports enabled for user{" "}
-                    <strong className="text-[#111827]">
+                    <strong className="text-fp-text-primary">
                       @{selectedClient.adminUsername}
                     </strong>
                   </p>
                 </div>
                 <button
                   onClick={closeEntitlements}
-                  className="text-[#94A3B8] hover:text-[#111827] p-1.5 rounded-lg hover:bg-[#F7F8F8] cursor-pointer"
+                  className="text-fp-text-muted hover:text-fp-text-primary p-1.5 rounded-lg hover:bg-fp-background cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1225,18 +1225,18 @@ export default function ClientsManagementPage() {
               {/* Modal Body */}
               <div className="p-6 overflow-y-auto space-y-6 flex-1 text-xs">
                 {loadingEntitlements || !clientEntitlements ? (
-                  <div className="py-12 text-center text-[#64748B]">
+                  <div className="py-12 text-center text-fp-text-secondary">
                     Loading client entitlements...
                   </div>
                 ) : (
                   <>
                     {/* Plan dropdown */}
-                    <div className="p-4 bg-[#F7F8F8] border border-[#E5EAEB] rounded-xl flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+                    <div className="p-4 bg-fp-background border border-fp-border-light rounded-xl flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
                       <div>
-                        <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block">
+                        <span className="text-xs font-semibold text-fp-text-secondary uppercase tracking-wider block">
                           Subscription Plan
                         </span>
-                        <span className="text-[11px] text-[#64748B]">
+                        <span className="text-[11px] text-fp-text-secondary">
                           Assigning a plan reseeds this tenant's module & page ceiling.
                         </span>
                       </div>
@@ -1244,7 +1244,7 @@ export default function ClientsManagementPage() {
                         value={clientEntitlements.planCode || ""}
                         disabled={assigningPlan}
                         onChange={(e) => handleAssignPlan(e.target.value)}
-                        className="px-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-bold text-[#111827] focus:outline-none focus:border-[#2F8E86] disabled:opacity-50 cursor-pointer"
+                        className="px-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-bold text-fp-text-primary focus:outline-none focus:border-fp-primary disabled:opacity-50 cursor-pointer"
                       >
                         <option value="">
                           {clientEntitlements.planCode ? "Custom (keep current)" : "Custom (no plan)"}
@@ -1259,18 +1259,18 @@ export default function ClientsManagementPage() {
                     </div>
 
                     {/* 1-Click Presets */}
-                    <div className="p-4 bg-[#F7F8F8] border border-[#E5EAEB] rounded-xl">
-                      <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block mb-2">
+                    <div className="p-4 bg-fp-background border border-fp-border-light rounded-xl">
+                      <span className="text-xs font-semibold text-fp-text-secondary uppercase tracking-wider block mb-2">
                         1-Click Onboarding Presets
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <button
                           type="button"
                           onClick={() => applyPresetToClient("starter")}
-                          className="px-3 py-2 bg-white hover:bg-[#FEF6EE] border border-[#E5EAEB] hover:border-[#FBD38D] rounded-lg text-xs font-medium text-[#F4A261] text-left transition-colors cursor-pointer"
+                          className="px-3 py-2 bg-fp-surface hover:bg-amber-50 dark:bg-amber-950/30 border border-fp-border-light hover:border-amber-200 dark:border-amber-800/40 rounded-lg text-xs font-medium text-fp-accent text-left transition-colors cursor-pointer"
                         >
-                          <div className="font-bold text-[#111827]">Client A: Bill Making</div>
-                          <div className="text-[11px] text-[#64748B]">
+                          <div className="font-bold text-fp-text-primary">Client A: Bill Making</div>
+                          <div className="text-[11px] text-fp-text-secondary">
                             GR + Challans only
                           </div>
                         </button>
@@ -1278,10 +1278,10 @@ export default function ClientsManagementPage() {
                         <button
                           type="button"
                           onClick={() => applyPresetToClient("tax_reports")}
-                          className="px-3 py-2 bg-white hover:bg-[#EFF6FF] border border-[#E5EAEB] hover:border-[#BFDBFE] rounded-lg text-xs font-medium text-[#4A90E2] text-left transition-colors cursor-pointer"
+                          className="px-3 py-2 bg-fp-surface hover:bg-blue-50 dark:bg-blue-950/30 border border-fp-border-light hover:border-blue-200 dark:border-blue-800/40 rounded-lg text-xs font-medium text-fp-info text-left transition-colors cursor-pointer"
                         >
-                          <div className="font-bold text-[#111827]">Client B: Tax Reports</div>
-                          <div className="text-[11px] text-[#64748B]">
+                          <div className="font-bold text-fp-text-primary">Client B: Tax Reports</div>
+                          <div className="text-[11px] text-fp-text-secondary">
                             Billing + GST & Ledger
                           </div>
                         </button>
@@ -1289,10 +1289,10 @@ export default function ClientsManagementPage() {
                         <button
                           type="button"
                           onClick={() => applyPresetToClient("enterprise")}
-                          className="px-3 py-2 bg-white hover:bg-[#E7F1F2] border border-[#E5EAEB] hover:border-[#D9E2E3] rounded-lg text-xs font-medium text-[#2F8E86] text-left transition-colors cursor-pointer"
+                          className="px-3 py-2 bg-fp-surface hover:bg-fp-primary-soft border border-fp-border-light hover:border-fp-border rounded-lg text-xs font-medium text-fp-primary text-left transition-colors cursor-pointer"
                         >
-                          <div className="font-bold text-[#111827]">Enterprise Suite</div>
-                          <div className="text-[11px] text-[#64748B]">
+                          <div className="font-bold text-fp-text-primary">Enterprise Suite</div>
+                          <div className="text-[11px] text-fp-text-secondary">
                             All modules & 5 reports
                           </div>
                         </button>
@@ -1301,7 +1301,7 @@ export default function ClientsManagementPage() {
 
                     {/* Core Modules + Page sub-checklist */}
                     <div>
-                      <h3 className="text-sm font-semibold text-[#111827] mb-3">
+                      <h3 className="text-sm font-semibold text-fp-text-primary mb-3">
                         Subscribed Functional Modules & Pages
                       </h3>
                       <div className="space-y-2.5">
@@ -1317,8 +1317,8 @@ export default function ClientsManagementPage() {
                               key={mod.code}
                               className={`rounded-xl border transition-all ${
                                 isChecked
-                                  ? "bg-[#E7F1F2]/60 border-[#D9E2E3]"
-                                  : "bg-[#F7F8F8] border-[#E5EAEB]"
+                                  ? "bg-fp-primary-soft/60 border-fp-border"
+                                  : "bg-fp-background border-fp-border-light"
                               }`}
                             >
                               <div className="p-3 flex items-center justify-between">
@@ -1327,18 +1327,18 @@ export default function ClientsManagementPage() {
                                   onClick={() => toggleClientModule(mod.code)}
                                 >
                                   <div>
-                                    <div className="font-semibold text-xs text-[#111827] flex items-center gap-1.5">
+                                    <div className="font-semibold text-xs text-fp-text-primary flex items-center gap-1.5">
                                       {mod.name}
                                       {mod.isPremium && (
-                                        <span className="px-1.5 py-0.5 bg-[#FEF6EE] border border-[#FBD38D] text-[#B45309] text-[9px] font-bold rounded">
+                                        <span className="px-1.5 py-0.5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 text-amber-700 dark:text-amber-400 text-[9px] font-bold rounded">
                                           Premium
                                         </span>
                                       )}
                                     </div>
-                                    <div className="text-[11px] text-[#64748B]">
+                                    <div className="text-[11px] text-fp-text-secondary">
                                       Code: {mod.code}
                                       {isChecked && mod.pages.length > 0 && restrictedCount > 0 && (
-                                        <span className="ml-1 text-[#B45309] font-semibold">
+                                        <span className="ml-1 text-amber-700 dark:text-amber-400 font-semibold">
                                           · {sel.size}/{mod.pages.length} pages
                                         </span>
                                       )}
@@ -1350,7 +1350,7 @@ export default function ClientsManagementPage() {
                                     <button
                                       type="button"
                                       onClick={() => toggleModuleExpand(mod.code)}
-                                      className="p-1 rounded hover:bg-white/60 text-[#64748B] cursor-pointer"
+                                      className="p-1 rounded hover:bg-white/60 text-fp-text-secondary cursor-pointer"
                                       title="Show pages"
                                     >
                                       {isExpanded ? (
@@ -1364,16 +1364,16 @@ export default function ClientsManagementPage() {
                                     type="checkbox"
                                     checked={isChecked}
                                     onChange={() => toggleClientModule(mod.code)}
-                                    className="w-4 h-4 accent-[#2F8E86] rounded cursor-pointer"
+                                    className="w-4 h-4 accent-fp-primary rounded cursor-pointer"
                                   />
                                 </div>
                               </div>
 
                               {isChecked && isExpanded && mod.pages.length > 0 && (
-                                <div className="px-3 pb-3 pt-1 border-t border-[#D9E2E3]/60 space-y-1.5">
+                                <div className="px-3 pb-3 pt-1 border-t border-fp-border/60 space-y-1.5">
                                   {isAccounting && (
-                                    <div className="flex items-start gap-1.5 text-[10px] text-[#64748B] bg-[#FFF7ED] border border-[#F4A261]/40 rounded-lg px-2 py-1.5 mb-1">
-                                      <Info className="w-3.5 h-3.5 text-[#B45309] shrink-0 mt-px" />
+                                    <div className="flex items-start gap-1.5 text-[10px] text-fp-text-secondary bg-orange-50 dark:bg-orange-950/30 border border-fp-accent/40 rounded-lg px-2 py-1.5 mb-1">
+                                      <Info className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0 mt-px" />
                                       <span>
                                         Accounting pages share one permission, so page-restriction here is
                                         menu-level only (hides the menu row) and is not enforced per-page by the API.
@@ -1387,20 +1387,20 @@ export default function ClientsManagementPage() {
                                         key={pg.pageKey}
                                         className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-white/60 cursor-pointer"
                                       >
-                                        <span className="text-[11px] text-[#111827]">
+                                        <span className="text-[11px] text-fp-text-primary">
                                           {pg.title}
-                                          <span className="text-[#94A3B8] font-mono ml-1">({pg.pageKey})</span>
+                                          <span className="text-fp-text-muted font-mono ml-1">({pg.pageKey})</span>
                                         </span>
                                         <input
                                           type="checkbox"
                                           checked={pageOn}
                                           onChange={() => togglePage(mod.code, pg.pageKey)}
-                                          className="w-3.5 h-3.5 accent-[#2F8E86] rounded cursor-pointer"
+                                          className="w-3.5 h-3.5 accent-fp-primary rounded cursor-pointer"
                                         />
                                       </label>
                                     );
                                   })}
-                                  <p className="text-[10px] text-[#94A3B8] pt-1">
+                                  <p className="text-[10px] text-fp-text-muted pt-1">
                                     All pages checked = full module access (no restriction). Uncheck some to restrict.
                                   </p>
                                 </div>
@@ -1414,10 +1414,10 @@ export default function ClientsManagementPage() {
                     {/* Reporting & Granular Sub-Reports */}
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <h3 className="text-sm font-semibold text-[#111827]">
+                        <h3 className="text-sm font-semibold text-fp-text-primary">
                           Reporting & Analytics Module (Granular Sub-Reports)
                         </h3>
-                        <span className="text-xs text-[#2F8E86] font-mono font-bold">
+                        <span className="text-xs text-fp-primary font-mono font-bold">
                           {clientEntitlements.reports.filter((r) => r.isEnabled).length}{" "}
                           / {clientEntitlements.reports.length} enabled
                         </span>
@@ -1430,15 +1430,15 @@ export default function ClientsManagementPage() {
                             onClick={() => toggleClientReport(rep.reportKey)}
                             className={`p-3 rounded-xl border transition-all flex items-center justify-between cursor-pointer select-none ${
                               rep.isEnabled
-                                ? "bg-[#E7F1F2]/60 border-[#D9E2E3] text-[#111827]"
-                                : "bg-[#F7F8F8] border-[#E5EAEB] text-[#94A3B8] opacity-75"
+                                ? "bg-fp-primary-soft/60 border-fp-border text-fp-text-primary"
+                                : "bg-fp-background border-fp-border-light text-fp-text-muted opacity-75"
                             }`}
                           >
                             <div>
-                              <div className="font-medium text-sm text-[#111827]">
+                              <div className="font-medium text-sm text-fp-text-primary">
                                 {rep.title}
                               </div>
-                              <div className="text-xs text-[#64748B]">
+                              <div className="text-xs text-fp-text-secondary">
                                 {rep.description}
                               </div>
                             </div>
@@ -1449,7 +1449,7 @@ export default function ClientsManagementPage() {
                                 e.stopPropagation();
                                 toggleClientReport(rep.reportKey);
                               }}
-                              className="w-5 h-5 accent-[#2F8E86] rounded cursor-pointer"
+                              className="w-5 h-5 accent-fp-primary rounded cursor-pointer"
                             />
                           </div>
                         ))}
@@ -1460,11 +1460,11 @@ export default function ClientsManagementPage() {
               </div>
 
               {/* Modal Footer */}
-              <div className="p-4 border-t border-[#E5EAEB] flex items-center justify-end gap-3 bg-[#F7F8F8]">
+              <div className="p-4 border-t border-fp-border-light flex items-center justify-end gap-3 bg-fp-background">
                 <button
                   type="button"
                   onClick={closeEntitlements}
-                  className="px-4 py-2 bg-white hover:bg-[#E7F1F2] text-[#64748B] text-xs font-bold rounded-xl border border-[#D9E2E3] transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-fp-surface hover:bg-fp-primary-soft text-fp-text-secondary text-xs font-bold rounded-xl border border-fp-border transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1472,7 +1472,7 @@ export default function ClientsManagementPage() {
                   type="button"
                   onClick={handleSaveEntitlements}
                   disabled={savingEntitlements || loadingEntitlements}
-                  className="px-5 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-bold rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-bold rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer"
                 >
                   {savingEntitlements ? "Saving Changes..." : "Save Entitlements"}
                 </button>
@@ -1484,11 +1484,11 @@ export default function ClientsManagementPage() {
         {/* Onboard New Client Wizard Modal */}
         {showOnboardModal && (
           <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white border border-[#E5EAEB] w-full max-w-xl rounded-2xl shadow-xl flex flex-col max-h-[92vh]">
+            <div className="bg-fp-surface border border-fp-border-light w-full max-w-xl rounded-2xl shadow-xl flex flex-col max-h-[92vh]">
               {/* Modal Header */}
-              <div className="p-5 border-b border-[#E5EAEB] flex items-center justify-between">
+              <div className="p-5 border-b border-fp-border-light flex items-center justify-between">
                 <div>
-                  <h2 className="text-lg font-bold text-[#111827]">
+                  <h2 className="text-lg font-bold text-fp-text-primary">
                     Onboard Transport Client
                   </h2>
                   <div className="flex items-center gap-2 mt-2">
@@ -1501,10 +1501,10 @@ export default function ClientsManagementPage() {
                         key={s.step}
                         className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all ${
                           onboardStep === s.step
-                            ? "bg-[#2F8E86] text-white shadow-xs"
+                            ? "bg-fp-primary text-white shadow-xs"
                             : onboardStep > s.step
-                            ? "bg-[#E7F1F2] text-[#25776F]"
-                            : "bg-[#F1F5F9] text-[#94A3B8]"
+                            ? "bg-fp-primary-soft text-fp-primary-dark"
+                            : "bg-fp-surface-muted text-fp-text-muted"
                         }`}
                       >
                         <span className="w-4 h-4 rounded-full flex items-center justify-center text-[10px] bg-white/20">
@@ -1518,7 +1518,7 @@ export default function ClientsManagementPage() {
                 <button
                   type="button"
                   onClick={() => setShowOnboardModal(false)}
-                  className="text-[#94A3B8] hover:text-[#111827] p-1.5 rounded-lg hover:bg-[#F7F8F8] cursor-pointer"
+                  className="text-fp-text-muted hover:text-fp-text-primary p-1.5 rounded-lg hover:bg-fp-background cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1541,7 +1541,7 @@ export default function ClientsManagementPage() {
                   {onboardStep === 1 && (
                     <div className="space-y-4">
                       <div>
-                        <label className="block text-xs font-semibold text-[#111827] uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-semibold text-fp-text-primary uppercase tracking-wider mb-1.5">
                           Transport Organization Name *
                         </label>
                         <input
@@ -1555,12 +1555,12 @@ export default function ClientsManagementPage() {
                               organizationName: e.target.value,
                             })
                           }
-                          className="w-full px-3.5 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] placeholder:text-[#94A3B8] focus:border-[#2F8E86] focus:outline-none"
+                          className="w-full px-3.5 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary placeholder:text-fp-text-muted focus:border-fp-primary focus:outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#111827] uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-semibold text-fp-text-primary uppercase tracking-wider mb-1.5">
                           Organization Code (Unique) *
                         </label>
                         <input
@@ -1574,12 +1574,12 @@ export default function ClientsManagementPage() {
                               organizationCode: e.target.value.toUpperCase(),
                             })
                           }
-                          className="w-full px-3.5 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-mono uppercase text-[#111827] placeholder:text-[#94A3B8] focus:border-[#2F8E86] focus:outline-none"
+                          className="w-full px-3.5 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-mono uppercase text-fp-text-primary placeholder:text-fp-text-muted focus:border-fp-primary focus:outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#111827] uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-semibold text-fp-text-primary uppercase tracking-wider mb-1.5">
                           Contact Mobile / Phone (10 Digits)
                         </label>
                         <input
@@ -1594,13 +1594,13 @@ export default function ClientsManagementPage() {
                               adminMobile: sanitizeMobile(e.target.value),
                             })
                           }
-                          className="w-full px-3.5 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-mono font-medium text-[#111827] placeholder:text-[#94A3B8] focus:border-[#2F8E86] focus:outline-none"
+                          className="w-full px-3.5 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-mono font-medium text-fp-text-primary placeholder:text-fp-text-muted focus:border-fp-primary focus:outline-none"
                         />
                       </div>
 
                       {/* Subscription Plan Picker on Step 1 */}
                       <div>
-                        <label className="block text-xs font-semibold text-[#111827] uppercase tracking-wider mb-2">
+                        <label className="block text-xs font-semibold text-fp-text-primary uppercase tracking-wider mb-2">
                           Select Subscription Plan *
                         </label>
                         <div className="grid grid-cols-3 gap-3">
@@ -1630,22 +1630,22 @@ export default function ClientsManagementPage() {
                                 onClick={() => handleSelectTier(item.tier)}
                                 className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                                   isSelected
-                                    ? "bg-[#E7F1F2] border-[#2F8E86] text-[#25776F] shadow-xs ring-1 ring-[#2F8E86]"
-                                    : "bg-[#F7F8F8] border-[#E5EAEB] text-[#64748B] hover:border-[#D9E2E3] hover:bg-white"
+                                    ? "bg-fp-primary-soft border-fp-primary text-fp-primary-dark shadow-xs ring-1 ring-fp-primary"
+                                    : "bg-fp-background border-fp-border-light text-fp-text-secondary hover:border-fp-border hover:bg-fp-surface"
                                 }`}
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="font-bold text-xs text-[#111827]">
+                                  <span className="font-bold text-xs text-fp-text-primary">
                                     {item.tier}
                                   </span>
                                   {isSelected && (
-                                    <span className="w-2 h-2 rounded-full bg-[#2F8E86]" />
+                                    <span className="w-2 h-2 rounded-full bg-fp-primary" />
                                   )}
                                 </div>
-                                <div className="text-xs text-[#2F8E86] font-semibold mt-1">
+                                <div className="text-xs text-fp-primary font-semibold mt-1">
                                   {item.price}
                                 </div>
-                                <div className="text-[10px] text-[#64748B] mt-0.5 leading-tight">
+                                <div className="text-[10px] text-fp-text-secondary mt-0.5 leading-tight">
                                   {item.desc}
                                 </div>
                               </button>
@@ -1659,7 +1659,7 @@ export default function ClientsManagementPage() {
                   {onboardStep === 2 && (
                     <div className="space-y-4">
                       <div>
-                        <label className="block text-xs font-semibold text-[#111827] uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-semibold text-fp-text-primary uppercase tracking-wider mb-1.5">
                           Client Administrator Full Name *
                         </label>
                         <input
@@ -1673,12 +1673,12 @@ export default function ClientsManagementPage() {
                               adminFullName: e.target.value,
                             })
                           }
-                          className="w-full px-3.5 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] placeholder:text-[#94A3B8] focus:border-[#2F8E86] focus:outline-none"
+                          className="w-full px-3.5 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary placeholder:text-fp-text-muted focus:border-fp-primary focus:outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#111827] uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-semibold text-fp-text-primary uppercase tracking-wider mb-1.5">
                           Login Username *
                         </label>
                         <input
@@ -1692,12 +1692,12 @@ export default function ClientsManagementPage() {
                               adminUsername: e.target.value,
                             })
                           }
-                          className="w-full px-3.5 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] placeholder:text-[#94A3B8] focus:border-[#2F8E86] focus:outline-none"
+                          className="w-full px-3.5 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary placeholder:text-fp-text-muted focus:border-fp-primary focus:outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#111827] uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-semibold text-fp-text-primary uppercase tracking-wider mb-1.5">
                           Initial Login Password *
                         </label>
                         <input
@@ -1711,13 +1711,13 @@ export default function ClientsManagementPage() {
                               adminPassword: e.target.value,
                             })
                           }
-                          className="w-full px-3.5 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] placeholder:text-[#94A3B8] focus:border-[#2F8E86] focus:outline-none"
+                          className="w-full px-3.5 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary placeholder:text-fp-text-muted focus:border-fp-primary focus:outline-none"
                         />
                       </div>
 
                       {/* Admin User's Role */}
                       <div>
-                        <label className="block text-xs font-semibold text-[#111827] uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-semibold text-fp-text-primary uppercase tracking-wider mb-1.5">
                           Admin User's Role
                         </label>
                         <select
@@ -1728,7 +1728,7 @@ export default function ClientsManagementPage() {
                               adminRoleCode: e.target.value,
                             })
                           }
-                          className="w-full px-3.5 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] focus:border-[#2F8E86] focus:outline-none"
+                          className="w-full px-3.5 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary focus:border-fp-primary focus:outline-none"
                         >
                           {(systemRoles.length > 0
                             ? systemRoles
@@ -1739,7 +1739,7 @@ export default function ClientsManagementPage() {
                             </option>
                           ))}
                         </select>
-                        <p className="mt-1 text-[11px] text-[#64748B]">
+                        <p className="mt-1 text-[11px] text-fp-text-secondary">
                           Default is "admin". You can pick any seeded system role.
                         </p>
                       </div>
@@ -1751,10 +1751,10 @@ export default function ClientsManagementPage() {
                       {/* Subscription Plan Switcher / Confirmation */}
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <label className="text-xs font-semibold text-[#111827] uppercase tracking-wider">
+                          <label className="text-xs font-semibold text-fp-text-primary uppercase tracking-wider">
                             Selected Subscription Plan
                           </label>
-                          <span className="text-[11px] text-[#2F8E86] font-bold">
+                          <span className="text-[11px] text-fp-primary font-bold">
                             Current: {onboardForm.planTier || "Starter"}
                           </span>
                         </div>
@@ -1769,12 +1769,12 @@ export default function ClientsManagementPage() {
                                 onClick={() => handleSelectTier(tier)}
                                 className={`p-3 rounded-xl border text-center cursor-pointer transition-all ${
                                   isSelected
-                                    ? "bg-[#E7F1F2] border-[#2F8E86] text-[#25776F] font-bold ring-1 ring-[#2F8E86]"
-                                    : "bg-[#F7F8F8] border-[#E5EAEB] text-[#64748B] hover:border-[#D9E2E3]"
+                                    ? "bg-fp-primary-soft border-fp-primary text-fp-primary-dark font-bold ring-1 ring-fp-primary"
+                                    : "bg-fp-background border-fp-border-light text-fp-text-secondary hover:border-fp-border"
                                 }`}
                               >
-                                <div className="text-xs font-bold text-[#111827]">{tier}</div>
-                                <div className="text-xs text-[#2F8E86] mt-1 font-semibold">
+                                <div className="text-xs font-bold text-fp-text-primary">{tier}</div>
+                                <div className="text-xs text-fp-primary mt-1 font-semibold">
                                   {tier === "Starter"
                                     ? "₹999/mo"
                                     : tier === "Professional"
@@ -1789,7 +1789,7 @@ export default function ClientsManagementPage() {
 
                       {/* Module checkboxes (writes tenant_modules). */}
                       <div>
-                        <label className="block text-xs font-semibold text-[#111827] uppercase tracking-wider mb-2">
+                        <label className="block text-xs font-semibold text-fp-text-primary uppercase tracking-wider mb-2">
                           Enabled Modules
                         </label>
                         <div className="grid grid-cols-2 gap-2">
@@ -1805,8 +1805,8 @@ export default function ClientsManagementPage() {
                                 key={mod.code}
                                 className={`p-2 rounded-lg border flex items-center justify-between cursor-pointer text-xs ${
                                   isChecked
-                                    ? "bg-[#E7F1F2]/60 border-[#D9E2E3] text-[#25776F] font-semibold"
-                                    : "bg-[#F7F8F8] border-[#E5EAEB] text-[#64748B]"
+                                    ? "bg-fp-primary-soft/60 border-fp-border text-fp-primary-dark font-semibold"
+                                    : "bg-fp-background border-fp-border-light text-fp-text-secondary"
                                 }`}
                               >
                                 <span>{mod.name}</span>
@@ -1822,7 +1822,7 @@ export default function ClientsManagementPage() {
                                       enabledModuleCodes: Array.from(next),
                                     });
                                   }}
-                                  className="w-4 h-4 accent-[#2F8E86] rounded cursor-pointer"
+                                  className="w-4 h-4 accent-fp-primary rounded cursor-pointer"
                                 />
                               </label>
                             );
@@ -1831,7 +1831,7 @@ export default function ClientsManagementPage() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#111827] uppercase tracking-wider mb-2">
+                        <label className="block text-xs font-semibold text-fp-text-primary uppercase tracking-wider mb-2">
                           Subscribed Reports Pack
                         </label>
                         <div className="space-y-2">
@@ -1850,8 +1850,8 @@ export default function ClientsManagementPage() {
                                 key={rep.key}
                                 className={`p-2.5 rounded-lg border flex items-center justify-between cursor-pointer text-xs ${
                                   isChecked
-                                    ? "bg-[#E7F1F2]/60 border-[#D9E2E3] text-[#25776F] font-semibold"
-                                    : "bg-[#F7F8F8] border-[#E5EAEB] text-[#64748B]"
+                                    ? "bg-fp-primary-soft/60 border-fp-border text-fp-primary-dark font-semibold"
+                                    : "bg-fp-background border-fp-border-light text-fp-text-secondary"
                                 }`}
                               >
                                 <span>{rep.label}</span>
@@ -1872,7 +1872,7 @@ export default function ClientsManagementPage() {
                                       enabledReportKeys: Array.from(current),
                                     });
                                   }}
-                                  className="w-4 h-4 accent-[#2F8E86] rounded cursor-pointer"
+                                  className="w-4 h-4 accent-fp-primary rounded cursor-pointer"
                                 />
                               </label>
                             );
@@ -1884,14 +1884,14 @@ export default function ClientsManagementPage() {
                 </div>
 
                 {/* Wizard Footer */}
-                <div className="p-4 border-t border-[#E5EAEB] flex items-center justify-between bg-[#F7F8F8]">
+                <div className="p-4 border-t border-fp-border-light flex items-center justify-between bg-fp-background">
                   {onboardStep > 1 ? (
                     <button
                       type="button"
                       onClick={() =>
                         setOnboardStep((prev) => (prev - 1) as 1 | 2 | 3)
                       }
-                      className="px-4 py-2 bg-white hover:bg-[#E7F1F2] text-[#64748B] text-xs font-bold rounded-xl border border-[#D9E2E3] transition-colors cursor-pointer"
+                      className="px-4 py-2 bg-fp-surface hover:bg-fp-primary-soft text-fp-text-secondary text-xs font-bold rounded-xl border border-fp-border transition-colors cursor-pointer"
                     >
                       ← Back
                     </button>
@@ -1903,7 +1903,7 @@ export default function ClientsManagementPage() {
                     <button
                       type="button"
                       onClick={handleNextStep}
-                      className="px-5 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-bold rounded-xl shadow-xs transition-all cursor-pointer"
+                      className="px-5 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-bold rounded-xl shadow-xs transition-all cursor-pointer"
                     >
                       Next Step →
                     </button>
@@ -1911,7 +1911,7 @@ export default function ClientsManagementPage() {
                     <button
                       type="submit"
                       disabled={submittingOnboard}
-                      className="px-6 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-bold rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+                      className="px-6 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-bold rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer"
                     >
                       {submittingOnboard ? "Saving..." : "Save"}
                     </button>
@@ -1925,15 +1925,15 @@ export default function ClientsManagementPage() {
         {/* Manage Users / Set Admin Modal */}
         {usersClient && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col">
-              <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5EAEB] dark:border-slate-800">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-fp-border-light dark:border-slate-800">
                 <div>
-                  <h3 className="text-base font-bold text-[#111827] dark:text-white">Users — {usersClient.name}</h3>
-                  <p className="text-xs text-[#64748B] dark:text-slate-400">Assign or repair this organization's administrator.</p>
+                  <h3 className="text-base font-bold text-fp-text-primary dark:text-white">Users — {usersClient.name}</h3>
+                  <p className="text-xs text-fp-text-secondary dark:text-slate-400">Assign or repair this organization's administrator.</p>
                 </div>
                 <button
                   onClick={() => setUsersClient(null)}
-                  className="p-1.5 rounded-lg hover:bg-[#F7F8F8] dark:hover:bg-slate-800 text-[#64748B] cursor-pointer"
+                  className="p-1.5 rounded-lg hover:bg-fp-background dark:hover:bg-slate-800 text-fp-text-secondary cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1941,34 +1941,34 @@ export default function ClientsManagementPage() {
 
               <div className="p-6 overflow-y-auto">
                 {loadingUsers ? (
-                  <div className="text-center text-sm text-[#64748B] py-8">Loading users…</div>
+                  <div className="text-center text-sm text-fp-text-secondary py-8">Loading users…</div>
                 ) : tenantUsers.length === 0 ? (
-                  <div className="text-center text-sm text-[#64748B] py-8">No users found for this organization.</div>
+                  <div className="text-center text-sm text-fp-text-secondary py-8">No users found for this organization.</div>
                 ) : (
                   <div className="space-y-2">
                     {!tenantUsers.some((u) => u.isAdmin) && (
-                      <div className="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-semibold">
+                      <div className="mb-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 text-amber-700 text-xs font-semibold">
                         This organization has no administrator. Promote a user below so they can manage it.
                       </div>
                     )}
                     {tenantUsers.map((u) => (
                       <div
                         key={u.id}
-                        className="flex items-center justify-between p-3 rounded-xl border border-[#E5EAEB] dark:border-slate-800 bg-white dark:bg-slate-900"
+                        className="flex items-center justify-between p-3 rounded-xl border border-fp-border-light dark:border-slate-800 bg-white dark:bg-slate-900"
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold text-[#111827] dark:text-white truncate">{u.fullName || u.username}</span>
+                            <span className="text-sm font-bold text-fp-text-primary dark:text-white truncate">{u.fullName || u.username}</span>
                             {u.isAdmin ? (
-                              <span className="px-2 py-0.5 bg-[#E8F6F4] text-[#2F9E8F] border border-[#C2E9E3] text-[10px] font-bold rounded-md">Admin</span>
+                              <span className="px-2 py-0.5 bg-fp-primary-soft text-fp-success border border-fp-primary-border text-[10px] font-bold rounded-md">Admin</span>
                             ) : (
-                              <span className="px-2 py-0.5 bg-[#F7F8F8] text-[#64748B] border border-[#E5EAEB] text-[10px] font-bold rounded-md">Standard User</span>
+                              <span className="px-2 py-0.5 bg-fp-background text-fp-text-secondary border border-fp-border-light text-[10px] font-bold rounded-md">Standard User</span>
                             )}
                             {!u.isActive && (
-                              <span className="px-2 py-0.5 bg-red-50 text-[#D95C5C] border border-red-200 text-[10px] font-bold rounded-md">Inactive</span>
+                              <span className="px-2 py-0.5 bg-red-50 dark:bg-red-950/30 text-fp-error border border-red-200 dark:border-red-800/40 text-[10px] font-bold rounded-md">Inactive</span>
                             )}
                           </div>
-                          <div className="text-[11px] text-[#64748B] dark:text-slate-400 truncate">
+                          <div className="text-[11px] text-fp-text-secondary dark:text-slate-400 truncate">
                             @{u.username}{u.mobile ? ` · ${u.mobile}` : ""}{u.email ? ` · ${u.email}` : ""}
                           </div>
                         </div>
@@ -1977,8 +1977,8 @@ export default function ClientsManagementPage() {
                           onClick={() => handleSetUserRole(u.id, !u.isAdmin)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer disabled:opacity-50 ${
                             u.isAdmin
-                              ? "bg-white hover:bg-red-50 text-[#D95C5C] border border-[#F8B4B4]"
-                              : "bg-[#2F8E86] hover:bg-[#25776F] text-white"
+                              ? "bg-fp-surface hover:bg-red-50 dark:bg-red-950/30 text-fp-error border border-red-200 dark:border-red-800/40"
+                              : "bg-fp-primary hover:bg-fp-primary-dark text-white"
                           }`}
                         >
                           {updatingUserId === u.id ? "Saving…" : u.isAdmin ? "Demote to User" : "Make Admin"}

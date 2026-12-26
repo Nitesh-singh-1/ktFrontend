@@ -157,17 +157,17 @@ export default function FleetMasterPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header Banner */}
-      <div className="bg-white rounded-xl p-6 border border-[#E5EAEB] shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-fp-surface rounded-xl p-6 border border-fp-border-light shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-xl font-bold text-[#111827] tracking-tight">
+            <h1 className="text-xl font-bold text-fp-text-primary tracking-tight">
               Fleet
             </h1>
-            <span className="text-xs font-bold px-2.5 py-0.5 bg-[#E7F1F2] text-[#25776F] border border-[#D9E2E3] rounded-full">
+            <span className="text-xs font-bold px-2.5 py-0.5 bg-fp-primary-soft text-fp-primary-dark border border-fp-border rounded-full">
               Directory
             </span>
           </div>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-fp-text-secondary mt-1">
             Stations, drivers and vehicles.
           </p>
         </div>
@@ -179,7 +179,7 @@ export default function FleetMasterPage() {
                 setEditingLocation(null);
                 setLocationModalOpen(true);
               }}
-              className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Station</span>
@@ -192,7 +192,7 @@ export default function FleetMasterPage() {
                 setEditingDriver(null);
                 setDriverModalOpen(true);
               }}
-              className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Driver</span>
@@ -205,7 +205,7 @@ export default function FleetMasterPage() {
                 setEditingVehicle(null);
                 setVehicleModalOpen(true);
               }}
-              className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-2 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Vehicle</span>
@@ -221,17 +221,17 @@ export default function FleetMasterPage() {
           onClick={() => setActiveTab("locations")}
           className={`p-4 rounded-xl border transition cursor-pointer shadow-2xs ${
             activeTab === "locations"
-              ? "bg-[#E7F1F2] border-[#2F8E86] ring-1 ring-[#2F8E86]/30"
-              : "bg-white border-[#E5EAEB] hover:bg-[#F7F8F8]"
+              ? "bg-fp-primary-soft border-fp-primary ring-1 ring-fp-primary/30"
+              : "bg-fp-surface border-fp-border-light hover:bg-fp-background"
           }`}
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-[#64748B]">Stations &amp; Hubs</p>
-              <p className="text-2xl font-black text-[#111827] mt-1">{locations.length}</p>
+              <p className="text-xs font-semibold text-fp-text-secondary">Stations &amp; Hubs</p>
+              <p className="text-2xl font-black text-fp-text-primary mt-1">{locations.length}</p>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-white text-[#2F8E86] border border-[#D9E2E3] flex items-center justify-center font-bold text-lg">
-              <MapPin className="w-5 h-5 text-[#2F8E86]" />
+            <div className="w-10 h-10 rounded-xl bg-fp-surface text-fp-primary border border-fp-border flex items-center justify-center font-bold text-lg">
+              <MapPin className="w-5 h-5 text-fp-primary" />
             </div>
           </div>
         </div>
@@ -241,17 +241,17 @@ export default function FleetMasterPage() {
           onClick={() => setActiveTab("drivers")}
           className={`p-4 rounded-xl border transition cursor-pointer shadow-2xs ${
             activeTab === "drivers"
-              ? "bg-[#E7F1F2] border-[#2F8E86] ring-1 ring-[#2F8E86]/30"
-              : "bg-white border-[#E5EAEB] hover:bg-[#F7F8F8]"
+              ? "bg-fp-primary-soft border-fp-primary ring-1 ring-fp-primary/30"
+              : "bg-fp-surface border-fp-border-light hover:bg-fp-background"
           }`}
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-[#64748B]">Drivers</p>
-              <p className="text-2xl font-black text-[#111827] mt-1">{drivers.length}</p>
+              <p className="text-xs font-semibold text-fp-text-secondary">Drivers</p>
+              <p className="text-2xl font-black text-fp-text-primary mt-1">{drivers.length}</p>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-white text-[#2F8E86] border border-[#D9E2E3] flex items-center justify-center font-bold text-lg">
-              <User className="w-5 h-5 text-[#2F8E86]" />
+            <div className="w-10 h-10 rounded-xl bg-fp-surface text-fp-primary border border-fp-border flex items-center justify-center font-bold text-lg">
+              <User className="w-5 h-5 text-fp-primary" />
             </div>
           </div>
         </div>
@@ -261,24 +261,24 @@ export default function FleetMasterPage() {
           onClick={() => setActiveTab("vehicles")}
           className={`p-4 rounded-xl border transition cursor-pointer shadow-2xs ${
             activeTab === "vehicles"
-              ? "bg-[#E7F1F2] border-[#2F8E86] ring-1 ring-[#2F8E86]/30"
-              : "bg-white border-[#E5EAEB] hover:bg-[#F7F8F8]"
+              ? "bg-fp-primary-soft border-fp-primary ring-1 ring-fp-primary/30"
+              : "bg-fp-surface border-fp-border-light hover:bg-fp-background"
           }`}
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-[#64748B]">Vehicles</p>
-              <p className="text-2xl font-black text-[#111827] mt-1">{vehicles.length}</p>
+              <p className="text-xs font-semibold text-fp-text-secondary">Vehicles</p>
+              <p className="text-2xl font-black text-fp-text-primary mt-1">{vehicles.length}</p>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-white text-[#2F8E86] border border-[#D9E2E3] flex items-center justify-center font-bold text-lg">
-              <Truck className="w-5 h-5 text-[#2F8E86]" />
+            <div className="w-10 h-10 rounded-xl bg-fp-surface text-fp-primary border border-fp-border flex items-center justify-center font-bold text-lg">
+              <Truck className="w-5 h-5 text-fp-primary" />
             </div>
           </div>
         </div>
       </div>
 
       {/* Tab Selector & Search Toolbar */}
-      <div className="bg-white rounded-xl border border-[#E5EAEB] p-4 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-fp-surface rounded-xl border border-fp-border-light p-4 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Navigation Tabs (Ordered: Station/Hub -> Driver -> Vehicle) */}
         <div className="flex items-center gap-1.5 w-full md:w-auto overflow-x-auto scrollbar-thin -mx-1 px-1">
           {[
@@ -297,8 +297,8 @@ export default function FleetMasterPage() {
                 }}
                 className={`px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
                   isSelected
-                    ? "bg-[#2F8E86] text-white shadow-xs"
-                    : "bg-white text-[#64748B] hover:bg-[#E7F1F2] border border-[#E5EAEB]"
+                    ? "bg-fp-primary text-white shadow-xs"
+                    : "bg-fp-surface text-fp-text-secondary hover:bg-fp-primary-soft border border-fp-border-light"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -306,8 +306,8 @@ export default function FleetMasterPage() {
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded-full ${
                     isSelected
-                      ? "bg-[#25776F] text-white"
-                      : "bg-[#F7F8F8] text-[#64748B]"
+                      ? "bg-fp-primary-dark text-white"
+                      : "bg-fp-background text-fp-text-secondary"
                   }`}
                 >
                   {tab.count}
@@ -324,26 +324,26 @@ export default function FleetMasterPage() {
             placeholder={`Search ${activeTab === 'locations' ? 'stations' : activeTab}...`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 bg-white border border-[#D9E2E3] rounded-lg text-xs font-medium text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86]"
+            className="w-full pl-9 pr-3 py-2 bg-fp-surface border border-fp-border rounded-lg text-xs font-medium text-fp-text-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary"
           />
-          <Search className="w-4 h-4 text-[#94A3B8] absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-fp-text-muted absolute left-3 top-2.5" />
         </div>
       </div>
 
       {/* Error Alert */}
       {error && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-[#D95C5C] text-xs font-semibold flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-[#D95C5C] shrink-0" />
+        <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 rounded-xl text-fp-error text-xs font-semibold flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-fp-error shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Master Data Tables */}
-      <div className="bg-white rounded-xl border border-[#E5EAEB] shadow-2xs overflow-hidden">
+      <div className="bg-fp-surface rounded-xl border border-fp-border-light shadow-2xs overflow-hidden">
         {loading ? (
           <div className="p-16 text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#2F8E86] mx-auto mb-3" />
-            <p className="text-xs text-[#64748B] font-medium">Loading station and fleet records...</p>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-fp-primary mx-auto mb-3" />
+            <p className="text-xs text-fp-text-secondary font-medium">Loading station and fleet records...</p>
           </div>
         ) : (
           <>
@@ -352,11 +352,11 @@ export default function FleetMasterPage() {
               <div>
                 {filteredLocations.length === 0 ? (
                   <div className="p-16 text-center space-y-3">
-                    <div className="w-12 h-12 mx-auto rounded-2xl bg-[#E7F1F2] flex items-center justify-center">
-                      <MapPin className="w-6 h-6 text-[#2F8E86]" />
+                    <div className="w-12 h-12 mx-auto rounded-2xl bg-fp-primary-soft flex items-center justify-center">
+                      <MapPin className="w-6 h-6 text-fp-primary" />
                     </div>
-                    <p className="text-sm font-bold text-[#111827]">No Stations / Hubs Found</p>
-                    <p className="text-xs text-[#64748B] max-w-sm mx-auto">
+                    <p className="text-sm font-bold text-fp-text-primary">No Stations / Hubs Found</p>
+                    <p className="text-xs text-fp-text-secondary max-w-sm mx-auto">
                       Add operational booking hubs and destination stations to enable route selection.
                     </p>
                     <button
@@ -364,7 +364,7 @@ export default function FleetMasterPage() {
                         setEditingLocation(null);
                         setLocationModalOpen(true);
                       }}
-                      className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-lg text-xs shadow-xs transition cursor-pointer"
+                      className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-lg text-xs shadow-xs transition cursor-pointer"
                     >
                       + Add Station
                     </button>
@@ -373,7 +373,7 @@ export default function FleetMasterPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="bg-[#F7F8F8] border-b border-[#E5EAEB] text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
+                        <tr className="bg-fp-background border-b border-fp-border-light text-[11px] font-bold text-fp-text-secondary uppercase tracking-wider">
                           <th className="py-3 px-4">Station / Hub Name</th>
                           <th className="py-3 px-4">Station Code</th>
                           <th className="py-3 px-4">City</th>
@@ -382,22 +382,22 @@ export default function FleetMasterPage() {
                           <th className="py-3 px-4 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E5EAEB] text-[#111827]">
+                      <tbody className="divide-y divide-fp-border-light text-fp-text-primary">
                         {paginatedLocations.map((l) => (
-                          <tr key={l.id} className="hover:bg-[#F5FAFA] transition">
-                            <td className="py-3.5 px-4 font-bold text-[#111827]">
+                          <tr key={l.id} className="hover:bg-fp-primary-wash transition">
+                            <td className="py-3.5 px-4 font-bold text-fp-text-primary">
                               {l.name}
                             </td>
-                            <td className="py-3.5 px-4 font-mono font-bold text-[#2F8E86]">
+                            <td className="py-3.5 px-4 font-mono font-bold text-fp-primary">
                               {l.code || "—"}
                             </td>
                             <td className="py-3.5 px-4 font-semibold">
                               {l.city || "—"}
                             </td>
-                            <td className="py-3.5 px-4 text-[#64748B]">
+                            <td className="py-3.5 px-4 text-fp-text-secondary">
                               {l.state || "—"}
                             </td>
-                            <td className="py-3.5 px-4 font-mono text-xs font-semibold text-[#111827]">
+                            <td className="py-3.5 px-4 font-mono text-xs font-semibold text-fp-text-primary">
                               {l.contactNumber || "—"}
                             </td>
                             <td className="py-3.5 px-4 text-right">
@@ -407,13 +407,13 @@ export default function FleetMasterPage() {
                                     setEditingLocation(l);
                                     setLocationModalOpen(true);
                                   }}
-                                  className="px-2.5 py-1 bg-white border border-[#D9E2E3] hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-lg text-xs transition cursor-pointer"
+                                  className="px-2.5 py-1 bg-fp-surface border border-fp-border hover:bg-fp-primary-soft text-fp-primary-dark font-bold rounded-lg text-xs transition cursor-pointer"
                                 >
                                   Edit
                                 </button>
                                 <button
                                   onClick={() => handleDeleteLocation(l)}
-                                  className="p-1 text-[#94A3B8] hover:text-[#D95C5C] rounded-lg transition cursor-pointer"
+                                  className="p-1 text-fp-text-muted hover:text-fp-error rounded-lg transition cursor-pointer"
                                   title="Delete Station"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -434,11 +434,11 @@ export default function FleetMasterPage() {
               <div>
                 {filteredDrivers.length === 0 ? (
                   <div className="p-16 text-center space-y-3">
-                    <div className="w-12 h-12 mx-auto rounded-2xl bg-[#E7F1F2] flex items-center justify-center">
-                      <User className="w-6 h-6 text-[#2F8E86]" />
+                    <div className="w-12 h-12 mx-auto rounded-2xl bg-fp-primary-soft flex items-center justify-center">
+                      <User className="w-6 h-6 text-fp-primary" />
                     </div>
-                    <p className="text-sm font-bold text-[#111827]">No Drivers Registered</p>
-                    <p className="text-xs text-[#64748B] max-w-sm mx-auto">
+                    <p className="text-sm font-bold text-fp-text-primary">No Drivers Registered</p>
+                    <p className="text-xs text-fp-text-secondary max-w-sm mx-auto">
                       Add commercial drivers with license details and verified mobile numbers.
                     </p>
                     <button
@@ -446,7 +446,7 @@ export default function FleetMasterPage() {
                         setEditingDriver(null);
                         setDriverModalOpen(true);
                       }}
-                      className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-lg text-xs shadow-xs transition cursor-pointer"
+                      className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-lg text-xs shadow-xs transition cursor-pointer"
                     >
                       + Add Driver
                     </button>
@@ -455,7 +455,7 @@ export default function FleetMasterPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="bg-[#F7F8F8] border-b border-[#E5EAEB] text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
+                        <tr className="bg-fp-background border-b border-fp-border-light text-[11px] font-bold text-fp-text-secondary uppercase tracking-wider">
                           <th className="py-3 px-4">Driver Name</th>
                           <th className="py-3 px-4">License Number (DL)</th>
                           <th className="py-3 px-4">Mobile Number</th>
@@ -463,19 +463,19 @@ export default function FleetMasterPage() {
                           <th className="py-3 px-4 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E5EAEB] text-[#111827]">
+                      <tbody className="divide-y divide-fp-border-light text-fp-text-primary">
                         {paginatedDrivers.map((d) => (
-                          <tr key={d.id} className="hover:bg-[#F5FAFA] transition">
-                            <td className="py-3.5 px-4 font-bold text-[#111827]">
+                          <tr key={d.id} className="hover:bg-fp-primary-wash transition">
+                            <td className="py-3.5 px-4 font-bold text-fp-text-primary">
                               {d.name}
                             </td>
-                            <td className="py-3.5 px-4 font-mono font-bold text-[#111827]">
+                            <td className="py-3.5 px-4 font-mono font-bold text-fp-text-primary">
                               {d.licenseNo || "—"}
                             </td>
-                            <td className="py-3.5 px-4 font-mono text-[#64748B] font-semibold">
+                            <td className="py-3.5 px-4 font-mono text-fp-text-secondary font-semibold">
                               {d.mobile || "—"}
                             </td>
-                            <td className="py-3.5 px-4 text-[#64748B] max-w-xs truncate">
+                            <td className="py-3.5 px-4 text-fp-text-secondary max-w-xs truncate">
                               {d.address || "—"}
                             </td>
                             <td className="py-3.5 px-4 text-right">
@@ -485,13 +485,13 @@ export default function FleetMasterPage() {
                                     setEditingDriver(d);
                                     setDriverModalOpen(true);
                                   }}
-                                  className="px-2.5 py-1 bg-white border border-[#D9E2E3] hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-lg text-xs transition cursor-pointer"
+                                  className="px-2.5 py-1 bg-fp-surface border border-fp-border hover:bg-fp-primary-soft text-fp-primary-dark font-bold rounded-lg text-xs transition cursor-pointer"
                                 >
                                   Edit
                                 </button>
                                 <button
                                   onClick={() => handleDeleteDriver(d)}
-                                  className="p-1 text-[#94A3B8] hover:text-[#D95C5C] rounded-lg transition cursor-pointer"
+                                  className="p-1 text-fp-text-muted hover:text-fp-error rounded-lg transition cursor-pointer"
                                   title="Delete Driver"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -512,11 +512,11 @@ export default function FleetMasterPage() {
               <div>
                 {filteredVehicles.length === 0 ? (
                   <div className="p-16 text-center space-y-3">
-                    <div className="w-12 h-12 mx-auto rounded-2xl bg-[#E7F1F2] flex items-center justify-center">
-                      <Truck className="w-6 h-6 text-[#2F8E86]" />
+                    <div className="w-12 h-12 mx-auto rounded-2xl bg-fp-primary-soft flex items-center justify-center">
+                      <Truck className="w-6 h-6 text-fp-primary" />
                     </div>
-                    <p className="text-sm font-bold text-[#111827]">No Vehicles Found</p>
-                    <p className="text-xs text-[#64748B] max-w-sm mx-auto">
+                    <p className="text-sm font-bold text-fp-text-primary">No Vehicles Found</p>
+                    <p className="text-xs text-fp-text-secondary max-w-sm mx-auto">
                       Register trucks and lorries to enable dispatch assignment in Challans.
                     </p>
                     <button
@@ -524,7 +524,7 @@ export default function FleetMasterPage() {
                         setEditingVehicle(null);
                         setVehicleModalOpen(true);
                       }}
-                      className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-lg text-xs shadow-xs transition cursor-pointer"
+                      className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-lg text-xs shadow-xs transition cursor-pointer"
                     >
                       + Add Vehicle
                     </button>
@@ -533,7 +533,7 @@ export default function FleetMasterPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="bg-[#F7F8F8] border-b border-[#E5EAEB] text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
+                        <tr className="bg-fp-background border-b border-fp-border-light text-[11px] font-bold text-fp-text-secondary uppercase tracking-wider">
                           <th className="py-3 px-4">Vehicle / Lorry No</th>
                           <th className="py-3 px-4">Body Type</th>
                           <th className="py-3 px-4">Carrying Capacity</th>
@@ -542,10 +542,10 @@ export default function FleetMasterPage() {
                           <th className="py-3 px-4 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E5EAEB] text-[#111827]">
+                      <tbody className="divide-y divide-fp-border-light text-fp-text-primary">
                         {paginatedVehicles.map((v) => (
-                          <tr key={v.id} className="hover:bg-[#F5FAFA] transition">
-                            <td className="py-3.5 px-4 font-mono font-bold text-[#111827]">
+                          <tr key={v.id} className="hover:bg-fp-primary-wash transition">
+                            <td className="py-3.5 px-4 font-mono font-bold text-fp-text-primary">
                               {v.vehicleNo}
                             </td>
                             <td className="py-3.5 px-4 font-medium">
@@ -555,15 +555,15 @@ export default function FleetMasterPage() {
                               {v.capacity || "—"}
                             </td>
                             <td className="py-3.5 px-4">
-                              <div className="font-semibold text-[#111827]">{v.driverName || "—"}</div>
+                              <div className="font-semibold text-fp-text-primary">{v.driverName || "—"}</div>
                               {v.driverMobile && (
-                                <div className="text-[10px] text-[#94A3B8] font-mono">{v.driverMobile}</div>
+                                <div className="text-[10px] text-fp-text-muted font-mono">{v.driverMobile}</div>
                               )}
                             </td>
                             <td className="py-3.5 px-4">
-                              <div className="font-medium text-[#111827]">{v.ownerName || "Self Owned"}</div>
+                              <div className="font-medium text-fp-text-primary">{v.ownerName || "Self Owned"}</div>
                               {v.ownerMobile && (
-                                <div className="text-[10px] text-[#94A3B8] font-mono">{v.ownerMobile}</div>
+                                <div className="text-[10px] text-fp-text-muted font-mono">{v.ownerMobile}</div>
                               )}
                             </td>
                             <td className="py-3.5 px-4 text-right">
@@ -573,13 +573,13 @@ export default function FleetMasterPage() {
                                     setEditingVehicle(v);
                                     setVehicleModalOpen(true);
                                   }}
-                                  className="px-2.5 py-1 bg-white border border-[#D9E2E3] hover:bg-[#E7F1F2] text-[#25776F] font-bold rounded-lg text-xs transition cursor-pointer"
+                                  className="px-2.5 py-1 bg-fp-surface border border-fp-border hover:bg-fp-primary-soft text-fp-primary-dark font-bold rounded-lg text-xs transition cursor-pointer"
                                 >
                                   Edit
                                 </button>
                                 <button
                                   onClick={() => handleDeleteVehicle(v)}
-                                  className="p-1 text-[#94A3B8] hover:text-[#D95C5C] rounded-lg transition cursor-pointer"
+                                  className="p-1 text-fp-text-muted hover:text-fp-error rounded-lg transition cursor-pointer"
                                   title="Delete Vehicle"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />

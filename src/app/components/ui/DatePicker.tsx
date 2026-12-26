@@ -299,7 +299,7 @@ export function DatePicker({
       ref={containerRef}
     >
       {label && (
-        <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+        <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
           {label}
         </label>
       )}
@@ -311,15 +311,15 @@ export function DatePicker({
         onClick={handleToggleOpen}
         className={`w-full ${size === "sm" ? "h-9 px-2.5 py-1" : "h-10 px-3 py-2"} rounded-lg border flex items-center justify-between gap-2 text-xs font-semibold transition cursor-pointer select-none bg-white dark:bg-slate-800 shadow-2xs ${
           isOpen
-            ? "border-[#2F8E86] ring-1 ring-[#2F8E86]/30"
-            : "border-[#D9E2E3] dark:border-slate-700 hover:border-[#2F8E86]/60"
+            ? "border-fp-primary ring-1 ring-fp-primary/30"
+            : "border-fp-border dark:border-slate-700 hover:border-fp-primary/60"
         } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
       >
         <div className="flex items-center gap-2 overflow-hidden text-left">
-          <CalendarIcon className="w-3.5 h-3.5 text-[#2F8E86] shrink-0" />
+          <CalendarIcon className="w-3.5 h-3.5 text-fp-primary shrink-0" />
           <span
             className={`truncate ${
-              value ? "text-[#111827] dark:text-white font-semibold" : "text-[#94A3B8] font-normal"
+              value ? "text-fp-text-primary dark:text-white font-semibold" : "text-fp-text-muted font-normal"
             }`}
           >
             {value ? formatDisplayDate(value) : placeholder}
@@ -329,7 +329,7 @@ export function DatePicker({
         {value && !disabled && (
           <div
             onClick={handleClear}
-            className="p-0.5 rounded-md text-[#94A3B8] hover:text-[#64748B] dark:hover:text-slate-200 transition ml-1"
+            className="p-0.5 rounded-md text-fp-text-muted hover:text-fp-text-secondary dark:hover:text-slate-200 transition ml-1"
             title="Clear date"
           >
             <X className="w-3.5 h-3.5" />
@@ -348,7 +348,7 @@ export function DatePicker({
             left: `${coords.left}px`,
             zIndex: 99999,
           }}
-          className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-[#D9E2E3] dark:border-slate-800 p-3.5 w-[280px] animate-in fade-in zoom-in-95 duration-150"
+          className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-fp-border dark:border-slate-800 p-3.5 w-[280px] animate-in fade-in zoom-in-95 duration-150"
         >
           {/* Header Navigation */}
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
@@ -378,7 +378,7 @@ export function DatePicker({
                   ? "Select Year"
                   : `${MONTH_NAMES[viewMonth]} ${viewYear}`}
               </span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#2F8E86]" />
+              <ChevronDown className="w-3.5 h-3.5 text-fp-primary" />
             </button>
 
             {viewMode === "days" && (
@@ -436,9 +436,9 @@ export function DatePicker({
                       onClick={() => handleDayClick(dayStr)}
                       className={`h-7 w-full rounded-lg text-xs font-semibold flex items-center justify-center transition cursor-pointer ${
                         isSelected
-                          ? "bg-[#2F8E86] text-white font-bold shadow-xs"
+                          ? "bg-fp-primary text-white font-bold shadow-xs"
                           : isCurrentDay
-                          ? "border border-[#2F8E86] text-[#2F8E86] font-bold hover:bg-teal-50 dark:hover:bg-teal-950/40"
+                          ? "border border-fp-primary text-fp-primary font-bold hover:bg-teal-50 dark:bg-teal-950/30 dark:hover:bg-teal-950/40"
                           : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                       }`}
                     >
@@ -480,8 +480,8 @@ export function DatePicker({
                     onClick={() => handleSelectMonth(idx)}
                     className={`py-2.5 rounded-xl text-center text-xs font-bold transition cursor-pointer ${
                       isSelected
-                        ? "bg-[#2F8E86] text-white shadow-xs"
-                        : "text-slate-700 dark:text-slate-200 hover:bg-[#E7F1F2] dark:hover:bg-slate-800 hover:text-[#25776F]"
+                        ? "bg-fp-primary text-white shadow-xs"
+                        : "text-slate-700 dark:text-slate-200 hover:bg-fp-primary-soft dark:hover:bg-slate-800 hover:text-fp-primary-dark"
                     }`}
                   >
                     {m}
@@ -503,8 +503,8 @@ export function DatePicker({
                     onClick={() => handleSelectYear(y)}
                     className={`py-2.5 rounded-xl text-center text-xs font-bold transition cursor-pointer ${
                       isSelected
-                        ? "bg-[#2F8E86] text-white shadow-xs"
-                        : "text-slate-700 dark:text-slate-200 hover:bg-[#E7F1F2] dark:hover:bg-slate-800 hover:text-[#25776F]"
+                        ? "bg-fp-primary text-white shadow-xs"
+                        : "text-slate-700 dark:text-slate-200 hover:bg-fp-primary-soft dark:hover:bg-slate-800 hover:text-fp-primary-dark"
                     }`}
                   >
                     {y}
@@ -519,7 +519,7 @@ export function DatePicker({
             <button
               type="button"
               onClick={handleSelectToday}
-              className="text-[#2F8E86] font-bold hover:underline cursor-pointer"
+              className="text-fp-primary font-bold hover:underline cursor-pointer"
             >
               Today
             </button>

@@ -37,79 +37,79 @@ export default function OrderSummary({ plan, order, currentExpiry, months }: Pro
   const newExpiry = previewExpiry(currentExpiry, months);
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
-      <div className="px-5 py-3.5 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center gap-2">
-        <ReceiptText className="w-4 h-4 text-[#2F8E86]" />
-        <h2 className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
+    <div className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+      <div className="px-5 py-3.5 border-b border-fp-border-light dark:border-slate-800 flex items-center gap-2">
+        <ReceiptText className="w-4 h-4 text-fp-primary" />
+        <h2 className="text-xs font-bold uppercase tracking-wider text-fp-text-secondary dark:text-slate-400">
           Order summary
         </h2>
       </div>
 
       <div className="px-5 py-4 space-y-4">
         <div>
-          <div className="text-[10px] uppercase font-bold tracking-wider text-[#2F8E86] dark:text-teal-400">
+          <div className="text-[10px] uppercase font-bold tracking-wider text-fp-primary dark:text-teal-400">
             {plan?.tier ?? "Plan"}
           </div>
-          <h3 className="text-base font-bold text-[#111827] dark:text-white mt-0.5">
+          <h3 className="text-base font-bold text-fp-text-primary dark:text-white mt-0.5">
             {plan?.name ?? order?.planName ?? "Subscription"}
           </h3>
-          <p className="text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
+          <p className="text-[11px] text-fp-text-secondary dark:text-slate-400 mt-0.5">
             {cycleLabel(months)} of access · no auto-debit
           </p>
         </div>
 
         <dl className="space-y-2 text-sm">
           <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-[#64748B] dark:text-slate-400">Subscription · {cycleLabel(months)}</dt>
-            <dd className="font-semibold text-[#111827] dark:text-slate-100 tabular-nums">
+            <dt className="text-fp-text-secondary dark:text-slate-400">Subscription · {cycleLabel(months)}</dt>
+            <dd className="font-semibold text-fp-text-primary dark:text-slate-100 tabular-nums">
               {formatCurrency(amount)}
             </dd>
           </div>
           {months > 1 && plan && (
             <div className="flex items-baseline justify-between gap-3">
-              <dt className="text-[#64748B] dark:text-slate-400">
+              <dt className="text-fp-text-secondary dark:text-slate-400">
                 {formatCurrency(plan.monthlyPrice)} × {months} months
               </dt>
-              <dd className="text-[11px] font-medium text-[#94A3B8] dark:text-slate-500 line-through tabular-nums">
+              <dd className="text-[11px] font-medium text-fp-text-muted dark:text-slate-500 line-through tabular-nums">
                 {formatCurrency(plan.monthlyPrice * months)}
               </dd>
             </div>
           )}
           {cycle && cycle.savings > 0 && (
             <div className="flex items-baseline justify-between gap-3">
-              <dt className="font-semibold text-[#25776F] dark:text-teal-300">
+              <dt className="font-semibold text-fp-primary-dark dark:text-teal-300">
                 Prepay discount · {cycle.savingsPercent}%
               </dt>
-              <dd className="font-semibold text-[#25776F] dark:text-teal-300 tabular-nums">
+              <dd className="font-semibold text-fp-primary-dark dark:text-teal-300 tabular-nums">
                 −{formatCurrency(cycle.savings)}
               </dd>
             </div>
           )}
           <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-[#64748B] dark:text-slate-400">Taxes</dt>
-            <dd className="text-[11px] font-medium text-[#64748B] dark:text-slate-400">Included</dd>
+            <dt className="text-fp-text-secondary dark:text-slate-400">Taxes</dt>
+            <dd className="text-[11px] font-medium text-fp-text-secondary dark:text-slate-400">Included</dd>
           </div>
         </dl>
 
-        <div className="pt-3 border-t border-[#E5EAEB] dark:border-slate-800 flex items-baseline justify-between gap-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
+        <div className="pt-3 border-t border-fp-border-light dark:border-slate-800 flex items-baseline justify-between gap-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-fp-text-secondary dark:text-slate-400">
             Total due
           </span>
           <div className="text-right">
-            <div className="text-2xl font-bold text-[#111827] dark:text-white tabular-nums">
+            <div className="text-2xl font-bold text-fp-text-primary dark:text-white tabular-nums">
               {formatCurrency(amount)}
             </div>
             {months > 1 && cycle && (
-              <div className="text-[11px] font-medium text-[#64748B] dark:text-slate-400 tabular-nums">
+              <div className="text-[11px] font-medium text-fp-text-secondary dark:text-slate-400 tabular-nums">
                 {formatCurrency(cycle.pricePerMonth)} / month
               </div>
             )}
           </div>
         </div>
 
-        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-[#E7F1F2]/60 dark:bg-slate-800/60 border border-[#2F8E86]/25 dark:border-teal-900">
-          <CalendarPlus className="w-3.5 h-3.5 text-[#2F8E86] shrink-0 mt-0.5" />
-          <p className="text-[11px] font-semibold text-[#25776F] dark:text-teal-300">
+        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-fp-primary-soft/60 dark:bg-slate-800/60 border border-fp-primary/25 dark:border-teal-900">
+          <CalendarPlus className="w-3.5 h-3.5 text-fp-primary shrink-0 mt-0.5" />
+          <p className="text-[11px] font-semibold text-fp-primary-dark dark:text-teal-300">
             {currentExpiry
               ? `Adds ${cycleLabel(months)} to your current access — valid through ${formatDate(newExpiry.toISOString())}.`
               : `Activates immediately — access through ${formatDate(newExpiry.toISOString())}.`}
@@ -117,23 +117,23 @@ export default function OrderSummary({ plan, order, currentExpiry, months }: Pro
         </div>
 
         {order && (
-          <dl className="rounded-xl bg-[#F7F8F8] dark:bg-slate-800/60 border border-[#E5EAEB] dark:border-slate-700 divide-y divide-[#E5EAEB] dark:divide-slate-700 text-xs">
+          <dl className="rounded-xl bg-fp-background dark:bg-slate-800/60 border border-fp-border-light dark:border-slate-700 divide-y divide-fp-border-light dark:divide-slate-700 text-xs">
             <div className="flex items-center justify-between gap-3 px-3.5 py-2">
-              <dt className="text-[#64748B] dark:text-slate-400 shrink-0">Order</dt>
-              <dd className="font-mono text-[10px] text-[#111827] dark:text-slate-200 truncate">
+              <dt className="text-fp-text-secondary dark:text-slate-400 shrink-0">Order</dt>
+              <dd className="font-mono text-[10px] text-fp-text-primary dark:text-slate-200 truncate">
                 {order.razorpayOrderId}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-3 px-3.5 py-2">
-              <dt className="text-[#64748B] dark:text-slate-400 shrink-0">Receipt</dt>
-              <dd className="font-mono text-[10px] text-[#64748B] dark:text-slate-400 truncate">
+              <dt className="text-fp-text-secondary dark:text-slate-400 shrink-0">Receipt</dt>
+              <dd className="font-mono text-[10px] text-fp-text-secondary dark:text-slate-400 truncate">
                 {order.receipt}
               </dd>
             </div>
           </dl>
         )}
 
-        <p className="flex items-start gap-1.5 text-[10px] text-[#94A3B8] dark:text-slate-500">
+        <p className="flex items-start gap-1.5 text-[10px] text-fp-text-muted dark:text-slate-500">
           <Lock className="w-3 h-3 shrink-0 mt-0.5" />
           <span>
             Entitlement is granted by the gateway&apos;s signed webhook, not by this page — so a

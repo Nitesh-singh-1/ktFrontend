@@ -156,20 +156,20 @@ export default function GstRegistrationModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-[#E5EAEB] dark:border-slate-800 w-full max-w-xl overflow-hidden my-6">
-        <div className="px-6 py-4 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between bg-[#F7F8F8] dark:bg-slate-800/60">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-fp-border-light dark:border-slate-800 w-full max-w-xl overflow-hidden my-6">
+        <div className="px-6 py-4 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between bg-fp-background dark:bg-slate-800/60">
           <div>
-            <h2 className="text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <Receipt className="w-4 h-4 text-[#2F8E86]" />
+            <h2 className="text-base font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <Receipt className="w-4 h-4 text-fp-primary" />
               <span>{mode === "create" ? "New GST Registration" : "Edit GST Registration"}</span>
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-slate-400">
+            <p className="text-xs text-fp-text-secondary dark:text-slate-400">
               Directory-level fields only. GSTIN &amp; tax scheme live on the versioned profile.
             </p>
           </div>
           <button
             onClick={onClose}
-            className="text-[#94A3B8] hover:text-[#111827] dark:hover:text-white p-1.5 rounded-lg transition cursor-pointer"
+            className="text-fp-text-muted hover:text-fp-text-primary dark:hover:text-white p-1.5 rounded-lg transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -184,7 +184,7 @@ export default function GstRegistrationModal({
           )}
 
           <div>
-            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
               Display Name *
             </label>
             <input
@@ -194,20 +194,20 @@ export default function GstRegistrationModal({
               placeholder="e.g. Maharashtra Office"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-semibold text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+              className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-semibold text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
-                State * {mode === "edit" && <span className="text-[10px] text-[#94A3B8]">(locked after creation)</span>}
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
+                State * {mode === "edit" && <span className="text-[10px] text-fp-text-muted">(locked after creation)</span>}
               </label>
               <select
                 value={stateName}
                 disabled={mode === "edit"}
                 onChange={(e) => setStateName(e.target.value)}
-                className="w-full h-10 px-3 py-2 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-[#111827] dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#2F8E86] cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full h-10 px-3 py-2 border border-fp-border dark:border-slate-700 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-fp-text-primary dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-fp-primary cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {INDIAN_STATES.map((s) => (
                   <option key={s.code} value={s.name}>
@@ -217,33 +217,33 @@ export default function GstRegistrationModal({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 State Code
               </label>
               <input
                 type="text"
                 readOnly
                 value={stateCode}
-                className="w-full h-10 px-3 py-2 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-mono font-bold text-[#2F8E86] bg-[#F7F8F8] dark:bg-slate-800 focus:outline-none"
+                className="w-full h-10 px-3 py-2 border border-fp-border dark:border-slate-700 rounded-xl text-xs font-mono font-bold text-fp-primary bg-fp-background dark:bg-slate-800 focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
               Address (Optional)
             </label>
             <textarea
               rows={2}
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="w-full px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+              className="w-full px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-medium text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                 Pincode
               </label>
               <input
@@ -252,52 +252,52 @@ export default function GstRegistrationModal({
                 placeholder="e.g. 400001"
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                className="w-full h-10 px-3.5 py-2 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-[#111827] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+                className="w-full h-10 px-3.5 py-2 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-xl text-xs font-mono font-bold text-fp-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-fp-primary"
               />
             </div>
             {mode === "create" ? (
               <div className="flex items-end">
-                <label className="flex items-center gap-2 p-2.5 rounded-xl border border-[#D9E2E3] dark:border-slate-700 cursor-pointer bg-[#F7F8F8] dark:bg-slate-800/40 w-full">
+                <label className="flex items-center gap-2 p-2.5 rounded-xl border border-fp-border dark:border-slate-700 cursor-pointer bg-fp-background dark:bg-slate-800/40 w-full">
                   <input
                     type="checkbox"
                     checked={isPrincipal}
                     onChange={(e) => setIsPrincipal(e.target.checked)}
-                    className="rounded text-[#2F8E86] focus:ring-[#2F8E86]"
+                    className="rounded text-fp-primary focus:ring-fp-primary"
                   />
-                  <span className="text-xs font-semibold text-[#111827] dark:text-slate-200">
+                  <span className="text-xs font-semibold text-fp-text-primary dark:text-slate-200">
                     Principal (Registered office)
                   </span>
                 </label>
               </div>
             ) : (
               <div className="flex items-end">
-                <label className="flex items-center gap-2 p-2.5 rounded-xl border border-[#D9E2E3] dark:border-slate-700 cursor-pointer bg-[#F7F8F8] dark:bg-slate-800/40 w-full">
+                <label className="flex items-center gap-2 p-2.5 rounded-xl border border-fp-border dark:border-slate-700 cursor-pointer bg-fp-background dark:bg-slate-800/40 w-full">
                   <input
                     type="checkbox"
                     checked={isActive}
                     onChange={(e) => setIsActive(e.target.checked)}
-                    className="rounded text-[#2F8E86] focus:ring-[#2F8E86]"
+                    className="rounded text-fp-primary focus:ring-fp-primary"
                   />
-                  <span className="text-xs font-semibold text-[#111827] dark:text-slate-200">Active</span>
+                  <span className="text-xs font-semibold text-fp-text-primary dark:text-slate-200">Active</span>
                 </label>
               </div>
             )}
           </div>
 
           {mode === "create" && (
-            <div className="pt-2 border-t border-[#E5EAEB] dark:border-slate-800">
+            <div className="pt-2 border-t border-fp-border-light dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setShowStarter((v) => !v)}
-                className="text-xs font-bold text-[#25776F] dark:text-teal-300 flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-fp-primary-dark dark:text-teal-300 flex items-center gap-1 cursor-pointer"
               >
                 {showStarter ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
                 <span>Starter profile (optional)</span>
               </button>
               {showStarter && (
-                <div className="mt-3 p-3 rounded-xl border border-[#D9E2E3] dark:border-slate-700 bg-[#F7F8F8]/50 dark:bg-slate-800/30 space-y-3">
+                <div className="mt-3 p-3 rounded-xl border border-fp-border dark:border-slate-700 bg-fp-background/50 dark:bg-slate-800/30 space-y-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                       GSTIN (optional, 15 chars)
                     </label>
                     <input
@@ -305,40 +305,40 @@ export default function GstRegistrationModal({
                       maxLength={15}
                       value={starterGstin}
                       onChange={(e) => setStarterGstin(e.target.value.toUpperCase())}
-                      className="w-full h-9 px-3 py-1.5 border border-[#D9E2E3] dark:border-slate-700 dark:bg-slate-900 rounded-lg text-xs font-mono font-bold text-[#2F8E86] uppercase focus:outline-none focus:ring-1 focus:ring-[#2F8E86]"
+                      className="w-full h-9 px-3 py-1.5 border border-fp-border dark:border-slate-700 dark:bg-slate-900 rounded-lg text-xs font-mono font-bold text-fp-primary uppercase focus:outline-none focus:ring-1 focus:ring-fp-primary"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <label className="flex items-center gap-2 p-2 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer">
+                    <label className="flex items-center gap-2 p-2 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={starterGstRegistered}
                         onChange={(e) => setStarterGstRegistered(e.target.checked)}
-                        className="rounded text-[#2F8E86] focus:ring-[#2F8E86]"
+                        className="rounded text-fp-primary focus:ring-fp-primary"
                       />
                       <span className="text-[11px] font-semibold">GST Registered</span>
                     </label>
-                    <label className="flex items-center gap-2 p-2 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer">
+                    <label className="flex items-center gap-2 p-2 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={starterIsGta}
                         onChange={(e) => setStarterIsGta(e.target.checked)}
-                        className="rounded text-[#2F8E86] focus:ring-[#2F8E86]"
+                        className="rounded text-fp-primary focus:ring-fp-primary"
                       />
                       <span className="text-[11px] font-semibold">Is GTA</span>
                     </label>
-                    <label className="flex items-center gap-2 p-2 rounded-lg border border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer">
+                    <label className="flex items-center gap-2 p-2 rounded-lg border border-fp-border dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={starterIssuesCn}
                         onChange={(e) => setStarterIssuesCn(e.target.checked)}
-                        className="rounded text-[#2F8E86] focus:ring-[#2F8E86]"
+                        className="rounded text-fp-primary focus:ring-fp-primary"
                       />
                       <span className="text-[11px] font-semibold">Issues CN</span>
                     </label>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#111827] dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-fp-text-primary dark:text-slate-300 mb-1">
                       GTA Tax Scheme
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -351,8 +351,8 @@ export default function GstRegistrationModal({
                             onClick={() => setStarterScheme(opt.value)}
                             className={`p-2 rounded-lg text-left border text-[11px] font-bold uppercase tracking-wide cursor-pointer ${
                               active
-                                ? "border-[#2F8E86] bg-[#E7F1F2] text-[#25776F] dark:bg-slate-800 dark:border-teal-500"
-                                : "border-[#D9E2E3] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#111827] dark:text-slate-300 hover:border-[#2F8E86]"
+                                ? "border-fp-primary bg-fp-primary-soft text-fp-primary-dark dark:bg-slate-800 dark:border-teal-500"
+                                : "border-fp-border dark:border-slate-700 bg-white dark:bg-slate-900 text-fp-text-primary dark:text-slate-300 hover:border-fp-primary"
                             }`}
                           >
                             {opt.label}
@@ -360,7 +360,7 @@ export default function GstRegistrationModal({
                         );
                       })}
                     </div>
-                    <p className="text-[10px] text-[#94A3B8] mt-1">
+                    <p className="text-[10px] text-fp-text-muted mt-1">
                       Rate is derived server-side — never enter a GST rate here.
                     </p>
                   </div>
@@ -369,7 +369,7 @@ export default function GstRegistrationModal({
             </div>
           )}
 
-          <div className="pt-4 border-t border-[#E5EAEB] dark:border-slate-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-fp-border-light dark:border-slate-800 flex items-center justify-end gap-3">
             <button type="button" onClick={onClose} className="btn-secondary">
               Cancel
             </button>

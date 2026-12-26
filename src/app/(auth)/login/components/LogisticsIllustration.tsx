@@ -4,10 +4,10 @@ import React from "react";
 
 export const LogisticsIllustration: React.FC = () => {
   return (
-    <div className="relative w-full h-full flex flex-col justify-between select-none bg-[#3a8890] text-white">
+    <div className="relative w-full h-full flex flex-col justify-between select-none bg-fp-primary text-white">
       {/* Top Status Header */}
       <div className="relative z-10 flex items-center justify-between">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#32777e] border border-white/20 text-xs font-semibold text-white shadow-2xs">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-fp-primary-dark border border-white/20 text-xs font-semibold text-white shadow-2xs">
           <span className="w-1.5 h-1.5 rounded-full bg-white" />
           <span>Fleet & Consignment Network</span>
         </div>

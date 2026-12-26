@@ -211,7 +211,7 @@ export default function CustomSelect({
       ref={containerRef}
     >
       {label && (
-        <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+        <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
           {label}
         </label>
       )}
@@ -225,12 +225,12 @@ export default function CustomSelect({
           size === "sm" ? "h-9 px-2.5 py-1 text-xs" : "h-10 px-3.5 py-2 text-xs"
         } rounded-lg border flex items-center justify-between gap-2 font-semibold transition cursor-pointer select-none bg-white dark:bg-slate-800 shadow-2xs ${
           isOpen
-            ? "border-[#2F8E86] ring-1 ring-[#2F8E86]/30"
-            : "border-[#D9E2E3] dark:border-slate-700 hover:border-[#2F8E86]/60"
+            ? "border-fp-primary ring-1 ring-fp-primary/30"
+            : "border-fp-border dark:border-slate-700 hover:border-fp-primary/60"
         } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
       >
         <div className="flex items-center gap-2 overflow-hidden text-left">
-          {icon && <span className="text-[#2F8E86] shrink-0">{icon}</span>}
+          {icon && <span className="text-fp-primary shrink-0">{icon}</span>}
           {selectedOption?.icon && <span className="shrink-0">{selectedOption.icon}</span>}
           <span
             className={`truncate ${
@@ -242,7 +242,7 @@ export default function CustomSelect({
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           {selectedOption?.badge !== undefined && (
-            <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-teal-50 dark:bg-teal-950/40 text-[#2F8E86] border border-teal-200 dark:border-teal-800">
+            <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-teal-50 dark:bg-teal-950/40 text-fp-primary border border-teal-200 dark:border-teal-800">
               {selectedOption.badge}
             </span>
           )}
@@ -250,7 +250,7 @@ export default function CustomSelect({
 
         <ChevronDown
           className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ml-1 ${
-            isOpen ? "rotate-180 text-[#2F8E86]" : ""
+            isOpen ? "rotate-180 text-fp-primary" : ""
           }`}
         />
       </button>
@@ -268,7 +268,7 @@ export default function CustomSelect({
             maxHeight: `${coords.maxHeight}px`,
             zIndex: 99999,
           }}
-          className={`bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-[#D9E2E3] dark:border-slate-800 py-1.5 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150 ${dropdownClassName}`}
+          className={`bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-fp-border dark:border-slate-800 py-1.5 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150 ${dropdownClassName}`}
         >
           {/* Search Box - ALWAYS shrink-0 so it NEVER gets cut off or compressed */}
           {searchable && (
@@ -281,7 +281,7 @@ export default function CustomSelect({
                   placeholder="Search..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-8 pr-7 py-1.5 bg-[#F7F8F8] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#2F8E86]"
+                  className="w-full pl-8 pr-7 py-1.5 bg-fp-background dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-fp-primary"
                 />
                 {searchTerm && (
                   <button
@@ -308,8 +308,8 @@ export default function CustomSelect({
                     onClick={() => handleSelect(opt.value)}
                     className={`w-full px-3 py-2 text-xs font-semibold text-left transition flex items-center justify-between gap-2 cursor-pointer ${
                       isSelected
-                        ? "bg-teal-50 dark:bg-teal-950/40 text-[#25776F] dark:text-teal-300"
-                        : "text-slate-700 dark:text-slate-200 hover:bg-[#F7F8F8] dark:hover:bg-slate-800"
+                        ? "bg-teal-50 dark:bg-teal-950/40 text-fp-primary-dark dark:text-teal-300"
+                        : "text-slate-700 dark:text-slate-200 hover:bg-fp-background dark:hover:bg-slate-800"
                     }`}
                   >
                     <div className="flex items-center gap-2 truncate">
@@ -321,7 +321,7 @@ export default function CustomSelect({
                         </span>
                       )}
                     </div>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-[#2F8E86] shrink-0" />}
+                    {isSelected && <Check className="w-3.5 h-3.5 text-fp-primary shrink-0" />}
                   </button>
                 );
               })

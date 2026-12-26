@@ -9,7 +9,7 @@ import { useUsernameAvailability } from "@/utils/useUsernameAvailability";
 
 export default function AcceptInvitePage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-[#64748B]"><Loader2 className="w-5 h-5 animate-spin" /></div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-fp-text-secondary"><Loader2 className="w-5 h-5 animate-spin" /></div>}>
       <AcceptInviteInner />
     </Suspense>
   );
@@ -81,51 +81,51 @@ function AcceptInviteInner() {
   };
 
   const inputCls =
-    "w-full px-3.5 py-2.5 bg-white border border-[#D9E2E3] rounded-lg text-sm text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] font-medium";
+    "w-full px-3.5 py-2.5 bg-fp-surface border border-fp-border rounded-lg text-sm text-fp-text-primary placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary font-medium";
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-[#F7F8F8] p-6">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-[#E5EAEB] shadow-sm p-8">
+    <div className="min-h-screen w-full flex items-center justify-center bg-fp-background p-6">
+      <div className="w-full max-w-md bg-fp-surface rounded-2xl border border-fp-border-light shadow-sm p-8">
         {checking ? (
-          <div className="flex items-center justify-center py-12 text-[#64748B]">
+          <div className="flex items-center justify-center py-12 text-fp-text-secondary">
             <Loader2 className="w-5 h-5 animate-spin mr-2" /> Validating your invitation…
           </div>
         ) : !invite?.valid ? (
           <div className="text-center space-y-4 py-6">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center text-[#D95C5C]">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 flex items-center justify-center text-fp-error">
               <AlertCircle className="w-7 h-7" />
             </div>
-            <h1 className="text-lg font-bold text-[#111827]">Invitation unavailable</h1>
-            <p className="text-sm text-[#64748B]">{invite?.message || "This invitation link is invalid."}</p>
-            <Link href="/login" className="inline-block text-sm font-bold text-[#2F8E86] hover:underline">Go to sign in</Link>
+            <h1 className="text-lg font-bold text-fp-text-primary">Invitation unavailable</h1>
+            <p className="text-sm text-fp-text-secondary">{invite?.message || "This invitation link is invalid."}</p>
+            <Link href="/login" className="inline-block text-sm font-bold text-fp-primary hover:underline">Go to sign in</Link>
           </div>
         ) : (
           <>
             <div className="mb-6">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E7F1F2] border border-[#D9E2E3] text-[#25776F] text-xs font-bold mb-3">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fp-primary-soft border border-fp-border text-fp-primary-dark text-xs font-bold mb-3">
                 <Building2 className="w-3.5 h-3.5" />
                 <span>{invite.organizationName}</span>
               </div>
-              <h1 className="text-2xl font-extrabold text-[#111827] tracking-tight">Accept your invitation</h1>
-              <p className="text-sm text-[#64748B] mt-1.5">
+              <h1 className="text-2xl font-extrabold text-fp-text-primary tracking-tight">Accept your invitation</h1>
+              <p className="text-sm text-fp-text-secondary mt-1.5">
                 You've been invited to join <strong>{invite.organizationName}</strong> as{" "}
                 <strong>{invite.role === "admin" ? "an Administrator" : "a Standard User"}</strong>. Set up your login below.
               </p>
-              <p className="text-xs text-[#94A3B8] mt-1">Invited email: {invite.email}</p>
+              <p className="text-xs text-fp-text-muted mt-1">Invited email: {invite.email}</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#64748B] mb-1">Full Name *</label>
+                <label className="block text-xs font-semibold text-fp-text-secondary mb-1">Full Name *</label>
                 <input className={inputCls} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} placeholder="e.g. Ramesh Kumar" />
               </div>
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-[#64748B]">Username *</label>
-                  {usernameAvailability.status === "checking" && <span className="text-[10px] font-semibold text-[#64748B]">Checking…</span>}
-                  {usernameAvailability.status === "available" && <span className="text-[10px] font-bold text-[#2F9E8F]">Available ✓</span>}
-                  {usernameAvailability.status === "taken" && <span className="text-[10px] font-bold text-[#D95C5C]">Already taken</span>}
-                  {usernameAvailability.status === "invalid" && <span className="text-[10px] font-bold text-[#B76E32]">{usernameAvailability.message || "Invalid"}</span>}
+                  <label className="block text-xs font-semibold text-fp-text-secondary">Username *</label>
+                  {usernameAvailability.status === "checking" && <span className="text-[10px] font-semibold text-fp-text-secondary">Checking…</span>}
+                  {usernameAvailability.status === "available" && <span className="text-[10px] font-bold text-fp-success">Available ✓</span>}
+                  {usernameAvailability.status === "taken" && <span className="text-[10px] font-bold text-fp-error">Already taken</span>}
+                  {usernameAvailability.status === "invalid" && <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400">{usernameAvailability.message || "Invalid"}</span>}
                 </div>
                 <input
                   className={inputCls}
@@ -136,11 +136,11 @@ function AcceptInviteInner() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#64748B] mb-1">Mobile</label>
+                <label className="block text-xs font-semibold text-fp-text-secondary mb-1">Mobile</label>
                 <input className={inputCls} value={form.mobile} maxLength={10} onChange={(e) => setForm({ ...form, mobile: e.target.value.replace(/\D/g, "") })} placeholder="9876543210" />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#64748B] mb-1">Password *</label>
+                <label className="block text-xs font-semibold text-fp-text-secondary mb-1">Password *</label>
                 <div className="relative">
                   <input
                     type={showPassword ? "text" : "password"}
@@ -149,19 +149,19 @@ function AcceptInviteInner() {
                     onChange={(e) => setForm({ ...form, password: e.target.value })}
                     placeholder="At least 6 characters"
                   />
-                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#94A3B8] cursor-pointer">
+                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-0 pr-3 flex items-center text-fp-text-muted cursor-pointer">
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
               {error && (
-                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-[#D95C5C] text-xs font-semibold flex items-start gap-2">
+                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 text-fp-error text-xs font-semibold flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" /><span>{error}</span>
                 </div>
               )}
               {successMsg && (
-                <div className="p-3 rounded-xl bg-[#E7F1F2] border border-[#2F9E8F]/40 text-[#2F9E8F] text-xs font-semibold flex items-center gap-2">
+                <div className="p-3 rounded-xl bg-fp-primary-soft border border-fp-success/40 text-fp-success text-xs font-semibold flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" /><span>{successMsg}</span>
                 </div>
               )}
@@ -169,7 +169,7 @@ function AcceptInviteInner() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 px-4 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-sm transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full py-3 px-4 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-sm transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <><span>Create Account & Sign In</span><ArrowRight className="w-4 h-4" /></>}
               </button>

@@ -12,10 +12,10 @@ import { formatCurrency, formatDate } from "@/utils/configFormatter";
 function StatusCell({ status }: { status: string }) {
   const s = (status || "").toLowerCase();
   const map: Record<string, { cls: string; dot: string }> = {
-    paid: { cls: "text-[#25776F] dark:text-teal-400", dot: "bg-[#2F8E86]" },
-    created: { cls: "text-[#B45309] dark:text-amber-400", dot: "bg-[#E8A13A]" },
-    failed: { cls: "text-[#D95C5C]", dot: "bg-[#D95C5C]" },
-    expired: { cls: "text-[#94A3B8] dark:text-slate-400", dot: "bg-[#94A3B8]" },
+    paid: { cls: "text-fp-primary-dark dark:text-teal-400", dot: "bg-fp-primary" },
+    created: { cls: "text-amber-700 dark:text-amber-400", dot: "bg-amber-500 dark:bg-amber-400" },
+    failed: { cls: "text-fp-error", dot: "bg-fp-error" },
+    expired: { cls: "text-fp-text-muted dark:text-slate-400", dot: "bg-fp-text-muted" },
   };
   const v = map[s] || map.expired;
   return (
@@ -30,7 +30,7 @@ function StatusCell({ status }: { status: string }) {
 function OrderRefCell({ id }: { id: string }) {
   const [copied, setCopied] = React.useState(false);
 
-  if (!id) return <span className="text-[#94A3B8] dark:text-slate-500">—</span>;
+  if (!id) return <span className="text-fp-text-muted dark:text-slate-500">—</span>;
 
   const copy = async () => {
     try {
@@ -47,11 +47,11 @@ function OrderRefCell({ id }: { id: string }) {
       type="button"
       onClick={copy}
       title={`${id} — click to copy`}
-      className="group inline-flex items-center gap-1.5 font-mono text-[10px] text-[#64748B] dark:text-slate-400 hover:text-[#2F8E86] dark:hover:text-teal-400 transition cursor-pointer max-w-[140px]"
+      className="group inline-flex items-center gap-1.5 font-mono text-[10px] text-fp-text-secondary dark:text-slate-400 hover:text-fp-primary dark:hover:text-teal-400 transition cursor-pointer max-w-[140px]"
     >
       <span className="truncate">{id}</span>
       {copied ? (
-        <Check className="w-3 h-3 shrink-0 text-[#2F8E86]" />
+        <Check className="w-3 h-3 shrink-0 text-fp-primary" />
       ) : (
         <Copy className="w-3 h-3 shrink-0 opacity-0 group-hover:opacity-100 transition" />
       )}
@@ -70,18 +70,18 @@ export function BillingHistoryTable({ orders, loading }: { orders: BillingOrder[
     {
       key: "createdAt",
       header: "Date",
-      render: (o) => <span className="text-[#111827] dark:text-slate-200">{formatDate(o.createdAt)}</span>,
+      render: (o) => <span className="text-fp-text-primary dark:text-slate-200">{formatDate(o.createdAt)}</span>,
     },
     {
       key: "planName",
       header: "Plan",
-      render: (o) => <span className="font-semibold text-[#111827] dark:text-white">{o.planName || "—"}</span>,
+      render: (o) => <span className="font-semibold text-fp-text-primary dark:text-white">{o.planName || "—"}</span>,
     },
     {
       key: "purpose",
       header: "Type",
       render: (o) => (
-        <span className="text-[#64748B] dark:text-slate-400">{PURPOSE_LABEL[o.purpose] || o.purpose}</span>
+        <span className="text-fp-text-secondary dark:text-slate-400">{PURPOSE_LABEL[o.purpose] || o.purpose}</span>
       ),
     },
     {
@@ -89,7 +89,7 @@ export function BillingHistoryTable({ orders, loading }: { orders: BillingOrder[
       header: "Amount",
       align: "right",
       render: (o) => (
-        <span className="font-semibold text-[#111827] dark:text-white tabular-nums">{formatCurrency(o.amount)}</span>
+        <span className="font-semibold text-fp-text-primary dark:text-white tabular-nums">{formatCurrency(o.amount)}</span>
       ),
     },
     { key: "status", header: "Status", render: (o) => <StatusCell status={o.status} /> },
@@ -97,7 +97,7 @@ export function BillingHistoryTable({ orders, loading }: { orders: BillingOrder[
       key: "paidAt",
       header: "Paid on",
       render: (o) => (
-        <span className="text-[#64748B] dark:text-slate-400">{o.paidAt ? formatDate(o.paidAt) : "—"}</span>
+        <span className="text-fp-text-secondary dark:text-slate-400">{o.paidAt ? formatDate(o.paidAt) : "—"}</span>
       ),
     },
     {

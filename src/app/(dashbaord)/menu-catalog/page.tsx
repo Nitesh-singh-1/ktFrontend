@@ -178,7 +178,7 @@ export default function MenuCatalogPage() {
     <PagePermissionGuard platformOnly={true} permission="saas.tenants.manage" moduleName="Platform Menu & Access Manager">
       <div className="space-y-6 pb-16 max-w-7xl mx-auto">
         {/* Header Hero */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#173C38] via-[#1E4D48] to-[#255E57] text-white rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div className="relative overflow-hidden bg-gradient-to-r from-fp-primary-active via-fp-primary-active to-fp-primary-dark text-white rounded-3xl p-6 sm:p-8 shadow-sm">
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-emerald-300">
@@ -206,7 +206,7 @@ export default function MenuCatalogPage() {
               </button>
               <Link
                 href="/users"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0F2D2A] text-xs font-bold transition shadow-xs"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-fp-primary-active text-xs font-bold transition shadow-xs"
               >
                 <Users className="w-3.5 h-3.5" />
                 <span>Manage User RBAC</span>
@@ -217,62 +217,62 @@ export default function MenuCatalogPage() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
-            <div className="flex items-center justify-between text-[#64748B] dark:text-slate-400 text-xs font-medium">
+          <div className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
+            <div className="flex items-center justify-between text-fp-text-secondary dark:text-slate-400 text-xs font-medium">
               <span>Total Catalog Menus</span>
-              <Layers className="w-4 h-4 text-[#2F8E86]" />
+              <Layers className="w-4 h-4 text-fp-primary" />
             </div>
-            <div className="mt-2 text-2xl sm:text-3xl font-black text-[#111827] dark:text-white">
+            <div className="mt-2 text-2xl sm:text-3xl font-black text-fp-text-primary dark:text-white">
               {stats.total}
             </div>
-            <div className="mt-1 text-[11px] text-[#94A3B8]">Emitted via Postgres catalog</div>
+            <div className="mt-1 text-[11px] text-fp-text-muted">Emitted via Postgres catalog</div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
-            <div className="flex items-center justify-between text-[#64748B] dark:text-slate-400 text-xs font-medium">
+          <div className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
+            <div className="flex items-center justify-between text-fp-text-secondary dark:text-slate-400 text-xs font-medium">
               <span>Active in Sidebar</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
             </div>
             <div className="mt-2 text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400">
               {stats.active}
             </div>
-            <div className="mt-1 text-[11px] text-[#94A3B8]">Visible when role permits</div>
+            <div className="mt-1 text-[11px] text-fp-text-muted">Visible when role permits</div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
-            <div className="flex items-center justify-between text-[#64748B] dark:text-slate-400 text-xs font-medium">
+          <div className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
+            <div className="flex items-center justify-between text-fp-text-secondary dark:text-slate-400 text-xs font-medium">
               <span>Hidden / Disabled</span>
               <EyeOff className="w-4 h-4 text-amber-500" />
             </div>
             <div className="mt-2 text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400">
               {stats.hidden}
             </div>
-            <div className="mt-1 text-[11px] text-[#94A3B8]">Completely omitted from nav</div>
+            <div className="mt-1 text-[11px] text-fp-text-muted">Completely omitted from nav</div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
-            <div className="flex items-center justify-between text-[#64748B] dark:text-slate-400 text-xs font-medium">
+          <div className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
+            <div className="flex items-center justify-between text-fp-text-secondary dark:text-slate-400 text-xs font-medium">
               <span>Master Data Active</span>
-              <Sliders className="w-4 h-4 text-[#2F8E86]" />
+              <Sliders className="w-4 h-4 text-fp-primary" />
             </div>
-            <div className="mt-2 text-2xl sm:text-3xl font-black text-[#111827] dark:text-white">
+            <div className="mt-2 text-2xl sm:text-3xl font-black text-fp-text-primary dark:text-white">
               {stats.activeMaster} / {stats.totalMaster}
             </div>
-            <div className="mt-1 text-[11px] text-[#94A3B8]">
+            <div className="mt-1 text-[11px] text-fp-text-muted">
               {stats.activeMaster === 2 ? "Party & Fleet Only (Clean)" : "Custom Configuration"}
             </div>
           </div>
         </div>
 
         {/* Quick Actions Panel */}
-        <div className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl p-5 shadow-xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <h2 className="text-sm font-bold text-[#111827] dark:text-white flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#2F8E86]" />
+              <h2 className="text-sm font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-fp-primary" />
                 One-Click Quick Actions
               </h2>
-              <p className="text-xs text-[#64748B] dark:text-slate-400">
+              <p className="text-xs text-fp-text-secondary dark:text-slate-400">
                 Instantly clean up non-working or placeholder menu items so clients and operators never see non-functional screens.
               </p>
             </div>
@@ -292,16 +292,16 @@ export default function MenuCatalogPage() {
                 type="button"
                 onClick={handleResetMasterData}
                 disabled={quickActionLoading === "resetMaster"}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#E7F1F2] dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 text-[#25776F] dark:text-emerald-300 text-xs font-bold hover:bg-[#D9E2E3] transition cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-fp-primary-soft dark:bg-slate-800 border border-fp-border dark:border-slate-700 text-fp-primary-dark dark:text-emerald-300 text-xs font-bold hover:bg-fp-border transition cursor-pointer disabled:opacity-50"
               >
-                <Eye className="w-3.5 h-3.5 text-[#2F8E86]" />
+                <Eye className="w-3.5 h-3.5 text-fp-primary" />
                 <span>Unhide All Master Data</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowTroubleshooter(!showTroubleshooter)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-[#475569] dark:text-slate-300 text-xs font-medium hover:bg-slate-200 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium hover:bg-slate-200 transition cursor-pointer"
               >
                 <span>403 Access Help</span>
                 {showTroubleshooter ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -311,33 +311,33 @@ export default function MenuCatalogPage() {
 
           {/* 403 Troubleshooter Accordion */}
           {showTroubleshooter && (
-            <div className="mt-4 pt-4 border-t border-[#E5EAEB] dark:border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div className="p-3.5 rounded-xl bg-[#F8FAFA] dark:bg-slate-800/60 border border-[#E5EAEB] dark:border-slate-700/60 space-y-1.5">
-                <div className="font-bold text-[#111827] dark:text-white flex items-center gap-1.5">
+            <div className="mt-4 pt-4 border-t border-fp-border-light dark:border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div className="p-3.5 rounded-xl bg-fp-primary-wash dark:bg-slate-800/60 border border-fp-border-light dark:border-slate-700/60 space-y-1.5">
+                <div className="font-bold text-fp-text-primary dark:text-white flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                   Bilty Creation & View (Fixed)
                 </div>
-                <p className="text-[#64748B] dark:text-slate-400">
+                <p className="text-fp-text-secondary dark:text-slate-400">
                   Users with Bilty Creation rights (<code>consignments.create.create</code>) can now view and print bilties without 403 errors.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#F8FAFA] dark:bg-slate-800/60 border border-[#E5EAEB] dark:border-slate-700/60 space-y-1.5">
-                <div className="font-bold text-[#111827] dark:text-white flex items-center gap-1.5">
+              <div className="p-3.5 rounded-xl bg-fp-primary-wash dark:bg-slate-800/60 border border-fp-border-light dark:border-slate-700/60 space-y-1.5">
+                <div className="font-bold text-fp-text-primary dark:text-white flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                   Vehicles, Drivers, Locations (Fixed)
                 </div>
-                <p className="text-[#64748B] dark:text-slate-400">
+                <p className="text-fp-text-secondary dark:text-slate-400">
                   Lookup endpoints now accept Bilty and Trip operators (<code>consignments.*</code>, <code>trips.*</code>). Operators booking Bilties no longer need full fleet admin rights.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#F8FAFA] dark:bg-slate-800/60 border border-[#E5EAEB] dark:border-slate-700/60 space-y-1.5">
-                <div className="font-bold text-[#111827] dark:text-white flex items-center gap-1.5">
-                  <Shield className="w-3.5 h-3.5 text-[#2F8E86]" />
+              <div className="p-3.5 rounded-xl bg-fp-primary-wash dark:bg-slate-800/60 border border-fp-border-light dark:border-slate-700/60 space-y-1.5">
+                <div className="font-bold text-fp-text-primary dark:text-white flex items-center gap-1.5">
+                  <Shield className="w-3.5 h-3.5 text-fp-primary" />
                   Frontend Control vs Database
                 </div>
-                <p className="text-[#64748B] dark:text-slate-400">
+                <p className="text-fp-text-secondary dark:text-slate-400">
                   You never need to edit the database directly. Toggling the switches below updates the database catalog immediately and reloads client menus.
                 </p>
               </div>
@@ -348,7 +348,7 @@ export default function MenuCatalogPage() {
         {/* Filters & Search */}
         <div className="space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5 bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 p-1.5 rounded-2xl shadow-xs">
+            <div className="flex flex-wrap items-center gap-1.5 bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 p-1.5 rounded-2xl shadow-xs">
               {categories.map((c) => (
                 <button
                   key={c.id}
@@ -356,8 +356,8 @@ export default function MenuCatalogPage() {
                   onClick={() => setCategoryFilter(c.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                     categoryFilter === c.id
-                      ? "bg-[#2F8E86] text-white shadow-xs"
-                      : "text-[#64748B] dark:text-slate-400 hover:text-[#111827] dark:hover:text-white hover:bg-[#F0F5F5] dark:hover:bg-slate-800"
+                      ? "bg-fp-primary text-white shadow-xs"
+                      : "text-fp-text-secondary dark:text-slate-400 hover:text-fp-text-primary dark:hover:text-white hover:bg-fp-primary-wash dark:hover:bg-slate-800"
                   }`}
                 >
                   {c.label}
@@ -370,7 +370,7 @@ export default function MenuCatalogPage() {
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as any)}
                 aria-label="Filter menu items by visibility status"
-                className="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 text-xs text-[#111827] dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-[#2F8E86]"
+                className="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 text-xs text-fp-text-primary dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-fp-primary"
               >
                 <option value="all">All Statuses ({items.length})</option>
                 <option value="active">Active Only ({stats.active})</option>
@@ -378,13 +378,13 @@ export default function MenuCatalogPage() {
               </select>
 
               <div className="relative min-w-[220px]">
-                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-fp-text-muted" />
                 <input
                   type="text"
                   placeholder="Search title, key, path..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 text-xs text-[#111827] dark:text-white placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 text-xs text-fp-text-primary dark:text-white placeholder-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary"
                 />
               </div>
             </div>
@@ -392,22 +392,22 @@ export default function MenuCatalogPage() {
         </div>
 
         {/* Menu Items Table */}
-        <div className="bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
           {loading ? (
             <div className="py-20 flex flex-col items-center justify-center space-y-3">
-              <div className="w-8 h-8 border-3 border-[#2F8E86] border-t-transparent rounded-full animate-spin" />
-              <p className="text-xs text-[#64748B]">Loading catalog items from database...</p>
+              <div className="w-8 h-8 border-3 border-fp-primary border-t-transparent rounded-full animate-spin" />
+              <p className="text-xs text-fp-text-secondary">Loading catalog items from database...</p>
             </div>
           ) : filteredItems.length === 0 ? (
             <div className="py-16 text-center space-y-2">
-              <p className="text-sm font-semibold text-[#111827] dark:text-white">No menu items match your criteria</p>
-              <p className="text-xs text-[#64748B]">Try clearing your search or switching categories.</p>
+              <p className="text-sm font-semibold text-fp-text-primary dark:text-white">No menu items match your criteria</p>
+              <p className="text-xs text-fp-text-secondary">Try clearing your search or switching categories.</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#E5EAEB] dark:border-slate-800 bg-[#F8FAFA] dark:bg-slate-800/50 text-[#64748B] dark:text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-fp-border-light dark:border-slate-800 bg-fp-primary-wash dark:bg-slate-800/50 text-fp-text-secondary dark:text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
                     <th className="py-3 px-4">Menu Item & Semantic Key</th>
                     <th className="py-3 px-4">Parent Group</th>
                     <th className="py-3 px-4">Route Path</th>
@@ -416,7 +416,7 @@ export default function MenuCatalogPage() {
                     <th className="py-3 px-4 text-right">Visibility Switch</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5EAEB] dark:divide-slate-800">
+                <tbody className="divide-y divide-fp-border-light dark:divide-slate-800">
                   {filteredItems.map((item) => {
                     const isMaster = item.parentKey === "master_data";
                     const isWorkingMaster = item.key === "master_data.parties" || item.key === "master_data.fleet";
@@ -425,7 +425,7 @@ export default function MenuCatalogPage() {
                     return (
                       <tr
                         key={item.id}
-                        className={`transition hover:bg-[#F9FCFC] dark:hover:bg-slate-800/40 ${
+                        className={`transition hover:bg-fp-primary-wash dark:hover:bg-slate-800/40 ${
                           !item.isActive ? "opacity-60 bg-slate-50/50 dark:bg-slate-900/40" : ""
                         }`}
                       >
@@ -435,17 +435,17 @@ export default function MenuCatalogPage() {
                             <div
                               className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                                 item.isActive
-                                  ? "bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-emerald-400"
-                                  : "bg-slate-100 dark:bg-slate-800 text-[#94A3B8]"
+                                  ? "bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-emerald-400"
+                                  : "bg-slate-100 dark:bg-slate-800 text-fp-text-muted"
                               }`}
                             >
                               <Layers className="w-4 h-4" />
                             </div>
                             <div>
-                              <div className="font-bold text-[#111827] dark:text-white flex items-center gap-2">
+                              <div className="font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
                                 <span>{item.title}</span>
                                 {item.badge && (
-                                  <span className="px-1.5 py-0.5 rounded-md bg-[#E7F1F2] text-[#25776F] font-semibold text-[10px]">
+                                  <span className="px-1.5 py-0.5 rounded-md bg-fp-primary-soft text-fp-primary-dark font-semibold text-[10px]">
                                     {item.badge}
                                   </span>
                                 )}
@@ -455,7 +455,7 @@ export default function MenuCatalogPage() {
                                   </span>
                                 )}
                               </div>
-                              <code className="text-[11px] text-[#64748B] dark:text-slate-400 font-mono">
+                              <code className="text-[11px] text-fp-text-secondary dark:text-slate-400 font-mono">
                                 {item.key}
                               </code>
                             </div>
@@ -463,33 +463,33 @@ export default function MenuCatalogPage() {
                         </td>
 
                         {/* Parent Group */}
-                        <td className="py-3 px-4 text-[#475569] dark:text-slate-300">
+                        <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
                           {item.parentKey ? (
                             <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px]">
                               {item.parentKey}
                             </span>
                           ) : (
-                            <span className="text-[11px] text-[#94A3B8] italic">Top-level root</span>
+                            <span className="text-[11px] text-fp-text-muted italic">Top-level root</span>
                           )}
                         </td>
 
                         {/* Path */}
-                        <td className="py-3 px-4 text-[#475569] dark:text-slate-300 font-mono text-[11px]">
+                        <td className="py-3 px-4 text-slate-600 dark:text-slate-300 font-mono text-[11px]">
                           {item.path ? (
-                            <span className="text-[#25776F] dark:text-emerald-400">{item.path}</span>
+                            <span className="text-fp-primary-dark dark:text-emerald-400">{item.path}</span>
                           ) : (
-                            <span className="text-[#94A3B8] italic">Header only</span>
+                            <span className="text-fp-text-muted italic">Header only</span>
                           )}
                         </td>
 
                         {/* Permission Key */}
                         <td className="py-3 px-4">
                           {item.permissionKey ? (
-                            <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono text-[11px] text-[#475569] dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                            <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono text-[11px] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                               {item.permissionKey}
                             </span>
                           ) : (
-                            <span className="text-[#94A3B8] italic">Public (All Users)</span>
+                            <span className="text-fp-text-muted italic">Public (All Users)</span>
                           )}
                         </td>
 
@@ -501,7 +501,7 @@ export default function MenuCatalogPage() {
                               <span>Active</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[#64748B] dark:text-slate-400 font-bold text-[11px]">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-fp-text-secondary dark:text-slate-400 font-bold text-[11px]">
                               <EyeOff className="w-3 h-3" />
                               <span>Hidden</span>
                             </span>
@@ -515,8 +515,8 @@ export default function MenuCatalogPage() {
                             onClick={() => handleToggleStatus(item)}
                             disabled={isToggling}
                             title={item.isActive ? "Click to hide from sidebar" : "Click to show in sidebar"}
-                            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#2F8E86] focus:ring-offset-2 ${
-                              item.isActive ? "bg-[#2F8E86]" : "bg-slate-300 dark:bg-slate-700"
+                            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-fp-primary focus:ring-offset-2 ${
+                              item.isActive ? "bg-fp-primary" : "bg-slate-300 dark:bg-slate-700"
                             } ${isToggling ? "opacity-50 cursor-wait" : ""}`}
                           >
                             <span className="sr-only">Toggle {item.title}</span>

@@ -417,7 +417,7 @@ function DeliverySettlementContent() {
           className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-200"
           title="Payment Term: Paid (Prepaid)"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#2F8E86] shrink-0" />
+          <span className="w-1.5 h-1.5 rounded-full bg-fp-primary shrink-0" />
           <span>Paid</span>
         </span>
       );
@@ -449,10 +449,10 @@ function DeliverySettlementContent() {
     if (s.status === ShipmentStatus.Delivered || (s as any).status === 5) {
       return (
         <span
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#25776F] dark:text-teal-400"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-fp-primary-dark dark:text-teal-400"
           title="Status: Delivered (Settled & closed)"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#2F8E86] shrink-0" />
+          <span className="w-1.5 h-1.5 rounded-full bg-fp-primary shrink-0" />
           <span>Delivered</span>
         </span>
       );
@@ -523,7 +523,7 @@ function DeliverySettlementContent() {
             <button
               type="button"
               onClick={handleOpenBulkSettle}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#2F8E86] hover:bg-[#25776F] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-fp-primary hover:bg-fp-primary-dark text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Settle Selected ({selectedIds.length})</span>
@@ -535,7 +535,7 @@ function DeliverySettlementContent() {
               fetchShipments();
               fetchSummary();
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white dark:bg-slate-800 hover:bg-[#E7F1F2] dark:hover:bg-slate-700 text-[#25776F] border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-semibold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white dark:bg-slate-800 hover:bg-fp-primary-soft dark:hover:bg-slate-700 text-fp-primary-dark border border-fp-border dark:border-slate-700 rounded-xl text-xs font-semibold transition cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Refresh</span>
@@ -546,7 +546,7 @@ function DeliverySettlementContent() {
       {/* 4 Clean Metric Cards (Includes Total Consignment Card and live accurate Delivered & Settled) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total Consignments */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Total Consignments
@@ -567,7 +567,7 @@ function DeliverySettlementContent() {
         </div>
 
         {/* Card 2: Pending Deliveries */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Pending Deliveries
@@ -588,7 +588,7 @@ function DeliverySettlementContent() {
         </div>
 
         {/* Card 3: ToPay Collectibles */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               ToPay Collectibles
@@ -608,34 +608,34 @@ function DeliverySettlementContent() {
         </div>
 
         {/* Card 4: Delivered & Settled */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E5EAEB] dark:border-slate-800 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-fp-border-light dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Delivered & Settled
             </span>
-            <div className="w-9 h-9 rounded-xl bg-[#2F8E86]/10 text-[#2F8E86] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-fp-primary/10 text-fp-primary flex items-center justify-center">
               <ShieldCheck className="w-4.5 h-4.5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-[#2F8E86] dark:text-teal-400 font-mono">
+            <span className="text-2xl font-bold text-fp-primary dark:text-teal-400 font-mono">
               {summary?.deliveredAndSettledCount ?? 0}
             </span>
             <span className="text-xs text-slate-500">completed</span>
           </div>
-          <p className="text-xs text-[#25776F] dark:text-teal-400 mt-1.5 font-medium">
+          <p className="text-xs text-fp-primary-dark dark:text-teal-400 mt-1.5 font-medium">
             Collected: {formatCurrency(summary?.deliveredAndSettledAmount ?? 0)}
           </p>
         </div>
       </div>
 
       {/* Filter and Search Bar with CustomSelect */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 shadow-xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-fp-border-light dark:border-slate-800 shadow-xs space-y-3">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Search Box */}
           <form onSubmit={handleSearchSubmit} className="flex-1 flex gap-2">
             <div className="relative flex-1">
-              <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-[#94A3B8]">
+              <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-fp-text-muted">
                 <Search className="w-3.5 h-3.5" />
               </span>
               <input
@@ -643,12 +643,12 @@ function DeliverySettlementContent() {
                 placeholder="Search by GR No, Sender, Receiver, Vehicle, or City..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 bg-[#F7F8F8] dark:bg-slate-800/80 border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-medium text-[#111827] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86]"
+                className="w-full pl-8 pr-3 py-2 bg-fp-background dark:bg-slate-800/80 border border-fp-border dark:border-slate-700 rounded-xl text-xs font-medium text-fp-text-primary dark:text-white placeholder:text-fp-text-muted focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 bg-[#2F8E86] hover:bg-[#25776F] text-white rounded-xl text-xs font-semibold transition cursor-pointer"
+              className="px-4 py-2 bg-fp-primary hover:bg-fp-primary-dark text-white rounded-xl text-xs font-semibold transition cursor-pointer"
             >
               Search
             </button>
@@ -656,7 +656,7 @@ function DeliverySettlementContent() {
               <button
                 type="button"
                 onClick={handleClearSearch}
-                className="px-3 py-2 bg-white dark:bg-slate-800 hover:bg-[#E7F1F2] dark:hover:bg-slate-700 text-[#25776F] border border-[#D9E2E3] dark:border-slate-700 rounded-xl text-xs font-semibold transition cursor-pointer"
+                className="px-3 py-2 bg-white dark:bg-slate-800 hover:bg-fp-primary-soft dark:hover:bg-slate-700 text-fp-primary-dark border border-fp-border dark:border-slate-700 rounded-xl text-xs font-semibold transition cursor-pointer"
               >
                 Clear
               </button>
@@ -678,8 +678,8 @@ function DeliverySettlementContent() {
             />
 
             {/* Payment Term Badge - Strictly ToPay Consignments */}
-            <div className="flex items-center gap-1.5 px-3 py-2 bg-[#E7F1F2] dark:bg-teal-950/40 text-[#25776F] dark:text-teal-300 border border-[#2F8E86]/30 rounded-xl text-xs font-semibold whitespace-nowrap">
-              <CreditCard className="w-3.5 h-3.5 text-[#2F8E86]" />
+            <div className="flex items-center gap-1.5 px-3 py-2 bg-fp-primary-soft dark:bg-teal-950/40 text-fp-primary-dark dark:text-teal-300 border border-fp-primary/30 rounded-xl text-xs font-semibold whitespace-nowrap">
+              <CreditCard className="w-3.5 h-3.5 text-fp-primary" />
               <span>ToPay Consignments Only</span>
             </div>
 
@@ -753,7 +753,7 @@ function DeliverySettlementContent() {
                 title="Select / Deselect all"
               >
                 {selectedIds.length === shipments.length && shipments.length > 0 ? (
-                  <CheckSquare className="w-4 h-4 text-[#2F8E86]" />
+                  <CheckSquare className="w-4 h-4 text-fp-primary" />
                 ) : (
                   <Square className="w-4 h-4" />
                 )}
@@ -772,7 +772,7 @@ function DeliverySettlementContent() {
                   className="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 flex items-center cursor-pointer"
                 >
                   {isSelected ? (
-                    <CheckSquare className="w-4 h-4 text-[#2F8E86]" />
+                    <CheckSquare className="w-4 h-4 text-fp-primary" />
                   ) : (
                     <Square className="w-4 h-4" />
                   )}
@@ -790,13 +790,13 @@ function DeliverySettlementContent() {
               >
                 <Link
                   href={`/shipments/details?id=${s.id}`}
-                  className="font-mono font-bold text-[#2F8E86] dark:text-teal-400 hover:text-[#25776F] hover:underline block"
+                  className="font-mono font-bold text-fp-primary dark:text-teal-400 hover:text-fp-primary-dark hover:underline block"
                 >
                   {s.shipmentNo}
                 </Link>
                 {s.truckNo && (
-                  <span className="flex items-center gap-1 text-[11px] text-[#64748B] dark:text-slate-400 font-sans mt-0.5">
-                    <Truck className="w-3 h-3 text-[#94A3B8]" />
+                  <span className="flex items-center gap-1 text-[11px] text-fp-text-secondary dark:text-slate-400 font-sans mt-0.5">
+                    <Truck className="w-3 h-3 text-fp-text-muted" />
                     <span>{s.truckNo}</span>
                   </span>
                 )}
@@ -808,7 +808,7 @@ function DeliverySettlementContent() {
             header: "Date",
             render: (s) => (
               <span
-                className="whitespace-nowrap text-[#64748B] dark:text-slate-400 font-medium text-xs"
+                className="whitespace-nowrap text-fp-text-secondary dark:text-slate-400 font-medium text-xs"
                 title={`Booking Date: ${formatDate(s.shipmentDate || (s as any).createdAt)}`}
               >
                 {formatDate(s.shipmentDate || (s as any).createdAt)}
@@ -823,10 +823,10 @@ function DeliverySettlementContent() {
                 className="max-w-[220px]"
                 title={`Consignor: ${s.consignorName || "—"}\nConsignee: ${s.consigneeName || "—"}`}
               >
-                <div className="font-semibold text-[#111827] dark:text-white truncate">
+                <div className="font-semibold text-fp-text-primary dark:text-white truncate">
                   {s.consignorName || "—"}
                 </div>
-                <div className="text-[#64748B] dark:text-slate-400 text-[11px] mt-0.5 truncate">
+                <div className="text-fp-text-secondary dark:text-slate-400 text-[11px] mt-0.5 truncate">
                   To: {s.consigneeName || "—"}
                 </div>
               </div>
@@ -837,11 +837,11 @@ function DeliverySettlementContent() {
             header: "Route",
             render: (s) => (
               <div
-                className="flex items-center gap-1.5 font-bold text-[#111827] dark:text-slate-200 whitespace-nowrap text-xs"
+                className="flex items-center gap-1.5 font-bold text-fp-text-primary dark:text-slate-200 whitespace-nowrap text-xs"
                 title={`Route: ${s.fromLocation || "Origin"} → ${s.toLocation || "Destination"}`}
               >
                 <span>{s.fromLocation || "Origin"}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#4A90E2] shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-fp-info shrink-0" />
                 <span>{s.toLocation || "Destination"}</span>
               </div>
             ),
@@ -857,7 +857,7 @@ function DeliverySettlementContent() {
             align: "right",
             render: (s) => (
               <span
-                className="font-mono font-bold text-[#111827] dark:text-white whitespace-nowrap text-xs"
+                className="font-mono font-bold text-fp-text-primary dark:text-white whitespace-nowrap text-xs"
                 title={`Total Freight & Charges: ${formatCurrency(s.grandTotal)}`}
               >
                 {formatCurrency(s.grandTotal)}
@@ -872,14 +872,14 @@ function DeliverySettlementContent() {
               const due = s.dueAmount > 0 ? s.dueAmount : s.isSettled ? 0 : s.grandTotal || 0;
               return due > 0 ? (
                 <span
-                  className="font-mono font-bold text-[#D95C5C] dark:text-red-400 whitespace-nowrap text-xs"
+                  className="font-mono font-bold text-fp-error dark:text-red-400 whitespace-nowrap text-xs"
                   title={`Outstanding Due: ${formatCurrency(due)}`}
                 >
                   {formatCurrency(due)}
                 </span>
               ) : (
                 <span
-                  className="font-mono font-semibold text-[#2F8E86] dark:text-teal-400 whitespace-nowrap text-xs"
+                  className="font-mono font-semibold text-fp-primary dark:text-teal-400 whitespace-nowrap text-xs"
                   title="Settled / No Due Balance"
                 >
                   ₹0.00
@@ -906,8 +906,8 @@ function DeliverySettlementContent() {
                   title={isDelivered && due === 0 ? "Review or update settlement details" : "Settle consignment freight & confirm delivery"}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-2xs transition cursor-pointer ml-auto ${
                     isDelivered && due === 0
-                      ? "bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 text-[#25776F] dark:text-teal-400 hover:bg-[#E7F1F2] dark:hover:bg-slate-700"
-                      : "bg-[#2F8E86] hover:bg-[#25776F] text-white"
+                      ? "bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 text-fp-primary-dark dark:text-teal-400 hover:bg-fp-primary-soft dark:hover:bg-slate-700"
+                      : "bg-fp-primary hover:bg-fp-primary-dark text-white"
                   }`}
                 >
                   {isDelivered && due === 0 ? (
@@ -931,29 +931,29 @@ function DeliverySettlementContent() {
       {/* Delivery Settlement Modal (Wider max-w-4xl, multi-column compact layout to prevent vertical scrolling) */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl border border-[#E5EAEB] dark:border-slate-800 animate-in fade-in zoom-in duration-150 max-h-[92vh] overflow-y-auto scrollbar-thin">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl border border-fp-border-light dark:border-slate-800 animate-in fade-in zoom-in duration-150 max-h-[92vh] overflow-y-auto scrollbar-thin">
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-3.5 border-b border-[#E5EAEB] dark:border-slate-800">
+            <div className="flex items-center justify-between pb-3.5 border-b border-fp-border-light dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#E7F1F2] dark:bg-teal-950/40 text-[#2F8E86] flex items-center justify-center font-bold shadow-2xs shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-fp-primary-soft dark:bg-teal-950/40 text-fp-primary flex items-center justify-center font-bold shadow-2xs shrink-0">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-base font-bold text-[#111827] dark:text-white">
+                    <h3 className="text-base font-bold text-fp-text-primary dark:text-white">
                       Delivery Settlement
                     </h3>
                     {activeShipment ? (
-                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-teal-300 border border-[#2F8E86]/30">
+                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-teal-300 border border-fp-primary/30">
                         {activeShipment.shipmentNo}
                       </span>
                     ) : (
-                      <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-[#E7F1F2] dark:bg-slate-800 text-[#25776F] dark:text-teal-300 border border-[#2F8E86]/30">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-fp-primary-soft dark:bg-slate-800 text-fp-primary-dark dark:text-teal-300 border border-fp-primary/30">
                         Bulk ({selectedIds.length} Consignments)
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">
                     Record received freight, shortage/discount breakdown & confirm delivery.
                   </p>
                 </div>
@@ -969,21 +969,21 @@ function DeliverySettlementContent() {
 
             <form onSubmit={handleSubmitSettlement} className="mt-4 space-y-3.5">
               {/* Financial Target Summary Card */}
-              <div className="px-4 py-2.5 bg-[#E7F1F2] dark:bg-teal-950/30 rounded-xl border border-[#2F8E86]/20 flex items-center justify-between">
+              <div className="px-4 py-2.5 bg-fp-primary-soft dark:bg-teal-950/30 rounded-xl border border-fp-primary/20 flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] text-[#25776F] dark:text-teal-300 font-bold uppercase tracking-wider block">
+                  <span className="text-[11px] text-fp-primary-dark dark:text-teal-300 font-bold uppercase tracking-wider block">
                     Total Due to Settle
                   </span>
-                  <div className="text-xl font-bold text-[#111827] dark:text-white font-mono mt-0.5">
+                  <div className="text-xl font-bold text-fp-text-primary dark:text-white font-mono mt-0.5">
                     {formatCurrency(targetDueAmount)}
                   </div>
                 </div>
                 {activeShipment && (
                   <div className="text-right flex flex-col items-end">
-                    <span className="text-xs text-[#64748B] dark:text-slate-400 font-medium">
+                    <span className="text-xs text-fp-text-secondary dark:text-slate-400 font-medium">
                       Payment Term
                     </span>
-                    <div className="mt-1 inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold bg-white dark:bg-slate-800 text-[#25776F] dark:text-teal-300 border border-[#2F8E86]/30 shadow-2xs">
+                    <div className="mt-1 inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold bg-white dark:bg-slate-800 text-fp-primary-dark dark:text-teal-300 border border-fp-primary/30 shadow-2xs">
                       ToPay (Collect)
                     </div>
                   </div>
@@ -993,7 +993,7 @@ function DeliverySettlementContent() {
               {/* Row 1: 3-column grid for key settlement financials */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
                     Amount Received (₹) <span className="text-rose-500 font-bold">*</span>
                   </label>
                   <input
@@ -1002,13 +1002,13 @@ function DeliverySettlementContent() {
                     required
                     value={receivedAmount}
                     onChange={(e) => handleReceivedAmountChange(e.target.value)}
-                    className="w-full h-10 px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86] font-mono font-bold text-[#111827] dark:text-white shadow-2xs"
+                    className="w-full h-10 px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary font-mono font-bold text-fp-text-primary dark:text-white shadow-2xs"
                     placeholder="0.00"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1 flex items-center gap-1">
+                  <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1 flex items-center gap-1">
                     <Percent className="w-3.5 h-3.5 text-amber-500" />
                     <span>% Deduction / Discount (₹)</span>
                   </label>
@@ -1017,13 +1017,13 @@ function DeliverySettlementContent() {
                     inputMode="decimal"
                     value={discountAmount}
                     onChange={(e) => handleDiscountAmountChange(e.target.value)}
-                    className="w-full h-10 px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500/30 focus:border-amber-500 font-mono text-[#111827] dark:text-white shadow-2xs"
+                    className="w-full h-10 px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500/30 focus:border-amber-500 font-mono text-fp-text-primary dark:text-white shadow-2xs"
                     placeholder="0.00"
                   />
                 </div>
 
                 <div className="min-w-0">
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
                     Payment Mode <span className="text-rose-500 font-bold">*</span>
                   </label>
                   <CustomSelect
@@ -1040,7 +1040,7 @@ function DeliverySettlementContent() {
                 <div className="p-3 bg-amber-50/60 dark:bg-amber-950/20 rounded-xl border border-amber-200/70 dark:border-amber-800/40">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+                      <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
                         Reason for Shortage / Deduction <span className="text-rose-500 font-bold">*</span>
                       </label>
                       <CustomSelect
@@ -1053,7 +1053,7 @@ function DeliverySettlementContent() {
 
                     {discountReason === "Other" && (
                       <div className="animate-in fade-in duration-150">
-                        <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+                        <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
                           Reason Details <span className="text-rose-500 font-bold">*</span>
                         </label>
                         <input
@@ -1062,7 +1062,7 @@ function DeliverySettlementContent() {
                           value={discountRemarks}
                           onChange={(e) => setDiscountRemarks(e.target.value)}
                           placeholder="Specify reason for shortage / deduction..."
-                          className="w-full h-10 px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-[#111827] dark:text-white shadow-2xs focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86]"
+                          className="w-full h-10 px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg text-fp-text-primary dark:text-white shadow-2xs focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary"
                         />
                       </div>
                     )}
@@ -1073,7 +1073,7 @@ function DeliverySettlementContent() {
               {/* Row 2: 3-column grid for Reference, Delivered To, and Delivery Date */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 min-w-0">
                 <div className="min-w-0">
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
                     Ref / UTR / Cheque No
                   </label>
                   <input
@@ -1081,12 +1081,12 @@ function DeliverySettlementContent() {
                     value={paymentReference}
                     onChange={(e) => setPaymentReference(e.target.value)}
                     placeholder="e.g. UTR83921820"
-                    className="w-full h-10 px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86] text-[#111827] dark:text-white shadow-2xs"
+                    className="w-full h-10 px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary text-fp-text-primary dark:text-white shadow-2xs"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
                     Delivered To (Person / Stamp)
                   </label>
                   <input
@@ -1094,7 +1094,7 @@ function DeliverySettlementContent() {
                     value={deliveredTo}
                     onChange={(e) => setDeliveredTo(e.target.value)}
                     placeholder="Recipient name / Storekeeper"
-                    className="w-full h-10 px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86] text-[#111827] dark:text-white shadow-2xs"
+                    className="w-full h-10 px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary text-fp-text-primary dark:text-white shadow-2xs"
                   />
                 </div>
 
@@ -1113,7 +1113,7 @@ function DeliverySettlementContent() {
               {/* Row 3: Remarks and Summary Check side-by-side */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-end">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-slate-200 mb-1">
+                  <label className="block text-xs font-semibold text-fp-text-primary dark:text-slate-200 mb-1">
                     Settlement Remarks / Delivery Notes
                   </label>
                   <input
@@ -1121,22 +1121,22 @@ function DeliverySettlementContent() {
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
                     placeholder="Any handover comments, pod notes, or collection remarks..."
-                    className="w-full h-10 px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#2F8E86]/30 focus:border-[#2F8E86] text-[#111827] dark:text-white shadow-2xs"
+                    className="w-full h-10 px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-fp-border dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-fp-primary/30 focus:border-fp-primary text-fp-text-primary dark:text-white shadow-2xs"
                   />
                 </div>
 
                 {/* Summary Calculation Check */}
-                <div className="h-10 px-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs flex items-center justify-between text-[#64748B] dark:text-slate-400 border border-slate-200/60 dark:border-slate-700/60">
+                <div className="h-10 px-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs flex items-center justify-between text-fp-text-secondary dark:text-slate-400 border border-slate-200/60 dark:border-slate-700/60">
                   <span>
-                    Settled: <strong className="text-[#111827] dark:text-slate-200 font-mono font-bold">{formatCurrency(totalSettled)}</strong>
+                    Settled: <strong className="text-fp-text-primary dark:text-slate-200 font-mono font-bold">{formatCurrency(totalSettled)}</strong>
                   </span>
                   <span>
                     Balance:{" "}
                     <strong
                       className={`font-mono ${
                         remainingBalance > 0
-                          ? "text-[#D95C5C] dark:text-red-400 font-bold"
-                          : "text-[#2F8E86] dark:text-teal-400 font-bold"
+                          ? "text-fp-error dark:text-red-400 font-bold"
+                          : "text-fp-primary dark:text-teal-400 font-bold"
                       }`}
                     >
                       {formatCurrency(remainingBalance)}
@@ -1146,18 +1146,18 @@ function DeliverySettlementContent() {
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-3 border-t border-[#E5EAEB] dark:border-slate-800 flex items-center justify-end gap-3">
+              <div className="pt-3 border-t border-fp-border-light dark:border-slate-800 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8] dark:hover:bg-slate-800 rounded-lg transition cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background dark:hover:bg-slate-800 rounded-lg transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#2F8E86] hover:bg-[#25776F] disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-fp-primary hover:bg-fp-primary-dark disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{submitting ? "Saving..." : "Save Settlement"}</span>

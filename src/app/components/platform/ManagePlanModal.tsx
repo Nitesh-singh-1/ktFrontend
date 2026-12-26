@@ -95,23 +95,23 @@ export default function ManagePlanModal({ isOpen, client, onClose, onSaved }: Ma
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-[#D9E2E3] dark:border-slate-800 w-full max-w-2xl overflow-hidden my-6 animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-fp-border dark:border-slate-800 w-full max-w-2xl overflow-hidden my-6 animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#E5EAEB] dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
+        <div className="px-6 py-4 border-b border-fp-border-light dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
           <div>
-            <h2 className="text-base font-bold text-[#111827] dark:text-white flex items-center gap-2">
-              <span className="p-1.5 bg-[#E7F1F2] text-[#2F8E86] rounded-lg">
-                <TrendingUp className="w-4 h-4 text-[#2F8E86]" />
+            <h2 className="text-base font-bold text-fp-text-primary dark:text-white flex items-center gap-2">
+              <span className="p-1.5 bg-fp-primary-soft text-fp-primary rounded-lg">
+                <TrendingUp className="w-4 h-4 text-fp-primary" />
               </span>
               <span>Manage Plan &middot; {client.name}</span>
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-fp-text-secondary dark:text-slate-400 mt-0.5">
               {client.code} &middot; usage vs. current plan limits, and change the subscription tier.
             </p>
           </div>
           <button
             onClick={onClose}
-            className="text-[#94A3B8] hover:text-[#111827] dark:hover:text-white p-1.5 rounded-lg hover:bg-[#F7F8F8] dark:hover:bg-slate-800 transition cursor-pointer"
+            className="text-fp-text-muted hover:text-fp-text-primary dark:hover:text-white p-1.5 rounded-lg hover:bg-fp-background dark:hover:bg-slate-800 transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -120,43 +120,43 @@ export default function ManagePlanModal({ isOpen, client, onClose, onSaved }: Ma
         <div className="p-6 space-y-5">
           {error && (
             <div className="p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-300 text-xs font-semibold flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-[#D95C5C] shrink-0" />
+              <AlertTriangle className="w-4 h-4 text-fp-error shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {savedMsg && (
             <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#2F9E8F] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-fp-success shrink-0" />
               <span>{savedMsg}</span>
             </div>
           )}
 
           {/* Current usage */}
           <section>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-fp-text-secondary dark:text-slate-400 mb-2">
               Current usage
             </div>
 
             {loadingUsage ? (
-              <div className="flex items-center gap-2 text-xs text-[#64748B] py-6 justify-center">
+              <div className="flex items-center gap-2 text-xs text-fp-text-secondary py-6 justify-center">
                 <Loader2 className="w-4 h-4 animate-spin" /> Loading usage…
               </div>
             ) : usage ? (
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#64748B]">Plan tier</span>
-                  <span className="font-bold text-[#111827] dark:text-white">
+                  <span className="text-fp-text-secondary">Plan tier</span>
+                  <span className="font-bold text-fp-text-primary dark:text-white">
                     {usage.planTier}{" "}
-                    <span className="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#E7F1F2] text-[#25776F]">
+                    <span className="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-fp-primary-soft text-fp-primary-dark">
                       {usage.planStatus}
                     </span>
                   </span>
                 </div>
                 {usage.expiresAt && (
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#64748B]">Expires</span>
-                    <span className="font-mono text-[#111827] dark:text-slate-200">
+                    <span className="text-fp-text-secondary">Expires</span>
+                    <span className="font-mono text-fp-text-primary dark:text-slate-200">
                       {new Date(usage.expiresAt).toLocaleDateString("en-IN")}
                     </span>
                   </div>
@@ -167,7 +167,7 @@ export default function ManagePlanModal({ isOpen, client, onClose, onSaved }: Ma
                 <UsageBar label="Monthly shipments" data={usage.monthlyShipments} />
 
                 {usage.warnings.length > 0 && (
-                  <div className="mt-2 p-2.5 rounded-lg border border-[#F4A261]/40 bg-[#FFF7ED] text-[10px] text-[#7C2D12] font-medium">
+                  <div className="mt-2 p-2.5 rounded-lg border border-fp-accent/40 bg-orange-50 dark:bg-orange-950/30 text-[10px] text-orange-800 dark:text-orange-300 font-medium">
                     {usage.warnings.map((w, i) => <div key={i}>&middot; {w}</div>)}
                   </div>
                 )}
@@ -177,7 +177,7 @@ export default function ManagePlanModal({ isOpen, client, onClose, onSaved }: Ma
 
           {/* Plan selector */}
           <section>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-fp-text-secondary dark:text-slate-400 mb-2">
               Change plan tier
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -191,29 +191,29 @@ export default function ManagePlanModal({ isOpen, client, onClose, onSaved }: Ma
                     onClick={() => setSelectedTier(tier)}
                     className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                       isSelected
-                        ? "bg-[#E7F1F2] border-[#2F8E86] text-[#25776F]"
-                        : "bg-white dark:bg-slate-800 border-[#D9E2E3] dark:border-slate-700 text-[#64748B] dark:text-slate-300 hover:bg-[#F7F8F8]"
+                        ? "bg-fp-primary-soft border-fp-primary text-fp-primary-dark"
+                        : "bg-white dark:bg-slate-800 border-fp-border dark:border-slate-700 text-fp-text-secondary dark:text-slate-300 hover:bg-fp-background"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-bold">{tier}</span>
                       {isCurrent && (
-                        <span className="text-[9px] font-bold uppercase tracking-wider text-[#25776F] bg-white px-1.5 py-0.5 rounded border border-[#2F8E86]/30">
+                        <span className="text-[9px] font-bold uppercase tracking-wider text-fp-primary-dark bg-fp-surface px-1.5 py-0.5 rounded border border-fp-primary/30">
                           Current
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] font-semibold text-[#111827] mt-1">
-                      {PLAN_META[tier].monthly}<span className="text-[10px] font-normal text-[#64748B]"> / month</span>
+                    <div className="text-[11px] font-semibold text-fp-text-primary mt-1">
+                      {PLAN_META[tier].monthly}<span className="text-[10px] font-normal text-fp-text-secondary"> / month</span>
                     </div>
-                    <div className="text-[10px] text-[#64748B] mt-0.5">{PLAN_META[tier].blurb}</div>
+                    <div className="text-[10px] text-fp-text-secondary mt-0.5">{PLAN_META[tier].blurb}</div>
                   </button>
                 );
               })}
             </div>
           </section>
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E5EAEB] dark:border-slate-800">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-fp-border-light dark:border-slate-800">
             <button type="button" onClick={onClose} className="btn-secondary">
               Close
             </button>
@@ -234,16 +234,16 @@ export default function ManagePlanModal({ isOpen, client, onClose, onSaved }: Ma
 
 function UsageBar({ label, data }: { label: string; data: ResourceUsageDto }) {
   const pct = Math.min(100, Math.max(0, data.percent));
-  const barColor = data.isCritical ? "bg-[#D95C5C]" : pct >= 60 ? "bg-[#F4A261]" : "bg-[#2F9E8F]";
+  const barColor = data.isCritical ? "bg-fp-error" : pct >= 60 ? "bg-fp-accent" : "bg-fp-success";
   return (
     <div>
       <div className="flex items-center justify-between text-[11px] font-semibold mb-1">
-        <span className="text-[#64748B]">{label}</span>
-        <span className={`font-mono ${data.isCritical ? "text-[#D95C5C]" : "text-[#111827] dark:text-slate-200"}`}>
-          {data.current} / {data.max} <span className="text-[#94A3B8]">({pct}%)</span>
+        <span className="text-fp-text-secondary">{label}</span>
+        <span className={`font-mono ${data.isCritical ? "text-fp-error" : "text-fp-text-primary dark:text-slate-200"}`}>
+          {data.current} / {data.max} <span className="text-fp-text-muted">({pct}%)</span>
         </span>
       </div>
-      <div className="h-1.5 rounded-full bg-[#F1F5F9] overflow-hidden">
+      <div className="h-1.5 rounded-full bg-fp-surface-muted overflow-hidden">
         <div className={`h-full transition-all ${barColor}`} style={{ width: `${pct}%` }} />
       </div>
     </div>

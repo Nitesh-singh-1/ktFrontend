@@ -75,7 +75,7 @@ export default function CyclePicker({
     <div
       role="radiogroup"
       aria-label={label}
-      className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#F1F5F5] dark:bg-slate-800/80 border border-[#E5EAEB] dark:border-slate-700"
+      className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-fp-primary-wash dark:bg-slate-800/80 border border-fp-border-light dark:border-slate-700"
     >
       {options.map((o) => {
         const active = o.months === value;
@@ -89,8 +89,8 @@ export default function CyclePicker({
             onClick={() => onChange(o.months)}
             className={`relative inline-flex items-center gap-1.5 ${pad} ${text} font-bold rounded-lg transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
               active
-                ? "bg-white dark:bg-slate-900 text-[#25776F] dark:text-teal-300 shadow-xs"
-                : "text-[#64748B] dark:text-slate-400 hover:text-[#111827] dark:hover:text-white"
+                ? "bg-white dark:bg-slate-900 text-fp-primary-dark dark:text-teal-300 shadow-xs"
+                : "text-fp-text-secondary dark:text-slate-400 hover:text-fp-text-primary dark:hover:text-white"
             }`}
           >
             <span>{cycleLabel(o.months)}</span>
@@ -98,8 +98,8 @@ export default function CyclePicker({
               <span
                 className={`px-1.5 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wide ${
                   active
-                    ? "bg-[#2F8E86] text-white"
-                    : "bg-[#E7F1F2] dark:bg-slate-700 text-[#25776F] dark:text-teal-300"
+                    ? "bg-fp-primary text-white"
+                    : "bg-fp-primary-soft dark:bg-slate-700 text-fp-primary-dark dark:text-teal-300"
                 }`}
               >
                 −{o.savingsPercent}%

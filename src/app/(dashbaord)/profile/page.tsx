@@ -107,16 +107,16 @@ export default function ProfilePage() {
   };
 
   const inputCls =
-    "w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-[#D9E2E3] dark:border-slate-700 rounded-lg text-sm text-[#111827] dark:text-slate-100 placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2F8E86]/20 focus:border-[#2F8E86] font-medium";
-  const labelCls = "block text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-1";
+    "w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-fp-border dark:border-slate-700 rounded-lg text-sm text-fp-text-primary dark:text-slate-100 placeholder:text-fp-text-muted focus:outline-none focus:ring-2 focus:ring-fp-primary/20 focus:border-fp-primary font-medium";
+  const labelCls = "block text-xs font-semibold text-fp-text-secondary dark:text-slate-400 mb-1";
 
   const Banner = ({ msg }: { msg: { type: "ok" | "err"; text: string } | null }) =>
     msg ? (
       <div
         className={`p-3 rounded-xl text-xs font-semibold flex items-start gap-2 ${
           msg.type === "ok"
-            ? "bg-[#E7F1F2] border border-[#2F9E8F]/40 text-[#2F9E8F]"
-            : "bg-red-50 border border-red-200 text-[#D95C5C]"
+            ? "bg-fp-primary-soft border border-fp-success/40 text-fp-success"
+            : "bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 text-fp-error"
         }`}
       >
         {msg.type === "ok" ? <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" /> : <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />}
@@ -126,7 +126,7 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-24 text-[#64748B]">
+      <div className="flex items-center justify-center py-24 text-fp-text-secondary">
         <Loader2 className="w-5 h-5 animate-spin mr-2" /> Loading your profile…
       </div>
     );
@@ -136,21 +136,21 @@ export default function ProfilePage() {
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-2xl bg-[#2F8E86] text-white flex items-center justify-center font-bold text-lg shadow-xs">
+        <div className="w-12 h-12 rounded-2xl bg-fp-primary text-white flex items-center justify-center font-bold text-lg shadow-xs">
           {(profile?.fullName || profile?.username || "U").charAt(0).toUpperCase()}
         </div>
         <div>
-          <h1 className="text-xl font-extrabold text-[#111827] dark:text-white tracking-tight">My Profile</h1>
-          <p className="text-xs text-[#64748B] dark:text-slate-400">
+          <h1 className="text-xl font-extrabold text-fp-text-primary dark:text-white tracking-tight">My Profile</h1>
+          <p className="text-xs text-fp-text-secondary dark:text-slate-400">
             {profile?.username} · <span className="capitalize">{profile?.role}</span>
           </p>
         </div>
       </div>
 
       {/* Profile details */}
-      <form onSubmit={handleSaveProfile} className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 p-6 space-y-4 shadow-xs">
-        <div className="flex items-center gap-2 text-sm font-bold text-[#111827] dark:text-white">
-          <UserCircle className="w-4 h-4 text-[#2F8E86]" /> Personal Information
+      <form onSubmit={handleSaveProfile} className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 p-6 space-y-4 shadow-xs">
+        <div className="flex items-center gap-2 text-sm font-bold text-fp-text-primary dark:text-white">
+          <UserCircle className="w-4 h-4 text-fp-primary" /> Personal Information
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -178,7 +178,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={savingProfile}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#2F8E86] hover:bg-[#25776F] text-white font-bold rounded-xl text-sm transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-fp-primary hover:bg-fp-primary-dark text-white font-bold rounded-xl text-sm transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {savingProfile ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>Save Changes</span>
@@ -187,9 +187,9 @@ export default function ProfilePage() {
       </form>
 
       {/* Change password */}
-      <form onSubmit={handleChangePassword} className="bg-white dark:bg-slate-900 rounded-2xl border border-[#E5EAEB] dark:border-slate-800 p-6 space-y-4 shadow-xs">
-        <div className="flex items-center gap-2 text-sm font-bold text-[#111827] dark:text-white">
-          <Lock className="w-4 h-4 text-[#2F8E86]" /> Change Password
+      <form onSubmit={handleChangePassword} className="bg-white dark:bg-slate-900 rounded-2xl border border-fp-border-light dark:border-slate-800 p-6 space-y-4 shadow-xs">
+        <div className="flex items-center gap-2 text-sm font-bold text-fp-text-primary dark:text-white">
+          <Lock className="w-4 h-4 text-fp-primary" /> Change Password
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -213,7 +213,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={savingPw}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#111827] hover:bg-black text-white font-bold rounded-xl text-sm transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-fp-text-primary hover:bg-black text-white font-bold rounded-xl text-sm transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {savingPw ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
             <span>Update Password</span>

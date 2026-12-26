@@ -62,7 +62,7 @@ export const PagePermissionGuard: React.FC<PagePermissionGuardProps> = ({
   if (isLoading || (platformOnly && !profileResolved)) {
     return (
       <div className="flex items-center justify-center min-h-[40vh]">
-        <div className="w-8 h-8 border-3 border-[#2F8E86] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-3 border-fp-primary border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -71,26 +71,26 @@ export const PagePermissionGuard: React.FC<PagePermissionGuardProps> = ({
 
   if (!isAllowed) {
     return (
-      <div className="max-w-2xl mx-auto my-8 sm:my-12 p-5 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-[#E5EAEB] dark:border-slate-800 shadow-xs text-center space-y-5">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-[#E7F1F2] dark:bg-slate-800 border border-[#D9E2E3] dark:border-slate-700 flex items-center justify-center text-[#2F8E86]">
+      <div className="max-w-2xl mx-auto my-8 sm:my-12 p-5 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 shadow-xs text-center space-y-5">
+        <div className="w-16 h-16 mx-auto rounded-2xl bg-fp-primary-soft dark:bg-slate-800 border border-fp-border dark:border-slate-700 flex items-center justify-center text-fp-primary">
           <Lock className="w-8 h-8" />
         </div>
 
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-[#B76E32] text-xs font-bold uppercase">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase">
             <Shield className="w-3.5 h-3.5" />
             <span>Access Restricted</span>
           </div>
-          <h2 className="text-xl font-bold text-[#111827] dark:text-white">
+          <h2 className="text-xl font-bold text-fp-text-primary dark:text-white">
             {moduleName ? `${moduleName} not available` : "Module not available"}
           </h2>
-          <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400 max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-fp-text-secondary dark:text-slate-400 max-w-md mx-auto">
             Your current plan or role doesn&apos;t include this module. Ask your admin to grant access, or upgrade your plan.
           </p>
           {isSuperUser && (
-            <p className="text-[11px] text-[#94A3B8] dark:text-slate-500 max-w-md mx-auto">
+            <p className="text-[11px] text-fp-text-muted dark:text-slate-500 max-w-md mx-auto">
               Permission key:{" "}
-              <code className="text-[#25776F] font-mono bg-[#E7F1F2] dark:bg-slate-800 px-1.5 py-0.5 rounded">{permission}</code>
+              <code className="text-fp-primary-dark font-mono bg-fp-primary-soft dark:bg-slate-800 px-1.5 py-0.5 rounded">{permission}</code>
             </p>
           )}
         </div>

@@ -27,7 +27,7 @@ export function PlanPicker({
 }) {
   if (plans.length === 0) {
     return (
-      <div className="p-4 bg-[#F7F8F8] dark:bg-slate-800/60 border border-[#E5EAEB] dark:border-slate-700 rounded-xl text-xs text-[#64748B] dark:text-slate-400">
+      <div className="p-4 bg-fp-background dark:bg-slate-800/60 border border-fp-border-light dark:border-slate-700 rounded-xl text-xs text-fp-text-secondary dark:text-slate-400">
         No purchasable plans are available right now. Please contact support.
       </div>
     );
@@ -43,36 +43,36 @@ export function PlanPicker({
             key={plan.id}
             className={`relative p-5 rounded-2xl border shadow-xs flex flex-col gap-4 transition ${
               plan.isCurrent
-                ? "border-[#2F8E86] bg-[#E7F1F2]/40 dark:bg-slate-800/60 dark:border-teal-700"
-                : "border-[#E5EAEB] dark:border-slate-800 bg-white dark:bg-slate-900"
+                ? "border-fp-primary bg-fp-primary-soft/40 dark:bg-slate-800/60 dark:border-teal-700"
+                : "border-fp-border-light dark:border-slate-800 bg-white dark:bg-slate-900"
             }`}
           >
             {plan.isCurrent && (
-              <span className="absolute top-3 right-3 inline-flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-[#2F8E86] text-white rounded-md">
+              <span className="absolute top-3 right-3 inline-flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-fp-primary text-white rounded-md">
                 <Check className="w-3 h-3" /> Current
               </span>
             )}
 
             <div>
-              <div className="text-[10px] uppercase font-bold tracking-wider text-[#2F8E86] dark:text-teal-400">
+              <div className="text-[10px] uppercase font-bold tracking-wider text-fp-primary dark:text-teal-400">
                 {plan.tier}
               </div>
-              <h3 className="text-base font-bold text-[#111827] dark:text-white mt-0.5">{plan.name}</h3>
+              <h3 className="text-base font-bold text-fp-text-primary dark:text-white mt-0.5">{plan.name}</h3>
             </div>
 
             <div>
               <div className="flex items-baseline gap-1">
-                <span className="text-2xl font-bold text-[#111827] dark:text-white">
+                <span className="text-2xl font-bold text-fp-text-primary dark:text-white">
                   {formatCurrency(cycleFor(plan, months)?.pricePerMonth ?? plan.monthlyPrice)}
                 </span>
-                <span className="text-xs text-[#64748B] dark:text-slate-400">/ month</span>
+                <span className="text-xs text-fp-text-secondary dark:text-slate-400">/ month</span>
               </div>
               {months > 1 && (
-                <p className="mt-1 text-[11px] text-[#64748B] dark:text-slate-400">
+                <p className="mt-1 text-[11px] text-fp-text-secondary dark:text-slate-400">
                   {formatCurrency(cycleFor(plan, months)?.price ?? plan.monthlyPrice * months)} for{" "}
                   {cycleLabel(months)}
                   {(cycleFor(plan, months)?.savings ?? 0) > 0 && (
-                    <span className="font-bold text-[#25776F] dark:text-teal-300">
+                    <span className="font-bold text-fp-primary-dark dark:text-teal-300">
                       {" "}
                       · save {formatCurrency(cycleFor(plan, months)!.savings)}
                     </span>
@@ -87,8 +87,8 @@ export function PlanPicker({
               onClick={() => onChoose(plan, purpose)}
               className={`mt-auto inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                 plan.isCurrent
-                  ? "bg-[#2F8E86] hover:bg-[#25776F] text-white"
-                  : "bg-white dark:bg-slate-800 hover:bg-[#E7F1F2] dark:hover:bg-slate-700 text-[#25776F] dark:text-teal-300 border border-[#D9E2E3] dark:border-slate-700"
+                  ? "bg-fp-primary hover:bg-fp-primary-dark text-white"
+                  : "bg-white dark:bg-slate-800 hover:bg-fp-primary-soft dark:hover:bg-slate-700 text-fp-primary-dark dark:text-teal-300 border border-fp-border dark:border-slate-700"
               }`}
             >
               {busy ? (
