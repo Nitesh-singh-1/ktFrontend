@@ -3,10 +3,18 @@
 import { useEffect, useRef } from "react";
 import { authService } from "../../services/authService";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://81.0.248.82:8080/api";
+// No fallback, deliberately: baseservice.ts has none either, and the literal that used
+// to sit here pointed at a host that is no longer ours — a dead default silently sends
+// refresh calls nowhere, which looks exactly like an expired session.
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const CHECK_INTERVAL_MS = 30_000; // every 30s
-const PREEMPTIVE_WINDOW_MS = 60_000; // refresh when < 60s remains
+// Five minutes, not one. A background tab has setInterval clamped to roughly once a
+// minute and may be frozen outright, so a one-minute window is easily stepped over
+// while the user is in another tab — and paying is precisely when they are, waiting on
+// an OTP or looking something up. Refreshing early costs one request; missing the
+// window costs the session.
+const PREEMPTIVE_WINDOW_MS = 300_000;
 
 /**
  * TASK-039 — Session heartbeat.
@@ -97,7 +105,20 @@ export function useSessionHeartbeat(): void {
     const id = window.setInterval(() => {
       void check();
     }, CHECK_INTERVAL_MS);
-    return () => window.clearInterval(id);
+
+    // Returning to the tab is the moment the interval is least trustworthy — it may have
+    // been throttled or frozen for the whole time away. Check on the way back in, so a
+    // token that drifted into the refresh window while hidden is renewed immediately
+    // instead of waiting out another interval.
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void check();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
 }
 

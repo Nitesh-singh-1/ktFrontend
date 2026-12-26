@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import SessionWatcher from "@/app/components/SessionWatcher";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertCircle,
@@ -510,7 +511,14 @@ function Shell({ mode, children }: { mode: string; children: React.ReactNode }) 
 
 export default function CheckoutPage() {
   // useSearchParams needs a Suspense boundary under the app router.
+  //
+  // SessionWatcher is mounted here, not inherited: this route is outside the dashboard
+  // layout that normally carries it. Paying is the longest a signed-in user stays on one
+  // page — card entry, OTP, a bank page, a retry after a decline — so without it the
+  // access token expired here with no refresh ever attempted, and the user was dropped
+  // at /login the moment they navigated back.
   return (
+    <SessionWatcher>
     <React.Suspense
       fallback={
         <div className="min-h-screen grid place-items-center bg-[#F7F8F8] dark:bg-slate-950">
@@ -520,5 +528,6 @@ export default function CheckoutPage() {
     >
       <CheckoutScreen />
     </React.Suspense>
+    </SessionWatcher>
   );
 }

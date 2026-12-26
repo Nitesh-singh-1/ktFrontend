@@ -7,19 +7,7 @@ import PlanUsageBanner from "../components/layout/PlanUsageBanner";
 import { TenantConfigProvider } from "@/context/TenantConfigContext";
 import { NavigationProvider } from "@/context/NavigationContext";
 import { ThemeProvider } from "@/context/ThemeContext";
-import { useSessionHeartbeat } from "@/hooks/useSessionHeartbeat";
-
-/**
- * TASK-039: mount the session heartbeat exactly once per authenticated layout
- * so a 30s interval can monitor the JWT `exp` claim and preemptively refresh
- * (or auto-logout) even when the user is idle and no API traffic is firing.
- * Rendered as a zero-DOM wrapper so it can sit *inside* NavigationProvider but
- * not disturb the existing dashboard-shell layout tree.
- */
-function SessionWatcher({ children }: { children: React.ReactNode }) {
-  useSessionHeartbeat();
-  return <>{children}</>;
-}
+import SessionWatcher from "../components/SessionWatcher";
 
 export default function DashboardLayout({
   children,
