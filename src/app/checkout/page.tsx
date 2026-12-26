@@ -11,11 +11,16 @@ import {
   CheckCircle2,
   FlaskConical,
   Loader2,
+  Download,
   Lock,
   ShieldCheck,
   XCircle,
 } from "lucide-react";
 import { authService } from "services/authService";
+import { billingService } from "services/billingService";
+import { ApiError } from "services/baseservice";
+import { printReceipt } from "@/utils/print/printReceipt";
+import { sweetAlert } from "@/app/components/ui/SweetAlert";
 import BrandLogo from "@/app/components/ui/BrandLogo";
 import CyclePicker, { cycleLabel, cycleOptionsFor } from "@/app/components/billing/CyclePicker";
 import CardFace from "@/app/components/checkout/CardFace";
@@ -82,6 +87,7 @@ function CheckoutScreen() {
   // The eye toggle lives next to the input but the card preview sits in the other column,
   // so the reveal flag is owned here and handed to both. Transient — never persisted.
   const [cvvRevealed, setCvvRevealed] = useState(false);
+  const [receiptBusy, setReceiptBusy] = useState(false);
 
   // A direct hit on this URL without a session has no organization to bill.
   React.useEffect(() => {
@@ -96,6 +102,29 @@ function CheckoutScreen() {
     }
     return out;
   }, [allErrors, touched]);
+
+  // Fetched on demand rather than returned with the checkout response: the receipt only
+  // exists once the webhook has recorded the capture, which is usually a moment after this
+  // screen first renders. Asking for it when the button is pressed always reads the settled
+  // state instead of a snapshot taken too early.
+  const downloadReceipt = async (orderId: number) => {
+    setReceiptBusy(true);
+    try {
+      printReceipt(await billingService.getReceipt(orderId));
+    } catch (err) {
+      sweetAlert.error({
+        title: "Receipt not ready",
+        message:
+          err instanceof ApiError && err.status === 404
+            ? "The payment is still being confirmed by the gateway. The receipt will be available from your billing history shortly."
+            : err instanceof Error
+              ? err.message
+              : "Could not fetch the receipt.",
+      });
+    } finally {
+      setReceiptBusy(false);
+    }
+  };
 
   const busy = stage === "authorizing" || stage === "confirming";
   const amount = order ? order.amount / 100 : (plan?.monthlyPrice ?? 0);
@@ -121,7 +150,7 @@ function CheckoutScreen() {
     const good = result.kind === "activated" || result.kind === "pending";
     return (
       <Shell mode={mode}>
-        <div className="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs p-6 sm:p-8 text-center space-y-5">
+        <div className="max-w-lg mx-auto bg-fp-surface border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs p-6 sm:p-8 text-center space-y-5">
           <div
             className={`w-14 h-14 mx-auto rounded-2xl grid place-items-center text-white ${
               good ? "bg-fp-primary" : "bg-fp-error"
@@ -185,13 +214,28 @@ function CheckoutScreen() {
 
           <div className="flex flex-col gap-2 pt-1">
             {good ? (
-              <Link
-                href={returnTo}
-                className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-fp-primary hover:bg-fp-primary-dark text-white text-sm font-bold rounded-xl transition"
-              >
-                <span>Continue</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <>
+                <Link
+                  href={returnTo}
+                  className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-fp-primary hover:bg-fp-primary-dark text-white text-sm font-bold rounded-xl transition"
+                >
+                  <span>Continue</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                {/* Only once the capture is confirmed. On "pending" the payment row may not
+                    exist yet, and a receipt for money we cannot yet see is worse than none. */}
+                {result.kind === "activated" && order && (
+                  <button
+                    type="button"
+                    onClick={() => downloadReceipt(order.billingOrderId)}
+                    disabled={receiptBusy}
+                    className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 border border-fp-border text-fp-text-primary text-sm font-semibold rounded-xl hover:bg-fp-surface-muted transition disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    {receiptBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                    <span>{receiptBusy ? "Preparing receipt…" : "Download receipt"}</span>
+                  </button>
+                )}
+              </>
             ) : (
               <>
                 <button
@@ -231,7 +275,7 @@ function CheckoutScreen() {
   if (fatalError) {
     return (
       <Shell mode={mode}>
-        <div className="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs p-6 sm:p-8 space-y-5">
+        <div className="max-w-lg mx-auto bg-fp-surface border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs p-6 sm:p-8 space-y-5">
           <div className="flex items-start gap-3">
             <AlertCircle className="w-5 h-5 text-fp-error shrink-0 mt-0.5" />
             <div className="space-y-1.5">
@@ -275,7 +319,7 @@ function CheckoutScreen() {
         {/* ── Left: how long, then how you want to pay ──────────────────── */}
         <div className="space-y-5">
         {cycleOptions.length > 1 && (
-          <section className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs px-5 sm:px-6 py-4">
+          <section className="bg-fp-surface border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs px-5 sm:px-6 py-4">
             <h2 className="text-sm font-bold text-fp-text-primary dark:text-white">Billing period</h2>
             <p className="text-[11px] text-fp-text-secondary dark:text-slate-400 mt-0.5 mb-3">
               Pay for longer up front and the rate drops. Still no auto-debit — the term simply
@@ -291,7 +335,7 @@ function CheckoutScreen() {
           </section>
         )}
 
-        <section className="bg-white dark:bg-slate-900 border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs">
+        <section className="bg-fp-surface border border-fp-border-light dark:border-slate-800 rounded-2xl shadow-xs">
           <div className="px-5 sm:px-6 py-4 border-b border-fp-border-light dark:border-slate-800">
             <h2 className="text-sm font-bold text-fp-text-primary dark:text-white">Payment method</h2>
             <p className="text-[11px] text-fp-text-secondary dark:text-slate-400 mt-0.5">
@@ -494,7 +538,7 @@ function Shell({ mode, children }: { mode: string; children: React.ReactNode }) 
         </div>
       )}
 
-      <header className="border-b border-fp-border-light dark:border-slate-800 bg-white dark:bg-slate-900">
+      <header className="border-b border-fp-border-light dark:border-slate-800 bg-fp-surface">
         <div className="max-w-5xl mx-auto px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
           <BrandLogo size="md" name="FleetPulse" tagline="Multi-Tenant TMS Platform" />
           <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-fp-text-secondary dark:text-slate-400">

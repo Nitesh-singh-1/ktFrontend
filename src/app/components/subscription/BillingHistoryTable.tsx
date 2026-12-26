@@ -1,7 +1,10 @@
 "use client";
 
-import React from "react";
-import { Receipt, Copy, Check } from "lucide-react";
+import React, { useState } from "react";
+import { Receipt, Copy, Check, Download, Loader2 } from "lucide-react";
+import { billingService } from "services/billingService";
+import { printReceipt } from "@/utils/print/printReceipt";
+import { sweetAlert } from "@/app/components/ui/SweetAlert";
 import { DataTable, DataTableColumn } from "@/app/components/ui/DataTable";
 import { BillingOrder } from "@/types/billing";
 import { formatCurrency, formatDate } from "@/utils/configFormatter";
@@ -65,6 +68,42 @@ const PURPOSE_LABEL: Record<string, string> = {
   PlanUpgrade: "Plan change",
 };
 
+/**
+ * Fetches the receipt when pressed rather than with the table: a history page can list
+ * dozens of orders, and pre-fetching every receipt would be that many calls for documents
+ * nobody opened.
+ */
+function ReceiptCell({ orderId }: { orderId: number }) {
+  const [busy, setBusy] = useState(false);
+
+  const run = async () => {
+    setBusy(true);
+    try {
+      printReceipt(await billingService.getReceipt(orderId));
+    } catch (err) {
+      sweetAlert.error({
+        title: "Receipt unavailable",
+        message: err instanceof Error ? err.message : "Could not fetch the receipt for this order.",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={run}
+      disabled={busy}
+      title="Download receipt"
+      className="inline-flex items-center gap-1.5 text-xs font-semibold text-fp-primary-dark hover:text-fp-primary hover:underline disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+    >
+      {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+      <span>{busy ? "Preparing…" : "Download"}</span>
+    </button>
+  );
+}
+
 export function BillingHistoryTable({ orders, loading }: { orders: BillingOrder[]; loading: boolean }) {
   const columns: DataTableColumn<BillingOrder>[] = [
     {
@@ -106,6 +145,18 @@ export function BillingHistoryTable({ orders, loading }: { orders: BillingOrder[
       key: "razorpayOrderId",
       header: "Reference",
       render: (o) => <OrderRefCell id={o.razorpayOrderId} />,
+    },
+    {
+      // A receipt exists only for a captured payment. Rendering a disabled control on the
+      // other rows would imply one is coming; a dash is the honest state.
+      key: "receipt",
+      header: "Receipt",
+      render: (o) =>
+        o.status === "Paid" ? (
+          <ReceiptCell orderId={o.id} />
+        ) : (
+          <span className="text-fp-text-muted">—</span>
+        ),
     },
   ];
 

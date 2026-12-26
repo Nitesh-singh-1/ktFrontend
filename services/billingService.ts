@@ -8,6 +8,7 @@ import {
   SimulatePaymentRequest,
   SimulatePaymentResponse,
   SubscriptionStatus,
+  PaymentReceipt,
   VerifyResponse,
 } from "@/types/billing";
 
@@ -51,6 +52,9 @@ export const billingService = {
 
   /** POST /api/billing/verify — optimistic client-callback ack. The webhook is authoritative. */
   verify: (req: VerifyRequest) => baseService.post<VerifyResponse>("/billing/verify", req),
+
+  /** 404s when the order is not this tenant's, or when no payment was ever captured. */
+  getReceipt: (orderId: number) => baseService.get<PaymentReceipt>(`/billing/orders/${orderId}/receipt`),
 };
 
 // ── Public (pre-signup) + dev-simulator calls ─────────────────────────────────

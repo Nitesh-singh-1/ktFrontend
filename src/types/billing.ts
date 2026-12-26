@@ -116,3 +116,35 @@ export interface SimulatePaymentResponse {
   razorpayOrderId: string;
   amount: number;
 }
+
+/**
+ * Receipt for one captured payment. Mirrors PaymentReceiptDto.
+ *
+ * A receipt, not a tax invoice: subscription pricing is plan-bundled with no GST
+ * component, so there is nothing to itemise as tax and naming it an invoice would
+ * misstate the document.
+ *
+ * It carries transactional facts only. The seller's own legal identity comes from
+ * src/app/config/company.ts, which is the single source for it across the policy
+ * pages too.
+ */
+export interface PaymentReceipt {
+  receiptNo: string;
+  issuedAt: string;
+  buyerName: string;
+  planName: string;
+  planTier: string;
+  cycleMonths: number;
+  /** The access window bought. Null only for payments captured before it was recorded. */
+  periodStart: string | null;
+  periodEnd: string | null;
+  amount: number;
+  currency: string;
+  method: string | null;
+  paidAt: string | null;
+  razorpayPaymentId: string;
+  razorpayOrderId: string;
+  orderId: number;
+  refunded: boolean;
+  refundedAmount: number;
+}
