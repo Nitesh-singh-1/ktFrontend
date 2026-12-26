@@ -86,11 +86,11 @@ const LoginPage = () => {
   };
 
   return (
-    <main className="h-[100dvh] min-h-[100dvh] lg:h-screen w-full flex flex-col lg:flex-row bg-fp-surface text-fp-text-primary font-sans box-border overflow-hidden selection:bg-fp-primary selection:text-white dark:text-white">
+    <main className="min-h-[100svh] lg:h-screen lg:min-h-0 w-full flex flex-col lg:flex-row bg-fp-surface text-fp-text-primary font-sans box-border lg:overflow-hidden selection:bg-fp-primary selection:text-white dark:text-white">
       {/* =========================================================================
           LEFT SECTION: Clean Logistics Authentication Console (50% on Desktop)
           ========================================================================= */}
-      <section className="w-full lg:w-1/2 h-full px-5 py-4 sm:px-10 sm:py-8 lg:p-12 xl:p-16 flex flex-col justify-between box-border bg-fp-surface overflow-y-auto">
+      <section className="w-full lg:w-1/2 lg:h-full px-5 py-6 sm:px-10 sm:py-8 lg:p-12 xl:p-16 flex flex-col justify-between gap-6 box-border bg-fp-surface lg:overflow-y-auto">
         <div className="w-full max-w-md mx-auto my-auto py-1 sm:py-2">
           {/* Brand Logo Header */}
           <div className="flex items-center justify-between mb-4 sm:mb-8">
@@ -271,13 +271,13 @@ const LoginPage = () => {
         </div>
 
         {/* Footer Security & Legal Links */}
-        <footer className="w-full max-w-md mx-auto mt-4 pt-3 sm:mt-6 sm:pt-4 border-t border-fp-border flex items-center justify-between text-[11px] text-fp-text-secondary shrink-0 dark:border-slate-700">
+        <footer className="w-full max-w-md mx-auto mt-4 pt-3 sm:mt-6 sm:pt-4 border-t border-fp-border flex flex-col items-center gap-2 sm:flex-row sm:justify-between text-[11px] text-fp-text-secondary shrink-0 dark:border-slate-700">
           <div className="flex items-center gap-1.5 font-medium text-fp-text-secondary">
             <ShieldCheck className="w-3.5 h-3.5 text-fp-primary shrink-0" />
             <span>256-Bit SSL Workspace</span>
           </div>
 
-          <div className="flex items-center gap-2.5 flex-wrap justify-center">
+          <div className="flex items-center gap-2.5 justify-center whitespace-nowrap">
             <Link href="/terms" className="hover:text-fp-text-primary transition">
               Terms
             </Link>

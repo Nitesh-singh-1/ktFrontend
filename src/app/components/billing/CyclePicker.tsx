@@ -75,7 +75,9 @@ export default function CyclePicker({
     <div
       role="radiogroup"
       aria-label={label}
-      className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-fp-primary-wash dark:bg-slate-800/80 border border-fp-border-light dark:border-slate-700"
+      className={`grid w-full grid-cols-2 gap-1 p-1 rounded-xl bg-fp-primary-wash dark:bg-slate-800/80 border border-fp-border-light dark:border-slate-700 sm:w-fit ${
+        options.length === 3 ? "sm:grid-cols-3" : options.length >= 4 ? "sm:grid-cols-4" : "sm:grid-cols-2"
+      }`}
     >
       {options.map((o) => {
         const active = o.months === value;
@@ -87,9 +89,9 @@ export default function CyclePicker({
             aria-checked={active}
             disabled={disabled}
             onClick={() => onChange(o.months)}
-            className={`relative inline-flex items-center gap-1.5 ${pad} ${text} font-bold rounded-lg transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+            className={`relative inline-flex items-center justify-center gap-1.5 ${pad} ${text} font-bold rounded-lg transition cursor-pointer whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed ${
               active
-                ? "bg-white dark:bg-slate-900 text-fp-primary-dark dark:text-teal-300 shadow-xs"
+                ? "bg-fp-surface text-fp-primary-dark dark:text-teal-300 shadow-sm"
                 : "text-fp-text-secondary dark:text-slate-400 hover:text-fp-text-primary dark:hover:text-white"
             }`}
           >

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import UpdateNotification from "./components/layout/UpdateNotification";
 import BuildExpiryGuard from "./components/layout/BuildExpiryGuard";
@@ -7,14 +7,17 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { ToastProvider } from "@/context/ToastContext";
 import { SweetAlertProvider } from "@/app/components/ui/SweetAlert";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const inter = Inter({
+  variable: "--font-inter",
+  // latin-ext is not optional here: the rupee sign (U+20B9) lives in that range, not in
+  // latin. Declared-but-not-preloaded means every amount on the page paints in the Arial
+  // fallback and then swaps once the browser discovers it needs the glyph — a visible
+  // mismatch between the ₹ and the digits beside it.
+  subsets: ["latin", "latin-ext"],
+  // 900 is required: font-black is used on 89 elements, including every KPI figure.
+  // Without a real face the browser synthesises one, which is what "off" looks like.
+  weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -48,7 +51,7 @@ if(dark){d.classList.add("dark");d.style.colorScheme="dark";}}catch(e){}})();`,
           }}
         />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} min-h-full flex flex-col antialiased`}>
+      <body className={`${inter.variable} min-h-full flex flex-col antialiased`}>
         <ThemeProvider>
           <ToastProvider>
             <SweetAlertProvider>
